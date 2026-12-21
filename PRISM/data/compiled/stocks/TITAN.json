@@ -1,0 +1,286 @@
+{
+  "is_blowup": false,
+  "identity": {
+    "ticker": "TITAN",
+    "name": "Titan Company Ltd.",
+    "exchange": "NSE",
+    "sector_lens": "CONSUMER_PLATFORMS",
+    "is_bfsi": false,
+    "cmp": 4662.6,
+    "day_change_pct": -0.68,
+    "market_cap_cr": 413718.1,
+    "ev_cr": 440444.1,
+    "as_of_date": "2026-12-18",
+    "filing_period": "EOD 2026-12-18 \u00b7 Live v1"
+  },
+  "headline_vs_cash": {
+    "reported": [
+      {
+        "label": "Reported PAT (TTM/FY)",
+        "value": "\u20b95,073 Cr",
+        "delta": "+52.0% YoY"
+      },
+      {
+        "label": "Optical P/E Multiple",
+        "value": "81.6x",
+        "delta": "Reported consolidated PAT"
+      },
+      {
+        "label": "Headline Promoter %",
+        "value": "52.9%",
+        "delta": "Ownership baseline"
+      },
+      {
+        "label": "CWIP / Gross Block",
+        "value": "2.7%",
+        "delta": "\u20b9135 Cr CWIP"
+      }
+    ],
+    "cash_truth": [
+      {
+        "label": "Lease-Adj Free Cash",
+        "value": "\u20b93,986 Cr",
+        "delta": "3Y CFO/EBITDA 25%"
+      },
+      {
+        "label": "Real Cash P/E",
+        "value": "103.8x",
+        "delta": "Post-capex & Ind-AS 116"
+      },
+      {
+        "label": "Unpledged Promoter Skin",
+        "value": "52.9%",
+        "delta": "0.0% pledged"
+      },
+      {
+        "label": "Aged CWIP (>2Y) / GB",
+        "value": "0.0%",
+        "delta": "IND-M-Score -2.79"
+      }
+    ]
+  },
+  "scoring": {
+    "prism_score": 84.5,
+    "trust_score": 807,
+    "ind_m_score": -2.79,
+    "base_score": 84.5,
+    "circuit_breakers": [],
+    "vpin_z": 0.36,
+    "quadrant": "Q2_PATIENT_WATCHLIST",
+    "status_band": "FORTRESS"
+  },
+  "forensics": {
+    "conso_standalone_note": "Subsidiaries contribute 14.0% of consolidated PAT at 30.7% effective cash tax. (Ind-AS 116 lease cash-outflow adjustment applied.)",
+    "detectors": [
+      {
+        "id": "cfo_ebitda",
+        "label": "3Y Lease-Adj CFO / EBITDA",
+        "value_display": "25.0%",
+        "threshold_display": "\u2265 75% Green",
+        "status": "RED",
+        "formula_note": "Ind-AS 116 lease outflows deducted from CFO",
+        "blowup_analog": "Cox & Kings / Sintex"
+      },
+      {
+        "id": "sloan",
+        "label": "Sloan Operating Accrual",
+        "value_display": "+0.4%",
+        "threshold_display": "< +4.0% Green",
+        "status": "GREEN",
+        "formula_note": "(PAT \u2212 CFO_adj) / Avg Total Assets",
+        "blowup_analog": "Brightcom / Eros"
+      },
+      {
+        "id": "dsri",
+        "label": "Receivable Elasticity (DSRI)",
+        "value_display": "0.59x",
+        "threshold_display": "\u2264 1.08x Green",
+        "status": "GREEN",
+        "formula_note": "AR/Sales YoY; 2.0% aged >6M",
+        "blowup_analog": "Manpasand Beverages"
+      },
+      {
+        "id": "cwip",
+        "label": "CWIP Aged >2Y / Gross Block",
+        "value_display": "0.0%",
+        "threshold_display": "< 5.0% Green",
+        "status": "GREEN",
+        "formula_note": "Active CWIP <2Y excluded from penalty",
+        "blowup_analog": "Manpasand / Gensol"
+      },
+      {
+        "id": "ghost_cash",
+        "label": "Cash Yield vs. Cost of Debt",
+        "value_display": "7.5% / 3.9% Kd",
+        "threshold_display": "\u2265 4.5% or Low Debt",
+        "status": "GREEN",
+        "formula_note": "Implied yield on \u20b93,895 Cr cash (D/E 1.95x)",
+        "blowup_analog": "Satyam FY08"
+      },
+      {
+        "id": "ctpr",
+        "label": "3Y Cash Tax / P&L Tax (CTPR)",
+        "value_display": "90.0%",
+        "threshold_display": "\u2265 85% Green",
+        "status": "GREEN",
+        "formula_note": "Cash tax paid (CF) vs current tax (P&L)",
+        "blowup_analog": "Brightcom / Geodesic"
+      },
+      {
+        "id": "gov",
+        "label": "Pledge / CL / RPT Matrix",
+        "value_display": "0% / 8% / 0.3%",
+        "threshold_display": "0% / <15% / <2%",
+        "status": "GREEN",
+        "formula_note": "Unpledged promoter skin 52.9%",
+        "blowup_analog": "DHFL / ZEEL / Gensol"
+      }
+    ]
+  },
+  "sankey_flow": {
+    "basis_label": "\u20b9100 Consolidated Revenue Basis",
+    "revenue": 100,
+    "opex": 90.0,
+    "ebitda": 10.0,
+    "tax_int_other": 4.2,
+    "pat": 5.8,
+    "real_cfo": 1.5,
+    "trapped_wc": 4.3,
+    "caption": "Of \u20b95.8 profit per \u20b9100 revenue, \u20b91.5 converts into 3Y lease-adjusted cash flow; \u20b94.3 absorbed in working capital."
+  },
+  "cycle_quadrant": {
+    "x_label": "OPM % (Cycle Pctile)",
+    "y_label": "EV/EBITDA (5Y Pctile)",
+    "x_pctile": 15,
+    "y_pctile": 93,
+    "current_x": "10.0%",
+    "median_x": "17.0%",
+    "current_y": "50.2x",
+    "median_y": "28.0x",
+    "trail_3y": [
+      {
+        "label": "FY24",
+        "x": 8,
+        "y": 81
+      },
+      {
+        "label": "FY25",
+        "x": 11,
+        "y": 88
+      },
+      {
+        "label": "TTM",
+        "x": 15,
+        "y": 93
+      }
+    ],
+    "verdict": "Tracks current operating margin regime vs. 5Y valuation percentile (OU mean-reversion guard)."
+  },
+  "sector_lens_data": {
+    "lens_title": "Consumer, Retail & Asset-Light Platforms Unit-Economics Lens",
+    "kpis": [
+      {
+        "label": "3Y Lease-Adj CFO / EBITDA",
+        "value": "25.0%",
+        "benchmark": "\u2265 75% Green",
+        "note": "Operating profit realized as cash",
+        "status": "RED"
+      },
+      {
+        "label": "Receivable Days (DSO)",
+        "value": "4 days",
+        "benchmark": "Med 28d",
+        "note": "DSRI 0.59x YoY elasticity",
+        "status": "GREEN"
+      },
+      {
+        "label": "Sales / Capital Turns",
+        "value": "4.2\u00d7",
+        "benchmark": "Med 3.1\u00d7",
+        "note": "Capital reinvestment efficiency",
+        "status": "GREEN"
+      },
+      {
+        "label": "OU Reversion Speed (\u03b8)",
+        "value": "0.20/yr",
+        "benchmark": "Moat 0.20 / Cyc 0.45",
+        "note": "Monte Carlo margin fade speed",
+        "status": "NAVY"
+      },
+      {
+        "label": "Debt / Equity",
+        "value": "1.95x",
+        "benchmark": "< 0.50x Conservative",
+        "note": "Net Debt \u20b926,726 Cr",
+        "status": "AMBER"
+      }
+    ],
+    "capex_runway": {
+      "gross_block_cr": 5015.0,
+      "cwip_cr": 135.0,
+      "utilization_pct": 84.0,
+      "asset_turnover": 4.2,
+      "current_rev_cr": 87305.0,
+      "potential_rev_cr": 87872.0,
+      "commissioning_note": "\u20b9135 Cr active CWIP implies ~\u20b9567 Cr incremental peak revenue capacity at 4.2\u00d7 turns."
+    }
+  },
+  "valuation": {
+    "model_type": "FCFF_OU_MC",
+    "ke_ind_pct": 12.3,
+    "ke_components": {
+      "rf": 6.8,
+      "erp": 5.5,
+      "illiq": 0.0,
+      "forensic": 0.0,
+      "pledge": 0.0
+    },
+    "wacc_pct": 11.7,
+    "g_implied_pct": 30.9,
+    "g_hist_5y_pct": 29.2,
+    "g_term_pct": 5.5,
+    "ou_theta": 0.2,
+    "mc_paths": 10000,
+    "cmp": 4662.6,
+    "mc_p10": 1381.0,
+    "mc_p50": 2433.0,
+    "mc_p90": 4014.0,
+    "prob_undervalued_pct": 5.2
+  },
+  "vpin_flow": {
+    "vpin_z": 0.36,
+    "vpt_inr": 69125.0,
+    "z_vpt_60d": 0.89,
+    "deliv_per_20d": 52.8,
+    "z_deliv_per": -0.16,
+    "informed_buy_20d": -0.01,
+    "ffav_20d_pct": 2.8,
+    "intraday_range_compression": "0.90\u00d7",
+    "signal_note": "Clean balance sheet; institutional ticket-size flow remains neutral below the +1.5\u03c3 trigger."
+  },
+  "concall_say_do": {
+    "say_do_score": 100.0,
+    "core_pbt_yoy_pct": 48.2,
+    "headline_pat_yoy_pct": 52.0,
+    "optical_beat_flag": false,
+    "caro_flags": [
+      "No material CARO 2020 (ii)(b)/(vii)/(xviii) exceptions flagged in baseline."
+    ],
+    "claims": [
+      {
+        "id": "titan-c1",
+        "quarter_made": "FY25 Archive",
+        "metric_type": "REVENUE_GROWTH",
+        "target_display": "Baseline pending PDF batch",
+        "actual_display": "+29.2% CAGR observed",
+        "target_period": "FY25\u2013FY26",
+        "status": "MET",
+        "score_impact": "+1.00",
+        "speaker": "Automated Filing Pipeline",
+        "pdf_page": 1,
+        "document_name": "TITAN_Annual_Financials.pdf",
+        "verbatim_quote": "Concall transcript PDFs can be parsed locally via `concall_nlp.split_transcript_pdf` once placed in data/raw/."
+      }
+    ]
+  }
+}

@@ -1,0 +1,265 @@
+{
+  "is_blowup": true,
+  "identity": {
+    "ticker": "DHFL_FY18",
+    "name": "Dewan Housing Finance (DHFL) (FY18 Pre-IL&FS Crisis)",
+    "exchange": "NSE",
+    "sector_lens": "BFSI",
+    "is_bfsi": true,
+    "cmp": 612.0,
+    "day_change_pct": -3.2,
+    "market_cap_cr": 19200.0,
+    "ev_cr": null,
+    "as_of_date": "FY18 Pre-IL&FS Crisis",
+    "filing_period": "Backtest \u00b7 FY18 Pre-IL&FS Crisis"
+  },
+  "headline_vs_cash": {
+    "reported": [
+      {
+        "label": "Historical Period",
+        "value": "FY18",
+        "delta": "Pre-collapse filing window"
+      },
+      {
+        "label": "Peak MCap (Approx)",
+        "value": "\u20b919,200 Cr",
+        "delta": "-98% subsequent drawdown"
+      },
+      {
+        "label": "PRISM Lead Time",
+        "value": "11 months",
+        "delta": "Prior to public event"
+      },
+      {
+        "label": "Optical Framing",
+        "value": "Growth Story",
+        "delta": "Screeners missed flags"
+      }
+    ],
+    "cash_truth": [
+      {
+        "label": "PRISM Forensic Score",
+        "value": "24 / 100",
+        "delta": "Trust 446/900"
+      },
+      {
+        "label": "Circuit-Breaker Vetoes",
+        "value": "2",
+        "delta": "BFSI Wholesale ALM + Related-Party Developer ICD veto (capped at 35)"
+      },
+      {
+        "label": "Post-Event Drawdown",
+        "value": "-98%",
+        "delta": "Sep 2018 CP/NCD liquidity freeze & subsequent insolvency"
+      },
+      {
+        "label": "VPIN-FLOW Regime",
+        "value": "-1.48\u03c3",
+        "delta": "Q3 OPERATOR TRAP"
+      }
+    ]
+  },
+  "scoring": {
+    "prism_score": 24.4,
+    "trust_score": 446,
+    "ind_m_score": null,
+    "base_score": 24.4,
+    "circuit_breakers": [
+      "BFSI Wholesale ALM + Related-Party Developer ICD veto (capped at 35)",
+      "BFSI Provision/PCR Suppression & RBI Divergence veto (capped at 38)"
+    ],
+    "vpin_z": -1.48,
+    "quadrant": "Q3_OPERATOR_TRAP",
+    "status_band": "HIGH RISK"
+  },
+  "forensics": {
+    "conso_standalone_note": "Law 2 BFSI Override active (FY18 Pre-IL&FS Crisis). Evaluated on 6-factor balance-sheet integrity audit.",
+    "detectors": [
+      {
+        "id": "pcr_delta",
+        "label": "PCR vs. Slippage Delta",
+        "value_display": "48.0% (-240 bps)",
+        "threshold_display": "\u2265 70% stable",
+        "status": "RED",
+        "formula_note": "Fresh slippage 3.80% (+120 bps YoY)",
+        "blowup_analog": "Yes Bank FY18\u201319"
+      },
+      {
+        "id": "iceberg",
+        "label": "Asset Quality Iceberg",
+        "value_display": "8.51%",
+        "threshold_display": "< 3.5% Green",
+        "status": "RED",
+        "formula_note": "(GNPA + Restructured + SR + 12M W/O) / Advances",
+        "blowup_analog": "DHFL / IL&FS"
+      },
+      {
+        "id": "secured",
+        "label": "Unsecured Retail / MFI Mix",
+        "value_display": "38.0%",
+        "threshold_display": "\u2264 15% Green",
+        "status": "RED",
+        "formula_note": "62.0% collateralized / secured advances",
+        "blowup_analog": "MFI Stress Cycles"
+      },
+      {
+        "id": "liability",
+        "label": "Liability Franchise (LDR / TD)",
+        "value_display": "LDR 106.0% \u00b7 TD 28%",
+        "threshold_display": "LDR \u2264 85% Green",
+        "status": "RED",
+        "formula_note": "NBFC wholesale/bond funding mix",
+        "blowup_analog": "DHFL Wholesale ALM"
+      },
+      {
+        "id": "alm",
+        "label": "ALM / -25 bps Repo Cut NIM",
+        "value_display": "-7.5 bps",
+        "threshold_display": "|Impact| \u2264 10 bps",
+        "status": "GREEN",
+        "formula_note": "EBLR 65% / MCLR 15% / Fixed 20%",
+        "blowup_analog": "Rate-Cycle Squeeze"
+      },
+      {
+        "id": "cet1",
+        "label": "CET-1 & Self-Funding RoA",
+        "value_display": "10.2% / 1.18%",
+        "threshold_display": "\u2265 13% / \u2265 1.4%",
+        "status": "RED",
+        "formula_note": "ROE 14.1% \u00b7 2 QIP(s) in 3Y",
+        "blowup_analog": "Dilutive PSU Cycles"
+      }
+    ]
+  },
+  "sankey_flow": {
+    "basis_label": "\u20b9100 Gross Income (FY18)",
+    "revenue": 100,
+    "opex": 69.0,
+    "ebitda": 31.0,
+    "tax_int_other": 14.0,
+    "pat": 17.0,
+    "real_cfo": 6.0,
+    "trapped_wc": 11.0,
+    "caption": "Backtest: Wholesale ALM freeze & developer-book stress overwhelmed headline NIM."
+  },
+  "cycle_quadrant": {
+    "x_label": "RoA % (10Y Pctile)",
+    "y_label": "P/B (10Y Pctile)",
+    "x_pctile": 52,
+    "y_pctile": 82,
+    "current_x": "1.18%",
+    "median_x": "1.22%",
+    "current_y": "2.18x",
+    "median_y": "1.45x",
+    "trail_3y": [
+      {
+        "label": "FY16",
+        "x": 58,
+        "y": 48
+      },
+      {
+        "label": "FY17",
+        "x": 56,
+        "y": 64
+      },
+      {
+        "label": "FY18",
+        "x": 52,
+        "y": 82
+      }
+    ],
+    "verdict": "Re-rated to peak P/B while wholesale funding risk built silently."
+  },
+  "sector_lens_data": {
+    "lens_title": "BFSI Stress-Test Backtest Lens",
+    "kpis": [
+      {
+        "label": "Asset Quality Iceberg",
+        "value": "8.51%",
+        "benchmark": "< 3.5% Green",
+        "note": "Includes restructured, SR & write-offs",
+        "status": "RED"
+      },
+      {
+        "label": "Provision Coverage (PCR)",
+        "value": "48.0%",
+        "benchmark": "\u2265 70% stable",
+        "note": "-240 bps YoY change",
+        "status": "RED"
+      },
+      {
+        "label": "CET-1 Cushion",
+        "value": "10.2%",
+        "benchmark": "\u2265 13% Green",
+        "note": "Capital erosion risk",
+        "status": "RED"
+      },
+      {
+        "label": "Wholesale Funding / LDR",
+        "value": "106.0%",
+        "benchmark": "\u2264 85% Green",
+        "note": "ALM rollover vulnerability",
+        "status": "RED"
+      }
+    ],
+    "capex_runway": null
+  },
+  "valuation": {
+    "model_type": "RESIDUAL_INCOME_PB",
+    "ke_ind_pct": 19.3,
+    "ke_components": {
+      "rf": 6.8,
+      "erp": 5.5,
+      "illiq": 1.5,
+      "forensic": 3.5,
+      "pledge": 2.0
+    },
+    "wacc_pct": 19.3,
+    "g_implied_pct": 35.0,
+    "g_hist_5y_pct": 14.0,
+    "g_term_pct": 5.5,
+    "ou_theta": 0.35,
+    "mc_paths": 10000,
+    "cmp": 612.0,
+    "mc_p10": 65.0,
+    "mc_p50": 98.0,
+    "mc_p90": 138.0,
+    "prob_undervalued_pct": 0.0
+  },
+  "vpin_flow": {
+    "vpin_z": -1.48,
+    "vpt_inr": 64200,
+    "z_vpt_60d": -1.52,
+    "deliv_per_20d": 32.4,
+    "z_deliv_per": -1.35,
+    "informed_buy_20d": -0.46,
+    "ffav_20d_pct": 6.2,
+    "intraday_range_compression": "2.10\u00d7 (Stress)",
+    "signal_note": "Wholesale short-term borrowing mismatch funding lumpy promoter/developer-linked ICD exposures."
+  },
+  "concall_say_do": {
+    "say_do_score": 25.0,
+    "core_pbt_yoy_pct": -8.0,
+    "headline_pat_yoy_pct": 22.0,
+    "optical_beat_flag": true,
+    "caro_flags": [
+      "Sep 2018 CP/NCD liquidity freeze & subsequent insolvency"
+    ],
+    "claims": [
+      {
+        "id": "dhfl_fy18-c1",
+        "quarter_made": "FY18 Pre-IL&FS Crisis",
+        "metric_type": "PAT",
+        "target_display": "Pre-event guidance / filing",
+        "actual_display": "Material divergence",
+        "target_period": "Subsequent FY",
+        "status": "MISSED",
+        "score_impact": "+0.00",
+        "speaker": "Historical Public Filing Archive",
+        "pdf_page": 1,
+        "document_name": "DHFL_FY18_Archive_Note.pdf",
+        "verbatim_quote": "Wholesale short-term borrowing mismatch funding lumpy promoter/developer-linked ICD exposures."
+      }
+    ]
+  }
+}

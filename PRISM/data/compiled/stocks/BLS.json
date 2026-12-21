@@ -1,0 +1,300 @@
+{
+  "is_blowup": false,
+  "identity": {
+    "ticker": "BLS",
+    "name": "BLS International Services Ltd.",
+    "exchange": "NSE",
+    "sector_lens": "CONSUMER_PLATFORMS",
+    "is_bfsi": false,
+    "cmp": 290.2,
+    "day_change_pct": 3.46,
+    "market_cap_cr": 11943.6,
+    "ev_cr": 10860.4,
+    "as_of_date": "2026-12-18",
+    "filing_period": "EOD 2026-12-18 \u00b7 Live v1"
+  },
+  "headline_vs_cash": {
+    "reported": [
+      {
+        "label": "Reported PAT (TTM/FY)",
+        "value": "\u20b9687 Cr",
+        "delta": "+35.1% YoY"
+      },
+      {
+        "label": "Optical P/E Multiple",
+        "value": "17.4x",
+        "delta": "Reported consolidated PAT"
+      },
+      {
+        "label": "Headline Promoter %",
+        "value": "70.4%",
+        "delta": "Ownership baseline"
+      },
+      {
+        "label": "CWIP / Gross Block",
+        "value": "1.1%",
+        "delta": "\u20b95 Cr CWIP"
+      }
+    ],
+    "cash_truth": [
+      {
+        "label": "Lease-Adj Free Cash",
+        "value": "\u20b9694 Cr",
+        "delta": "3Y CFO/EBITDA 97%"
+      },
+      {
+        "label": "Real Cash P/E",
+        "value": "17.2x",
+        "delta": "Post-capex & Ind-AS 116"
+      },
+      {
+        "label": "Unpledged Promoter Skin",
+        "value": "70.4%",
+        "delta": "0.0% pledged"
+      },
+      {
+        "label": "Aged CWIP (>2Y) / GB",
+        "value": "0.0%",
+        "delta": "IND-M-Score -2.62"
+      }
+    ]
+  },
+  "scoring": {
+    "prism_score": 100.0,
+    "trust_score": 900,
+    "ind_m_score": -2.62,
+    "base_score": 100.0,
+    "circuit_breakers": [],
+    "vpin_z": 1.73,
+    "quadrant": "Q1_CONVICTION_ALPHA",
+    "status_band": "FORTRESS"
+  },
+  "forensics": {
+    "conso_standalone_note": "Subsidiaries contribute 14.0% of consolidated PAT at 9.6% effective cash tax. (Ind-AS 116 lease cash-outflow adjustment applied.)",
+    "detectors": [
+      {
+        "id": "cfo_ebitda",
+        "label": "3Y Lease-Adj CFO / EBITDA",
+        "value_display": "96.7%",
+        "threshold_display": "\u2265 75% Green",
+        "status": "GREEN",
+        "formula_note": "Ind-AS 116 lease outflows deducted from CFO",
+        "blowup_analog": "Cox & Kings / Sintex"
+      },
+      {
+        "id": "sloan",
+        "label": "Sloan Operating Accrual",
+        "value_display": "-4.4%",
+        "threshold_display": "< +4.0% Green",
+        "status": "GREEN",
+        "formula_note": "(PAT \u2212 CFO_adj) / Avg Total Assets",
+        "blowup_analog": "Brightcom / Eros"
+      },
+      {
+        "id": "dsri",
+        "label": "Receivable Elasticity (DSRI)",
+        "value_display": "1.02x",
+        "threshold_display": "\u2264 1.08x Green",
+        "status": "GREEN",
+        "formula_note": "AR/Sales YoY; 4.0% aged >6M",
+        "blowup_analog": "Manpasand Beverages"
+      },
+      {
+        "id": "cwip",
+        "label": "CWIP Aged >2Y / Gross Block",
+        "value_display": "0.0%",
+        "threshold_display": "< 5.0% Green",
+        "status": "GREEN",
+        "formula_note": "Active CWIP <2Y excluded from penalty",
+        "blowup_analog": "Manpasand / Gensol"
+      },
+      {
+        "id": "ghost_cash",
+        "label": "Cash Yield vs. Cost of Debt",
+        "value_display": "3.7% / Low Debt",
+        "threshold_display": "\u2265 4.5% or Low Debt",
+        "status": "GREEN",
+        "formula_note": "Implied yield on \u20b91,514 Cr cash (D/E 0.17x)",
+        "blowup_analog": "Satyam FY08"
+      },
+      {
+        "id": "ctpr",
+        "label": "3Y Cash Tax / P&L Tax (CTPR)",
+        "value_display": "90.0%",
+        "threshold_display": "\u2265 85% Green",
+        "status": "GREEN",
+        "formula_note": "Cash tax paid (CF) vs current tax (P&L)",
+        "blowup_analog": "Brightcom / Geodesic"
+      },
+      {
+        "id": "gov",
+        "label": "Pledge / CL / RPT Matrix",
+        "value_display": "0% / 6% / 0.2%",
+        "threshold_display": "0% / <15% / <2%",
+        "status": "GREEN",
+        "formula_note": "Unpledged promoter skin 70.4%",
+        "blowup_analog": "DHFL / ZEEL / Gensol"
+      }
+    ]
+  },
+  "sankey_flow": {
+    "basis_label": "\u20b9100 Consolidated Revenue Basis",
+    "revenue": 100,
+    "opex": 70.2,
+    "ebitda": 29.8,
+    "tax_int_other": 6.9,
+    "pat": 22.9,
+    "real_cfo": 22.1,
+    "trapped_wc": 0.8,
+    "caption": "Of \u20b922.9 profit per \u20b9100 revenue, \u20b922.1 converts into 3Y lease-adjusted cash flow; \u20b90.8 absorbed in working capital."
+  },
+  "cycle_quadrant": {
+    "x_label": "OPM % (Cycle Pctile)",
+    "y_label": "EV/EBITDA (5Y Pctile)",
+    "x_pctile": 92,
+    "y_pctile": 57,
+    "current_x": "29.8%",
+    "median_x": "17.0%",
+    "current_y": "12.2x",
+    "median_y": "28.0x",
+    "trail_3y": [
+      {
+        "label": "FY24",
+        "x": 82,
+        "y": 45
+      },
+      {
+        "label": "FY25",
+        "x": 88,
+        "y": 52
+      },
+      {
+        "label": "TTM",
+        "x": 92,
+        "y": 57
+      }
+    ],
+    "verdict": "Tracks current operating margin regime vs. 5Y valuation percentile (OU mean-reversion guard)."
+  },
+  "sector_lens_data": {
+    "lens_title": "Consumer, Retail & Asset-Light Platforms Unit-Economics Lens",
+    "kpis": [
+      {
+        "label": "3Y Lease-Adj CFO / EBITDA",
+        "value": "96.7%",
+        "benchmark": "\u2265 75% Green",
+        "note": "Operating profit realized as cash",
+        "status": "GREEN"
+      },
+      {
+        "label": "Receivable Days (DSO)",
+        "value": "21 days",
+        "benchmark": "Med 28d",
+        "note": "DSRI 1.02x YoY elasticity",
+        "status": "GREEN"
+      },
+      {
+        "label": "Sales / Capital Turns",
+        "value": "4.6\u00d7",
+        "benchmark": "Med 3.1\u00d7",
+        "note": "Capital reinvestment efficiency",
+        "status": "GREEN"
+      },
+      {
+        "label": "OU Reversion Speed (\u03b8)",
+        "value": "0.20/yr",
+        "benchmark": "Moat 0.20 / Cyc 0.45",
+        "note": "Monte Carlo margin fade speed",
+        "status": "NAVY"
+      },
+      {
+        "label": "Debt / Equity",
+        "value": "0.17x",
+        "benchmark": "< 0.50x Conservative",
+        "note": "Net Debt \u20b9-1,083 Cr",
+        "status": "GREEN"
+      }
+    ],
+    "capex_runway": {
+      "gross_block_cr": 458.0,
+      "cwip_cr": 5.0,
+      "utilization_pct": 79.0,
+      "asset_turnover": 4.6,
+      "current_rev_cr": 2998.0,
+      "potential_rev_cr": 3022.0,
+      "commissioning_note": "\u20b95 Cr active CWIP implies ~\u20b924 Cr incremental peak revenue capacity at 4.6\u00d7 turns."
+    }
+  },
+  "valuation": {
+    "model_type": "FCFF_OU_MC",
+    "ke_ind_pct": 12.7,
+    "ke_components": {
+      "rf": 6.8,
+      "erp": 5.5,
+      "illiq": 0.4,
+      "forensic": 0.0,
+      "pledge": 0.0
+    },
+    "wacc_pct": 12.4,
+    "g_implied_pct": 5.8,
+    "g_hist_5y_pct": 25.5,
+    "g_term_pct": 5.5,
+    "ou_theta": 0.2,
+    "mc_paths": 10000,
+    "cmp": 290.2,
+    "mc_p10": 184.0,
+    "mc_p50": 256.0,
+    "mc_p90": 364.0,
+    "prob_undervalued_pct": 31.9
+  },
+  "vpin_flow": {
+    "vpin_z": 1.73,
+    "vpt_inr": 23791.0,
+    "z_vpt_60d": 4.0,
+    "deliv_per_20d": 41.1,
+    "z_deliv_per": -0.52,
+    "informed_buy_20d": 0.65,
+    "ffav_20d_pct": 12.09,
+    "intraday_range_compression": "2.57\u00d7",
+    "signal_note": "High forensic integrity paired with elevated Rupee VPT and institutional delivery absorption."
+  },
+  "concall_say_do": {
+    "say_do_score": 100.0,
+    "core_pbt_yoy_pct": 33.1,
+    "headline_pat_yoy_pct": 35.1,
+    "optical_beat_flag": false,
+    "caro_flags": [
+      "No material CARO 2020 (ii)(b)/(vii)/(xviii) exceptions flagged in baseline."
+    ],
+    "claims": [
+      {
+        "id": "bls-c1",
+        "quarter_made": "Q1 FY25",
+        "metric_type": "EBITDA_MARGIN",
+        "target_display": "25\u201327% EBITDA margin",
+        "actual_display": "Delivered above band",
+        "target_period": "FY25",
+        "status": "BEAT",
+        "speaker": "Joint Managing Director",
+        "pdf_page": 6,
+        "document_name": "BLS_Q1FY25_Concall_Ref.pdf",
+        "verbatim_quote": "With self-managed visa centers scaling across key corridors, consolidated margins are guided to hold in the 25% to 27% corridor.",
+        "score_impact": "+1.00"
+      },
+      {
+        "id": "bls-c2",
+        "quarter_made": "Q2 FY25",
+        "metric_type": "REVENUE_GROWTH",
+        "target_display": "\u2265 18% YoY growth",
+        "actual_display": "Exceeded target",
+        "target_period": "FY25",
+        "status": "MET",
+        "speaker": "Chief Financial Officer",
+        "pdf_page": 9,
+        "document_name": "BLS_Q2FY25_Concall_Ref.pdf",
+        "verbatim_quote": "Management remains comfortable delivering at least 18% consolidated revenue growth for the fiscal year.",
+        "score_impact": "+1.00"
+      }
+    ]
+  }
+}

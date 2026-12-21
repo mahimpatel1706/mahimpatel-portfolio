@@ -1,0 +1,74 @@
+[
+  {
+    "ticker": "SATYAM_FY08",
+    "name": "Satyam Computer Services",
+    "period": "FY08 Pre-Confession",
+    "prism_score": 23.7,
+    "trust_score": 442,
+    "lead_time": "9 months",
+    "drawdown": "-91%",
+    "veto": "Ghost cash + 3Y CFO/EBITDA <40% (capped at 35)",
+    "signature": "Implied cash yield ~1.4% alongside high-cost debt borrowing and extreme promoter pledge overhang.",
+    "dossier_link": "SATYAM_FY08"
+  },
+  {
+    "ticker": "DHFL_FY18",
+    "name": "Dewan Housing Finance (DHFL)",
+    "period": "FY18 Pre-IL&FS Crisis",
+    "prism_score": 24.4,
+    "trust_score": 446,
+    "lead_time": "11 months",
+    "drawdown": "-98%",
+    "veto": "BFSI Wholesale ALM + Related-Party Developer ICD veto (capped at 35)",
+    "signature": "Wholesale short-term borrowing mismatch funding lumpy promoter/developer-linked ICD exposures.",
+    "dossier_link": "DHFL_FY18"
+  },
+  {
+    "ticker": "YESBANK_FY18_19",
+    "name": "Yes Bank",
+    "period": "FY18\u201319 Pre-Moratorium",
+    "prism_score": 24.4,
+    "trust_score": 446,
+    "lead_time": "16 months",
+    "drawdown": "-92%",
+    "veto": "BFSI Provision/PCR Suppression & RBI Divergence veto (capped at 38)",
+    "signature": "PCR suppressed alongside rising fresh slippages, RBI divergence reports, and stressed corporate book concentration.",
+    "dossier_link": "YESBANK_FY18_19"
+  },
+  {
+    "ticker": "MANPASAND_FY18",
+    "name": "Manpasand Beverages",
+    "period": "FY18 Pre-Resignation",
+    "prism_score": 26.8,
+    "trust_score": 461,
+    "lead_time": "6 months",
+    "drawdown": "-94%",
+    "veto": "Mid-term auditor/CFO resignation (capped at 45)",
+    "signature": "Rapid reported sales growth paired with stagnant uncommissioned CWIP, receivable stretch, and mid-term auditor exit.",
+    "dossier_link": "MANPASAND_FY18"
+  },
+  {
+    "ticker": "BRIGHTCOM_FY22",
+    "name": "Brightcom Group",
+    "period": "FY22 Pre-SEBI Order",
+    "prism_score": 9.7,
+    "trust_score": 358,
+    "lead_time": "12 months",
+    "drawdown": "-89%",
+    "veto": "CARO 2020 clause (ii)(b)/(vii) flag (capped at 40)",
+    "signature": ">80% profit parked in overseas subsidiaries, severe Sloan accrual bloat, low CTPR, and retail churn.",
+    "dossier_link": "BRIGHTCOM_FY22"
+  },
+  {
+    "ticker": "GENSOL_FY25",
+    "name": "Gensol Engineering",
+    "period": "FY24\u201325 Stress Snapshot",
+    "prism_score": 24.3,
+    "trust_score": 446,
+    "lead_time": "Pre-Enforcement",
+    "drawdown": "-85%+",
+    "veto": "CARO 2020 clause (ii)(b)/(vii) flag (capped at 40)",
+    "signature": "Aggressive capex narrative paired with rising leverage, pledge overhang, RPT/ICD exposure, and weak cash conversion.",
+    "dossier_link": "GENSOL_FY25"
+  }
+]

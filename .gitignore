@@ -7,3 +7,6 @@ __pycache__/
 
 Sundial_*.docx
 Screenshot*.png
+.pytest_cache/
+PRISM/data/raw/nse_cache/
+PRISM/data/raw/yf_cache/

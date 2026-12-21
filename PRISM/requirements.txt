@@ -1,0 +1,11 @@
+# PRISM v1 Core Dependencies
+numpy>=1.26
+scipy>=1.11
+pandas>=2.1
+pydantic>=2.5
+requests>=2.31
+yfinance>=0.2.40
+pytest>=8.0
+
+# Optional: local concall transcript PDF parsing
+# pymupdf>=1.24

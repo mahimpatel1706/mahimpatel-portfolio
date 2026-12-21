@@ -1,0 +1,274 @@
+{
+  "is_blowup": true,
+  "identity": {
+    "ticker": "BRIGHTCOM_FY22",
+    "name": "Brightcom Group (FY22 Pre-SEBI Order)",
+    "exchange": "NSE",
+    "sector_lens": "CONSUMER_PLATFORMS",
+    "is_bfsi": false,
+    "cmp": 112.0,
+    "day_change_pct": -3.2,
+    "market_cap_cr": 22600.0,
+    "ev_cr": 22600.0,
+    "as_of_date": "FY22 Pre-SEBI Order",
+    "filing_period": "Backtest \u00b7 FY22 Pre-SEBI Order"
+  },
+  "headline_vs_cash": {
+    "reported": [
+      {
+        "label": "Historical Period",
+        "value": "FY22",
+        "delta": "Pre-collapse filing window"
+      },
+      {
+        "label": "Peak MCap (Approx)",
+        "value": "\u20b922,600 Cr",
+        "delta": "-89% subsequent drawdown"
+      },
+      {
+        "label": "PRISM Lead Time",
+        "value": "12 months",
+        "delta": "Prior to public event"
+      },
+      {
+        "label": "Optical Framing",
+        "value": "Growth Story",
+        "delta": "Screeners missed flags"
+      }
+    ],
+    "cash_truth": [
+      {
+        "label": "PRISM Forensic Score",
+        "value": "10 / 100",
+        "delta": "Trust 358/900"
+      },
+      {
+        "label": "Circuit-Breaker Vetoes",
+        "value": "2",
+        "delta": "CARO 2020 clause (ii)(b)/(vii) flag (capped at 40)"
+      },
+      {
+        "label": "Post-Event Drawdown",
+        "value": "-89%",
+        "delta": "SEBI interim order citing asset impairment & accounting irregularities"
+      },
+      {
+        "label": "VPIN-FLOW Regime",
+        "value": "+1.92\u03c3",
+        "delta": "Q3 OPERATOR TRAP"
+      }
+    ]
+  },
+  "scoring": {
+    "prism_score": 9.7,
+    "trust_score": 358,
+    "ind_m_score": -0.58,
+    "base_score": 9.7,
+    "circuit_breakers": [
+      "CARO 2020 clause (ii)(b)/(vii) flag (capped at 40)",
+      "Law 1 Subsidiary Opacity Flag (\u221212 pts applied)"
+    ],
+    "vpin_z": 1.92,
+    "quadrant": "Q3_OPERATOR_TRAP",
+    "status_band": "HIGH RISK"
+  },
+  "forensics": {
+    "conso_standalone_note": "Subsidiary Opacity Flag: Subsidiaries contribute 82.2% of consolidated PAT at 2.4% effective cash tax.",
+    "detectors": [
+      {
+        "id": "cfo_ebitda",
+        "label": "3Y Lease-Adj CFO / EBITDA",
+        "value_display": "35.0%",
+        "threshold_display": "\u2265 75% Green",
+        "status": "RED",
+        "formula_note": "Ind-AS 116 lease outflows deducted from CFO",
+        "blowup_analog": "Cox & Kings / Sintex"
+      },
+      {
+        "id": "sloan",
+        "label": "Sloan Operating Accrual",
+        "value_display": "+16.7%",
+        "threshold_display": "< +4.0% Green",
+        "status": "RED",
+        "formula_note": "(PAT \u2212 CFO_adj) / Avg Total Assets",
+        "blowup_analog": "Brightcom / Eros"
+      },
+      {
+        "id": "dsri",
+        "label": "Receivable Elasticity (DSRI)",
+        "value_display": "1.12x",
+        "threshold_display": "\u2264 1.08x Green",
+        "status": "RED",
+        "formula_note": "AR/Sales YoY; 31.0% aged >6M",
+        "blowup_analog": "Manpasand Beverages"
+      },
+      {
+        "id": "cwip",
+        "label": "CWIP Aged >2Y / Gross Block",
+        "value_display": "28.1%",
+        "threshold_display": "< 5.0% Green",
+        "status": "RED",
+        "formula_note": "Active CWIP <2Y excluded from penalty",
+        "blowup_analog": "Manpasand / Gensol"
+      },
+      {
+        "id": "ghost_cash",
+        "label": "Cash Yield vs. Cost of Debt",
+        "value_display": "1.1% / Low Debt",
+        "threshold_display": "\u2265 4.5% or Low Debt",
+        "status": "GREEN",
+        "formula_note": "Implied yield on \u20b92,200 Cr cash (D/E 0.03x)",
+        "blowup_analog": "Satyam FY08"
+      },
+      {
+        "id": "ctpr",
+        "label": "3Y Cash Tax / P&L Tax (CTPR)",
+        "value_display": "38.1%",
+        "threshold_display": "\u2265 85% Green",
+        "status": "RED",
+        "formula_note": "Cash tax paid (CF) vs current tax (P&L)",
+        "blowup_analog": "Brightcom / Geodesic"
+      },
+      {
+        "id": "gov",
+        "label": "Pledge / CL / RPT Matrix",
+        "value_display": "0% / 13% / 7.9%",
+        "threshold_display": "0% / <15% / <2%",
+        "status": "RED",
+        "formula_note": "Unpledged promoter skin 18.5%",
+        "blowup_analog": "DHFL / ZEEL / Gensol"
+      }
+    ]
+  },
+  "sankey_flow": {
+    "basis_label": "\u20b9100 Revenue Basis (FY22)",
+    "revenue": 100,
+    "opex": 68.0,
+    "ebitda": 32.0,
+    "tax_int_other": 12.0,
+    "pat": 20.0,
+    "real_cfo": 7.4,
+    "trapped_wc": 12.6,
+    "caption": "Backtest: \u20b912.6 of \u20b920.0 reported profit stayed trapped in accruals & foreign receivables."
+  },
+  "cycle_quadrant": {
+    "x_label": "OPM % (10Y Pctile)",
+    "y_label": "EV/EBITDA (10Y Pctile)",
+    "x_pctile": 94,
+    "y_pctile": 91,
+    "current_x": "32.0%",
+    "median_x": "19.5%",
+    "current_y": "15.2x",
+    "median_y": "4.6x",
+    "trail_3y": [
+      {
+        "label": "FY20",
+        "x": 64,
+        "y": 18
+      },
+      {
+        "label": "FY21",
+        "x": 82,
+        "y": 52
+      },
+      {
+        "label": "FY22",
+        "x": 94,
+        "y": 91
+      }
+    ],
+    "verdict": "Extreme peak margin & re-rating paired with Law 1 opacity flag."
+  },
+  "sector_lens_data": {
+    "lens_title": "Pre-Crash Forensic Autopsy Lens",
+    "kpis": [
+      {
+        "label": "3Y CFO / EBITDA",
+        "value": "35.0%",
+        "benchmark": "\u2265 75% Green",
+        "note": "Severe paper-profit divergence",
+        "status": "RED"
+      },
+      {
+        "label": "Sloan Accrual Ratio",
+        "value": "+16.7%",
+        "benchmark": "< +4% Green",
+        "note": "Earnings trapped in balance sheet",
+        "status": "RED"
+      },
+      {
+        "label": "3Y Cash Tax Ratio (CTPR)",
+        "value": "38.1%",
+        "benchmark": "\u2265 85% Green",
+        "note": "Cash paid vs P&L tax provision",
+        "status": "RED"
+      },
+      {
+        "label": "Circuit-Breaker Count",
+        "value": "2",
+        "benchmark": "0 expected",
+        "note": "CARO 2020 clause (ii)(b)/(vii) flag (capped at 40); Law 1 Subsidiary Opacity Flag (\u221212 pts applied)",
+        "status": "RED"
+      }
+    ],
+    "capex_runway": null
+  },
+  "valuation": {
+    "model_type": "FCFF_OU_MC",
+    "ke_ind_pct": 17.0,
+    "ke_components": {
+      "rf": 6.8,
+      "erp": 5.5,
+      "illiq": 1.2,
+      "forensic": 3.5,
+      "pledge": 0.0
+    },
+    "wacc_pct": 16.9,
+    "g_implied_pct": 24.0,
+    "g_hist_5y_pct": 14.0,
+    "g_term_pct": 5.5,
+    "ou_theta": 0.4,
+    "mc_paths": 10000,
+    "cmp": 112.0,
+    "mc_p10": 9.0,
+    "mc_p50": 13.0,
+    "mc_p90": 18.0,
+    "prob_undervalued_pct": 0.0
+  },
+  "vpin_flow": {
+    "vpin_z": 1.92,
+    "vpt_inr": 7800,
+    "z_vpt_60d": -1.42,
+    "deliv_per_20d": 24.8,
+    "z_deliv_per": -1.96,
+    "informed_buy_20d": -0.38,
+    "ffav_20d_pct": 6.2,
+    "intraday_range_compression": "2.10\u00d7 (Stress)",
+    "signal_note": ">80% profit parked in overseas subsidiaries, severe Sloan accrual bloat, low CTPR, and retail churn."
+  },
+  "concall_say_do": {
+    "say_do_score": 0.0,
+    "core_pbt_yoy_pct": -8.0,
+    "headline_pat_yoy_pct": 22.0,
+    "optical_beat_flag": true,
+    "caro_flags": [
+      "SEBI interim order citing asset impairment & accounting irregularities"
+    ],
+    "claims": [
+      {
+        "id": "brightcom_fy22-c1",
+        "quarter_made": "FY22 Pre-SEBI Order",
+        "metric_type": "PAT",
+        "target_display": "Pre-event guidance / filing",
+        "actual_display": "Material divergence",
+        "target_period": "Subsequent FY",
+        "status": "MISSED",
+        "score_impact": "+0.00",
+        "speaker": "Historical Public Filing Archive",
+        "pdf_page": 1,
+        "document_name": "BRIGHTCOM_FY22_Archive_Note.pdf",
+        "verbatim_quote": ">80% profit parked in overseas subsidiaries, severe Sloan accrual bloat, low CTPR, and retail churn."
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="PRISM emblem">
+  <!-- Minimalist archival optical prism mark -->
+  <!-- Incoming single white-light baseline ray -->
+  <line x1="6" y1="36" x2="21.5" y2="30.5" stroke="#1B365D" stroke-width="2.1" stroke-linecap="round" />
+  <!-- Subtle internal dispersion chord -->
+  <line x1="21.5" y1="30.5" x2="43.5" y2="30.5" stroke="#1B365D" stroke-width="1.15" stroke-opacity="0.32" />
+  <line x1="21.5" y1="30.5" x2="44.8" y2="34.2" stroke="#14532D" stroke-width="1.05" stroke-opacity="0.28" />
+  <line x1="21.5" y1="30.5" x2="46.2" y2="38.2" stroke="#9A5B13" stroke-width="1.05" stroke-opacity="0.28" />
+  <!-- Three refracted analytical beams (forest green, navy, ochre) -->
+  <line x1="43.5" y1="30.5" x2="58" y2="26.2" stroke="#14532D" stroke-width="2" stroke-linecap="round" />
+  <line x1="44.8" y1="34.2" x2="58" y2="34.2" stroke="#1B365D" stroke-width="2" stroke-linecap="round" />
+  <line x1="46.2" y1="38.2" x2="58" y2="42.4" stroke="#9A5B13" stroke-width="2" stroke-linecap="round" />
+  <!-- Outer equilateral prism architecture -->
+  <polygon points="32,10 53,48 11,48" stroke="#1B365D" stroke-width="2.4" stroke-linejoin="miter" fill="none" />
+  <!-- Quiet inner precision apex line -->
+  <line x1="32" y1="15.5" x2="32" y2="22" stroke="#1B365D" stroke-width="1.1" stroke-opacity="0.35" />
+</svg>

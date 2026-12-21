@@ -1,0 +1,283 @@
+{
+  "is_blowup": false,
+  "identity": {
+    "ticker": "TMB",
+    "name": "Tamilnad Mercantile Bank Ltd.",
+    "exchange": "NSE",
+    "sector_lens": "BFSI",
+    "is_bfsi": true,
+    "cmp": 709.95,
+    "day_change_pct": 3.54,
+    "market_cap_cr": 11242.3,
+    "ev_cr": null,
+    "as_of_date": "2026-12-18",
+    "filing_period": "EOD 2026-12-18 \u00b7 Live v1"
+  },
+  "headline_vs_cash": {
+    "reported": [
+      {
+        "label": "Headline RoA",
+        "value": "1.82%",
+        "delta": "Peer med 1.45%"
+      },
+      {
+        "label": "Reported P/B Multiple",
+        "value": "1.11x",
+        "delta": "BVPS \u20b9638"
+      },
+      {
+        "label": "Headline GNPA %",
+        "value": "1.36%",
+        "delta": "Reported gross NPA"
+      },
+      {
+        "label": "CASA / Deposit Base",
+        "value": "28.4%",
+        "delta": "LDR 82.1%"
+      }
+    ],
+    "cash_truth": [
+      {
+        "label": "Asset Quality Iceberg",
+        "value": "2.48%",
+        "delta": "GNPA+Restruct+SR+W/O"
+      },
+      {
+        "label": "Justified P/B (RI P50)",
+        "value": "1.21x",
+        "delta": "vs 1.11x CMP P/B"
+      },
+      {
+        "label": "Provision Cover (PCR)",
+        "value": "74.6%",
+        "delta": "+110 bps YoY"
+      },
+      {
+        "label": "Unsecured Loan Mix",
+        "value": "4.1%",
+        "delta": "95.9% secured"
+      }
+    ]
+  },
+  "scoring": {
+    "prism_score": 93.9,
+    "trust_score": 863,
+    "ind_m_score": null,
+    "base_score": 93.9,
+    "circuit_breakers": [],
+    "vpin_z": 0.13,
+    "quadrant": "Q2_PATIENT_WATCHLIST",
+    "status_band": "FORTRESS"
+  },
+  "forensics": {
+    "conso_standalone_note": "Law 2 Active: TMB routed strictly to Organ 1B (BFSI). EBITDA, Working Capital & Beneish M-Score disabled.",
+    "detectors": [
+      {
+        "id": "pcr_delta",
+        "label": "PCR vs. Slippage Delta",
+        "value_display": "74.6% (+110 bps)",
+        "threshold_display": "\u2265 70% stable",
+        "status": "GREEN",
+        "formula_note": "Fresh slippage 0.92% (-14 bps YoY)",
+        "blowup_analog": "Yes Bank FY18\u201319"
+      },
+      {
+        "id": "iceberg",
+        "label": "Asset Quality Iceberg",
+        "value_display": "2.48%",
+        "threshold_display": "< 3.5% Green",
+        "status": "GREEN",
+        "formula_note": "(GNPA + Restructured + SR + 12M W/O) / Advances",
+        "blowup_analog": "DHFL / IL&FS"
+      },
+      {
+        "id": "secured",
+        "label": "Unsecured Retail / MFI Mix",
+        "value_display": "4.1%",
+        "threshold_display": "\u2264 15% Green",
+        "status": "GREEN",
+        "formula_note": "95.9% collateralized / secured advances",
+        "blowup_analog": "MFI Stress Cycles"
+      },
+      {
+        "id": "liability",
+        "label": "Liability Franchise (LDR / TD)",
+        "value_display": "LDR 82.1% \u00b7 TD 86%",
+        "threshold_display": "LDR \u2264 85% Green",
+        "status": "AMBER",
+        "formula_note": "CASA 28.4%",
+        "blowup_analog": "DHFL Wholesale ALM"
+      },
+      {
+        "id": "alm",
+        "label": "ALM / -25 bps Repo Cut NIM",
+        "value_display": "-1.5 bps",
+        "threshold_display": "|Impact| \u2264 10 bps",
+        "status": "GREEN",
+        "formula_note": "EBLR 31% / MCLR 44% / Fixed 25%",
+        "blowup_analog": "Rate-Cycle Squeeze"
+      },
+      {
+        "id": "cet1",
+        "label": "CET-1 & Self-Funding RoA",
+        "value_display": "24.8% / 1.82%",
+        "threshold_display": "\u2265 13% / \u2265 1.4%",
+        "status": "GREEN",
+        "formula_note": "ROE 13.8% \u00b7 0 QIP(s) in 3Y",
+        "blowup_analog": "Dilutive PSU Cycles"
+      }
+    ]
+  },
+  "sankey_flow": {
+    "basis_label": "\u20b9100 Gross Income (BFSI)",
+    "revenue": 100,
+    "opex": 58.0,
+    "ebitda": 42.0,
+    "tax_int_other": 14.0,
+    "pat": 28.0,
+    "real_cfo": 24.5,
+    "trapped_wc": 3.5,
+    "caption": "BFSI view: Gross Income \u2192 Opex/Int \u2192 Pre-Prov. Profit \u2192 Provisions/Tax \u2192 Net Profit vs. Asset-Quality Drag (2.48% iceberg)."
+  },
+  "cycle_quadrant": {
+    "x_label": "RoA % (Cycle Pctile)",
+    "y_label": "P/B (5Y Pctile)",
+    "x_pctile": 59,
+    "y_pctile": 86,
+    "current_x": "1.82%",
+    "median_x": "1.45%",
+    "current_y": "1.11x",
+    "median_y": "1.85x",
+    "trail_3y": [
+      {
+        "label": "FY24",
+        "x": 51,
+        "y": 76
+      },
+      {
+        "label": "FY25",
+        "x": 56,
+        "y": 82
+      },
+      {
+        "label": "TTM",
+        "x": 59,
+        "y": 86
+      }
+    ],
+    "verdict": "Compares current RoA profitability regime against 5Y valuation percentile."
+  },
+  "sector_lens_data": {
+    "lens_title": "BFSI Unit-Economics & RoA Tree Lens",
+    "kpis": [
+      {
+        "label": "Net Interest Margin (NIM)",
+        "value": "4.08%",
+        "benchmark": "Med 3.80%",
+        "note": "Asset yield minus funding cost",
+        "status": "GREEN"
+      },
+      {
+        "label": "Provision Coverage (PCR)",
+        "value": "74.6%",
+        "benchmark": "\u2265 70% Green",
+        "note": "+110 bps YoY trend",
+        "status": "GREEN"
+      },
+      {
+        "label": "Repo-Cut (-25 bps) NIM Hit",
+        "value": "-1.5 bps",
+        "benchmark": "\u2264 |10| bps",
+        "note": "EBLR 31% / Fixed 25%",
+        "status": "GREEN"
+      },
+      {
+        "label": "CET-1 Capital Adequacy",
+        "value": "24.8%",
+        "benchmark": "\u2265 13% Green",
+        "note": "RoA 1.82% \u00b7 ROE 13.8%",
+        "status": "GREEN"
+      },
+      {
+        "label": "Unsecured Loan Mix",
+        "value": "4.1%",
+        "benchmark": "\u2264 15% Green",
+        "note": "Collateral & credit-cost buffer",
+        "status": "GREEN"
+      }
+    ],
+    "capex_runway": null
+  },
+  "valuation": {
+    "model_type": "RESIDUAL_INCOME_PB",
+    "ke_ind_pct": 12.7,
+    "ke_components": {
+      "rf": 6.8,
+      "erp": 5.5,
+      "illiq": 0.4,
+      "forensic": 0.0,
+      "pledge": 0.0
+    },
+    "wacc_pct": 12.7,
+    "g_implied_pct": 0.4,
+    "g_hist_5y_pct": 7.7,
+    "g_term_pct": 5.5,
+    "ou_theta": 0.25,
+    "mc_paths": 10000,
+    "cmp": 709.95,
+    "mc_p10": 452.0,
+    "mc_p50": 773.0,
+    "mc_p90": 1177.0,
+    "prob_undervalued_pct": 59.2
+  },
+  "vpin_flow": {
+    "vpin_z": 0.13,
+    "vpt_inr": 12382.0,
+    "z_vpt_60d": 0.72,
+    "deliv_per_20d": 50.3,
+    "z_deliv_per": 0.27,
+    "informed_buy_20d": -0.41,
+    "ffav_20d_pct": 1.49,
+    "intraday_range_compression": "1.21\u00d7",
+    "signal_note": "Clean balance sheet; institutional ticket-size flow remains neutral below the +1.5\u03c3 trigger."
+  },
+  "concall_say_do": {
+    "say_do_score": 75.0,
+    "core_pbt_yoy_pct": 14.7,
+    "headline_pat_yoy_pct": 13.1,
+    "optical_beat_flag": false,
+    "caro_flags": [
+      "Banking Regulation Act & LFAR audit scope (CARO 2020 exempt)."
+    ],
+    "claims": [
+      {
+        "id": "tmb-c1",
+        "quarter_made": "Q1 FY25",
+        "metric_type": "EBITDA_MARGIN",
+        "target_display": "NIM ~4.00% band",
+        "actual_display": "4.08% delivered",
+        "target_period": "FY25",
+        "status": "MET",
+        "speaker": "Managing Director & CEO",
+        "pdf_page": 5,
+        "document_name": "TMB_Q1FY25_Concall_Ref.pdf",
+        "verbatim_quote": "Focus remains on defending net interest margins around 4.00% through secured RAM and gold-backed advances.",
+        "score_impact": "+1.00"
+      },
+      {
+        "id": "tmb-c2",
+        "quarter_made": "Q2 FY25",
+        "metric_type": "REVENUE_GROWTH",
+        "target_display": "12\u201314% Loan growth",
+        "actual_display": "9.8% delivered",
+        "target_period": "FY25",
+        "status": "PARTIAL",
+        "speaker": "Executive Director",
+        "pdf_page": 11,
+        "document_name": "TMB_Q2FY25_Concall_Ref.pdf",
+        "verbatim_quote": "Advance growth expected to accelerate into the 12%\u201314% band as SME branch processing ramps up.",
+        "score_impact": "+0.50"
+      }
+    ]
+  }
+}

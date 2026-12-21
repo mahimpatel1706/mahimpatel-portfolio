@@ -1,0 +1,273 @@
+{
+  "is_blowup": true,
+  "identity": {
+    "ticker": "SATYAM_FY08",
+    "name": "Satyam Computer Services (FY08 Pre-Confession)",
+    "exchange": "NSE",
+    "sector_lens": "CONSUMER_PLATFORMS",
+    "is_bfsi": false,
+    "cmp": 398.0,
+    "day_change_pct": -3.2,
+    "market_cap_cr": 26800.0,
+    "ev_cr": 26800.0,
+    "as_of_date": "FY08 Pre-Confession",
+    "filing_period": "Backtest \u00b7 FY08 Pre-Confession"
+  },
+  "headline_vs_cash": {
+    "reported": [
+      {
+        "label": "Historical Period",
+        "value": "FY08",
+        "delta": "Pre-collapse filing window"
+      },
+      {
+        "label": "Peak MCap (Approx)",
+        "value": "\u20b926,800 Cr",
+        "delta": "-91% subsequent drawdown"
+      },
+      {
+        "label": "PRISM Lead Time",
+        "value": "9 months",
+        "delta": "Prior to public event"
+      },
+      {
+        "label": "Optical Framing",
+        "value": "Growth Story",
+        "delta": "Screeners missed flags"
+      }
+    ],
+    "cash_truth": [
+      {
+        "label": "PRISM Forensic Score",
+        "value": "24 / 100",
+        "delta": "Trust 442/900"
+      },
+      {
+        "label": "Circuit-Breaker Vetoes",
+        "value": "1",
+        "delta": "Ghost cash + 3Y CFO/EBITDA <40% (capped at 35)"
+      },
+      {
+        "label": "Post-Event Drawdown",
+        "value": "-91%",
+        "delta": "Jan 2009 promoter confession of overstated cash & bank balances"
+      },
+      {
+        "label": "VPIN-FLOW Regime",
+        "value": "-1.65\u03c3",
+        "delta": "Q4 WEALTH DESTROYER"
+      }
+    ]
+  },
+  "scoring": {
+    "prism_score": 23.7,
+    "trust_score": 442,
+    "ind_m_score": -1.6,
+    "base_score": 23.7,
+    "circuit_breakers": [
+      "Ghost cash + 3Y CFO/EBITDA <40% (capped at 35)"
+    ],
+    "vpin_z": -1.65,
+    "quadrant": "Q4_WEALTH_DESTROYER",
+    "status_band": "HIGH RISK"
+  },
+  "forensics": {
+    "conso_standalone_note": "Subsidiaries contribute 1.6% of consolidated PAT at 78.6% effective cash tax.",
+    "detectors": [
+      {
+        "id": "cfo_ebitda",
+        "label": "3Y Lease-Adj CFO / EBITDA",
+        "value_display": "38.6%",
+        "threshold_display": "\u2265 75% Green",
+        "status": "RED",
+        "formula_note": "Ind-AS 116 lease outflows deducted from CFO",
+        "blowup_analog": "Cox & Kings / Sintex"
+      },
+      {
+        "id": "sloan",
+        "label": "Sloan Operating Accrual",
+        "value_display": "+5.7%",
+        "threshold_display": "< +4.0% Green",
+        "status": "AMBER",
+        "formula_note": "(PAT \u2212 CFO_adj) / Avg Total Assets",
+        "blowup_analog": "Brightcom / Eros"
+      },
+      {
+        "id": "dsri",
+        "label": "Receivable Elasticity (DSRI)",
+        "value_display": "1.28x",
+        "threshold_display": "\u2264 1.08x Green",
+        "status": "RED",
+        "formula_note": "AR/Sales YoY; 28.0% aged >6M",
+        "blowup_analog": "Manpasand Beverages"
+      },
+      {
+        "id": "cwip",
+        "label": "CWIP Aged >2Y / Gross Block",
+        "value_display": "6.9%",
+        "threshold_display": "< 5.0% Green",
+        "status": "AMBER",
+        "formula_note": "Active CWIP <2Y excluded from penalty",
+        "blowup_analog": "Manpasand / Gensol"
+      },
+      {
+        "id": "ghost_cash",
+        "label": "Cash Yield vs. Cost of Debt",
+        "value_display": "1.4% vs 10.6% Kd",
+        "threshold_display": "\u2265 4.5% or Low Debt",
+        "status": "RED",
+        "formula_note": "Implied yield on \u20b95,040 Cr cash (D/E 0.55x)",
+        "blowup_analog": "Satyam FY08"
+      },
+      {
+        "id": "ctpr",
+        "label": "3Y Cash Tax / P&L Tax (CTPR)",
+        "value_display": "62.4%",
+        "threshold_display": "\u2265 85% Green",
+        "status": "RED",
+        "formula_note": "Cash tax paid (CF) vs current tax (P&L)",
+        "blowup_analog": "Brightcom / Geodesic"
+      },
+      {
+        "id": "gov",
+        "label": "Pledge / CL / RPT Matrix",
+        "value_display": "89% / 16% / 8.7%",
+        "threshold_display": "0% / <15% / <2%",
+        "status": "RED",
+        "formula_note": "Unpledged promoter skin 0.9%",
+        "blowup_analog": "DHFL / ZEEL / Gensol"
+      }
+    ]
+  },
+  "sankey_flow": {
+    "basis_label": "\u20b9100 Revenue Basis (FY08)",
+    "revenue": 100,
+    "opex": 77.6,
+    "ebitda": 22.4,
+    "tax_int_other": 5.4,
+    "pat": 17.0,
+    "real_cfo": 8.6,
+    "trapped_wc": 8.4,
+    "caption": "Backtest: \u20b98.4 per \u20b917.0 reported profit diverted into receivables and non-verifiable cash."
+  },
+  "cycle_quadrant": {
+    "x_label": "OPM % (10Y Pctile)",
+    "y_label": "EV/EBITDA (10Y Pctile)",
+    "x_pctile": 72,
+    "y_pctile": 22,
+    "current_x": "22.4%",
+    "median_x": "21.0%",
+    "current_y": "10.8x",
+    "median_y": "15.4x",
+    "trail_3y": [
+      {
+        "label": "FY06",
+        "x": 68,
+        "y": 51
+      },
+      {
+        "label": "FY07",
+        "x": 70,
+        "y": 39
+      },
+      {
+        "label": "FY08",
+        "x": 72,
+        "y": 22
+      }
+    ],
+    "verdict": "Optical value trap: low P/E masked Ghost Cash & pledge overhang."
+  },
+  "sector_lens_data": {
+    "lens_title": "Pre-Crash Forensic Autopsy Lens",
+    "kpis": [
+      {
+        "label": "3Y CFO / EBITDA",
+        "value": "38.6%",
+        "benchmark": "\u2265 75% Green",
+        "note": "Severe paper-profit divergence",
+        "status": "RED"
+      },
+      {
+        "label": "Sloan Accrual Ratio",
+        "value": "+5.7%",
+        "benchmark": "< +4% Green",
+        "note": "Earnings trapped in balance sheet",
+        "status": "RED"
+      },
+      {
+        "label": "3Y Cash Tax Ratio (CTPR)",
+        "value": "62.4%",
+        "benchmark": "\u2265 85% Green",
+        "note": "Cash paid vs P&L tax provision",
+        "status": "RED"
+      },
+      {
+        "label": "Circuit-Breaker Count",
+        "value": "1",
+        "benchmark": "0 expected",
+        "note": "Ghost cash + 3Y CFO/EBITDA <40% (capped at 35)",
+        "status": "RED"
+      }
+    ],
+    "capex_runway": null
+  },
+  "valuation": {
+    "model_type": "FCFF_OU_MC",
+    "ke_ind_pct": 19.5,
+    "ke_components": {
+      "rf": 6.8,
+      "erp": 5.5,
+      "illiq": 1.2,
+      "forensic": 3.5,
+      "pledge": 2.5
+    },
+    "wacc_pct": 17.8,
+    "g_implied_pct": 24.0,
+    "g_hist_5y_pct": 14.0,
+    "g_term_pct": 5.5,
+    "ou_theta": 0.4,
+    "mc_paths": 10000,
+    "cmp": 398.0,
+    "mc_p10": 0.0,
+    "mc_p50": 16.0,
+    "mc_p90": 40.0,
+    "prob_undervalued_pct": 0.0
+  },
+  "vpin_flow": {
+    "vpin_z": -1.65,
+    "vpt_inr": 92400,
+    "z_vpt_60d": -1.84,
+    "deliv_per_20d": 41.2,
+    "z_deliv_per": -1.12,
+    "informed_buy_20d": -0.52,
+    "ffav_20d_pct": 6.2,
+    "intraday_range_compression": "2.10\u00d7 (Stress)",
+    "signal_note": "Implied cash yield ~1.4% alongside high-cost debt borrowing and extreme promoter pledge overhang."
+  },
+  "concall_say_do": {
+    "say_do_score": 0.0,
+    "core_pbt_yoy_pct": -8.0,
+    "headline_pat_yoy_pct": 22.0,
+    "optical_beat_flag": true,
+    "caro_flags": [
+      "Jan 2009 promoter confession of overstated cash & bank balances"
+    ],
+    "claims": [
+      {
+        "id": "satyam_fy08-c1",
+        "quarter_made": "FY08 Pre-Confession",
+        "metric_type": "PAT",
+        "target_display": "Pre-event guidance / filing",
+        "actual_display": "Material divergence",
+        "target_period": "Subsequent FY",
+        "status": "MISSED",
+        "score_impact": "+0.00",
+        "speaker": "Historical Public Filing Archive",
+        "pdf_page": 1,
+        "document_name": "SATYAM_FY08_Archive_Note.pdf",
+        "verbatim_quote": "Implied cash yield ~1.4% alongside high-cost debt borrowing and extreme promoter pledge overhang."
+      }
+    ]
+  }
+}

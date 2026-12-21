@@ -1,0 +1,286 @@
+{
+  "is_blowup": false,
+  "identity": {
+    "ticker": "DEEPAKNTR",
+    "name": "Deepak Nitrite Ltd.",
+    "exchange": "NSE",
+    "sector_lens": "CHEMICALS_MFG",
+    "is_bfsi": false,
+    "cmp": 1646.6,
+    "day_change_pct": 1.61,
+    "market_cap_cr": 22458.5,
+    "ev_cr": 23626.5,
+    "as_of_date": "2026-12-18",
+    "filing_period": "EOD 2026-12-18 \u00b7 Live v1"
+  },
+  "headline_vs_cash": {
+    "reported": [
+      {
+        "label": "Reported PAT (TTM/FY)",
+        "value": "\u20b9551 Cr",
+        "delta": "-21.0% YoY"
+      },
+      {
+        "label": "Optical P/E Multiple",
+        "value": "40.8x",
+        "delta": "Reported consolidated PAT"
+      },
+      {
+        "label": "Headline Promoter %",
+        "value": "49.1%",
+        "delta": "Ownership baseline"
+      },
+      {
+        "label": "CWIP / Gross Block",
+        "value": "37.5%",
+        "delta": "\u20b91,927 Cr CWIP"
+      }
+    ],
+    "cash_truth": [
+      {
+        "label": "Lease-Adj Free Cash",
+        "value": "\u20b9-680 Cr",
+        "delta": "3Y CFO/EBITDA 59%"
+      },
+      {
+        "label": "Real Cash P/E",
+        "value": "Reinv.",
+        "delta": "Post-capex & Ind-AS 116"
+      },
+      {
+        "label": "Unpledged Promoter Skin",
+        "value": "49.1%",
+        "delta": "0.0% pledged"
+      },
+      {
+        "label": "Aged CWIP (>2Y) / GB",
+        "value": "1.1%",
+        "delta": "IND-M-Score -2.27"
+      }
+    ]
+  },
+  "scoring": {
+    "prism_score": 76.1,
+    "trust_score": 757,
+    "ind_m_score": -2.27,
+    "base_score": 76.1,
+    "circuit_breakers": [],
+    "vpin_z": 0.28,
+    "quadrant": "Q2_PATIENT_WATCHLIST",
+    "status_band": "CLEAN"
+  },
+  "forensics": {
+    "conso_standalone_note": "Subsidiaries contribute 14.0% of consolidated PAT at 33.7% effective cash tax.",
+    "detectors": [
+      {
+        "id": "cfo_ebitda",
+        "label": "3Y Lease-Adj CFO / EBITDA",
+        "value_display": "58.9%",
+        "threshold_display": "\u2265 75% Green",
+        "status": "AMBER",
+        "formula_note": "Ind-AS 116 lease outflows deducted from CFO",
+        "blowup_analog": "Cox & Kings / Sintex"
+      },
+      {
+        "id": "sloan",
+        "label": "Sloan Operating Accrual",
+        "value_display": "+0.4%",
+        "threshold_display": "< +4.0% Green",
+        "status": "GREEN",
+        "formula_note": "(PAT \u2212 CFO_adj) / Avg Total Assets",
+        "blowup_analog": "Brightcom / Eros"
+      },
+      {
+        "id": "dsri",
+        "label": "Receivable Elasticity (DSRI)",
+        "value_display": "1.23x",
+        "threshold_display": "\u2264 1.08x Green",
+        "status": "RED",
+        "formula_note": "AR/Sales YoY; 5.0% aged >6M",
+        "blowup_analog": "Manpasand Beverages"
+      },
+      {
+        "id": "cwip",
+        "label": "CWIP Aged >2Y / Gross Block",
+        "value_display": "1.1%",
+        "threshold_display": "< 5.0% Green",
+        "status": "GREEN",
+        "formula_note": "Active CWIP <2Y excluded from penalty",
+        "blowup_analog": "Manpasand / Gensol"
+      },
+      {
+        "id": "ghost_cash",
+        "label": "Cash Yield vs. Cost of Debt",
+        "value_display": "2.9% / 2.8% Kd",
+        "threshold_display": "\u2265 4.5% or Low Debt",
+        "status": "AMBER",
+        "formula_note": "Implied yield on \u20b9470 Cr cash (D/E 0.28x)",
+        "blowup_analog": "Satyam FY08"
+      },
+      {
+        "id": "ctpr",
+        "label": "3Y Cash Tax / P&L Tax (CTPR)",
+        "value_display": "90.0%",
+        "threshold_display": "\u2265 85% Green",
+        "status": "GREEN",
+        "formula_note": "Cash tax paid (CF) vs current tax (P&L)",
+        "blowup_analog": "Brightcom / Geodesic"
+      },
+      {
+        "id": "gov",
+        "label": "Pledge / CL / RPT Matrix",
+        "value_display": "0% / 9% / 1.4%",
+        "threshold_display": "0% / <15% / <2%",
+        "status": "GREEN",
+        "formula_note": "Unpledged promoter skin 49.1%",
+        "blowup_analog": "DHFL / ZEEL / Gensol"
+      }
+    ]
+  },
+  "sankey_flow": {
+    "basis_label": "\u20b9100 Consolidated Revenue Basis",
+    "revenue": 100,
+    "opex": 86.8,
+    "ebitda": 13.2,
+    "tax_int_other": 6.1,
+    "pat": 7.1,
+    "real_cfo": 4.2,
+    "trapped_wc": 2.9,
+    "caption": "Of \u20b97.1 profit per \u20b9100 revenue, \u20b94.2 converts into 3Y lease-adjusted cash flow; \u20b92.9 absorbed in working capital."
+  },
+  "cycle_quadrant": {
+    "x_label": "OPM % (Cycle Pctile)",
+    "y_label": "EV/EBITDA (5Y Pctile)",
+    "x_pctile": 24,
+    "y_pctile": 13,
+    "current_x": "13.2%",
+    "median_x": "18.5%",
+    "current_y": "23.0x",
+    "median_y": "18.5x",
+    "trail_3y": [
+      {
+        "label": "FY24",
+        "x": 14,
+        "y": 8
+      },
+      {
+        "label": "FY25",
+        "x": 20,
+        "y": 10
+      },
+      {
+        "label": "TTM",
+        "x": 24,
+        "y": 13
+      }
+    ],
+    "verdict": "Tracks current operating margin regime vs. 5Y valuation percentile (OU mean-reversion guard)."
+  },
+  "sector_lens_data": {
+    "lens_title": "Specialty Chemicals & Manufacturing Unit-Economics Lens",
+    "kpis": [
+      {
+        "label": "3Y Lease-Adj CFO / EBITDA",
+        "value": "58.9%",
+        "benchmark": "\u2265 75% Green",
+        "note": "Operating profit realized as cash",
+        "status": "AMBER"
+      },
+      {
+        "label": "Receivable Days (DSO)",
+        "value": "71 days",
+        "benchmark": "Med 62d",
+        "note": "DSRI 1.23x YoY elasticity",
+        "status": "RED"
+      },
+      {
+        "label": "Sales / Capital Turns",
+        "value": "1.9\u00d7",
+        "benchmark": "Med 1.5\u00d7",
+        "note": "Capital reinvestment efficiency",
+        "status": "GREEN"
+      },
+      {
+        "label": "OU Reversion Speed (\u03b8)",
+        "value": "0.45/yr",
+        "benchmark": "Moat 0.20 / Cyc 0.45",
+        "note": "Monte Carlo margin fade speed",
+        "status": "NAVY"
+      },
+      {
+        "label": "Debt / Equity",
+        "value": "0.28x",
+        "benchmark": "< 0.50x Conservative",
+        "note": "Net Debt \u20b91,168 Cr",
+        "status": "GREEN"
+      }
+    ],
+    "capex_runway": {
+      "gross_block_cr": 5137.0,
+      "cwip_cr": 1927.0,
+      "utilization_pct": 84.0,
+      "asset_turnover": 1.9,
+      "current_rev_cr": 7761.0,
+      "potential_rev_cr": 11422.0,
+      "commissioning_note": "\u20b91,927 Cr active CWIP implies ~\u20b93,661 Cr incremental peak revenue capacity at 1.9\u00d7 turns."
+    }
+  },
+  "valuation": {
+    "model_type": "FCFF_OU_MC",
+    "ke_ind_pct": 12.3,
+    "ke_components": {
+      "rf": 6.8,
+      "erp": 5.5,
+      "illiq": 0.0,
+      "forensic": 0.0,
+      "pledge": 0.0
+    },
+    "wacc_pct": 11.7,
+    "g_implied_pct": 19.3,
+    "g_hist_5y_pct": -0.5,
+    "g_term_pct": 5.5,
+    "ou_theta": 0.45,
+    "mc_paths": 10000,
+    "cmp": 1646.6,
+    "mc_p10": 662.0,
+    "mc_p50": 956.0,
+    "mc_p90": 1397.0,
+    "prob_undervalued_pct": 3.6
+  },
+  "vpin_flow": {
+    "vpin_z": 0.28,
+    "vpt_inr": 17938.0,
+    "z_vpt_60d": 0.38,
+    "deliv_per_20d": 50.5,
+    "z_deliv_per": 0.08,
+    "informed_buy_20d": 0.18,
+    "ffav_20d_pct": 2.31,
+    "intraday_range_compression": "0.89\u00d7",
+    "signal_note": "Clean balance sheet; institutional ticket-size flow remains neutral below the +1.5\u03c3 trigger."
+  },
+  "concall_say_do": {
+    "say_do_score": 0.0,
+    "core_pbt_yoy_pct": -21.0,
+    "headline_pat_yoy_pct": -21.0,
+    "optical_beat_flag": false,
+    "caro_flags": [
+      "No material CARO 2020 (ii)(b)/(vii)/(xviii) exceptions flagged in baseline."
+    ],
+    "claims": [
+      {
+        "id": "deepakntr-c1",
+        "quarter_made": "Q4 FY24",
+        "metric_type": "CAPEX_COMMISSION",
+        "target_display": "Fluorination Q3 FY25",
+        "actual_display": "Phased delay",
+        "target_period": "Q3 FY25",
+        "status": "GOALPOST_SHIFT",
+        "speaker": "Chief Operating Officer",
+        "pdf_page": 12,
+        "document_name": "DEEPAKNTR_Q4FY24_Concall_Ref.pdf",
+        "verbatim_quote": "Commercial batches from downstream expansion are targeted subject to customer validation milestones.",
+        "score_impact": "-0.25"
+      }
+    ]
+  }
+}

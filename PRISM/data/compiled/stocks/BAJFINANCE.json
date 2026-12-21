@@ -1,0 +1,269 @@
+{
+  "is_blowup": false,
+  "identity": {
+    "ticker": "BAJFINANCE",
+    "name": "Bajaj Finance Ltd.",
+    "exchange": "NSE",
+    "sector_lens": "BFSI",
+    "is_bfsi": true,
+    "cmp": 1088.0,
+    "day_change_pct": 1.44,
+    "market_cap_cr": 689579.8,
+    "ev_cr": null,
+    "as_of_date": "2026-12-18",
+    "filing_period": "EOD 2026-12-18 \u00b7 Live v1"
+  },
+  "headline_vs_cash": {
+    "reported": [
+      {
+        "label": "Headline RoA",
+        "value": "4.10%",
+        "delta": "Peer med 1.45%"
+      },
+      {
+        "label": "Reported P/B Multiple",
+        "value": "6.05x",
+        "delta": "BVPS \u20b9180"
+      },
+      {
+        "label": "Headline GNPA %",
+        "value": "1.06%",
+        "delta": "Reported gross NPA"
+      },
+      {
+        "label": "CASA / Deposit Base",
+        "value": "TD 68%",
+        "delta": "LDR 84.0%"
+      }
+    ],
+    "cash_truth": [
+      {
+        "label": "Asset Quality Iceberg",
+        "value": "2.40%",
+        "delta": "GNPA+Restruct+SR+W/O"
+      },
+      {
+        "label": "Justified P/B (RI P50)",
+        "value": "1.60x",
+        "delta": "vs 6.05x CMP P/B"
+      },
+      {
+        "label": "Provision Cover (PCR)",
+        "value": "59.0%",
+        "delta": "-120 bps YoY"
+      },
+      {
+        "label": "Unsecured Loan Mix",
+        "value": "33.4%",
+        "delta": "66.6% secured"
+      }
+    ]
+  },
+  "scoring": {
+    "prism_score": 86.3,
+    "trust_score": 818,
+    "ind_m_score": null,
+    "base_score": 86.3,
+    "circuit_breakers": [],
+    "vpin_z": 0.54,
+    "quadrant": "Q2_PATIENT_WATCHLIST",
+    "status_band": "FORTRESS"
+  },
+  "forensics": {
+    "conso_standalone_note": "Law 2 Active: BAJFINANCE routed strictly to Organ 1B (BFSI). EBITDA, Working Capital & Beneish M-Score disabled.",
+    "detectors": [
+      {
+        "id": "pcr_delta",
+        "label": "PCR vs. Slippage Delta",
+        "value_display": "59.0% (-120 bps)",
+        "threshold_display": "\u2265 70% stable",
+        "status": "AMBER",
+        "formula_note": "Fresh slippage 2.02% (+28 bps YoY)",
+        "blowup_analog": "Yes Bank FY18\u201319"
+      },
+      {
+        "id": "iceberg",
+        "label": "Asset Quality Iceberg",
+        "value_display": "2.40%",
+        "threshold_display": "< 3.5% Green",
+        "status": "GREEN",
+        "formula_note": "(GNPA + Restructured + SR + 12M W/O) / Advances",
+        "blowup_analog": "DHFL / IL&FS"
+      },
+      {
+        "id": "secured",
+        "label": "Unsecured Retail / MFI Mix",
+        "value_display": "33.4%",
+        "threshold_display": "\u2264 15% Green",
+        "status": "AMBER",
+        "formula_note": "66.6% collateralized / secured advances",
+        "blowup_analog": "MFI Stress Cycles"
+      },
+      {
+        "id": "liability",
+        "label": "Liability Franchise (LDR / TD)",
+        "value_display": "LDR 84.0% \u00b7 TD 68%",
+        "threshold_display": "LDR \u2264 85% Green",
+        "status": "GREEN",
+        "formula_note": "NBFC wholesale/bond funding mix",
+        "blowup_analog": "DHFL Wholesale ALM"
+      },
+      {
+        "id": "alm",
+        "label": "ALM / -25 bps Repo Cut NIM",
+        "value_display": "+3.8 bps",
+        "threshold_display": "|Impact| \u2264 10 bps",
+        "status": "GREEN",
+        "formula_note": "EBLR 20% / MCLR 15% / Fixed 65%",
+        "blowup_analog": "Rate-Cycle Squeeze"
+      },
+      {
+        "id": "cet1",
+        "label": "CET-1 & Self-Funding RoA",
+        "value_display": "20.8% / 4.10%",
+        "threshold_display": "\u2265 13% / \u2265 1.4%",
+        "status": "GREEN",
+        "formula_note": "ROE 19.6% \u00b7 1 QIP(s) in 3Y",
+        "blowup_analog": "Dilutive PSU Cycles"
+      }
+    ]
+  },
+  "sankey_flow": {
+    "basis_label": "\u20b9100 Gross Income (BFSI)",
+    "revenue": 100,
+    "opex": 58.0,
+    "ebitda": 42.0,
+    "tax_int_other": 14.0,
+    "pat": 28.0,
+    "real_cfo": 24.6,
+    "trapped_wc": 3.4,
+    "caption": "BFSI view: Gross Income \u2192 Opex/Int \u2192 Pre-Prov. Profit \u2192 Provisions/Tax \u2192 Net Profit vs. Asset-Quality Drag (2.40% iceberg)."
+  },
+  "cycle_quadrant": {
+    "x_label": "RoA % (Cycle Pctile)",
+    "y_label": "P/B (5Y Pctile)",
+    "x_pctile": 92,
+    "y_pctile": 97,
+    "current_x": "4.10%",
+    "median_x": "1.45%",
+    "current_y": "6.05x",
+    "median_y": "1.85x",
+    "trail_3y": [
+      {
+        "label": "FY24",
+        "x": 84,
+        "y": 87
+      },
+      {
+        "label": "FY25",
+        "x": 89,
+        "y": 93
+      },
+      {
+        "label": "TTM",
+        "x": 92,
+        "y": 97
+      }
+    ],
+    "verdict": "Compares current RoA profitability regime against 5Y valuation percentile."
+  },
+  "sector_lens_data": {
+    "lens_title": "BFSI Unit-Economics & RoA Tree Lens",
+    "kpis": [
+      {
+        "label": "Net Interest Margin (NIM)",
+        "value": "9.65%",
+        "benchmark": "Med 3.80%",
+        "note": "Asset yield minus funding cost",
+        "status": "GREEN"
+      },
+      {
+        "label": "Provision Coverage (PCR)",
+        "value": "59.0%",
+        "benchmark": "\u2265 70% Green",
+        "note": "-120 bps YoY trend",
+        "status": "AMBER"
+      },
+      {
+        "label": "Repo-Cut (-25 bps) NIM Hit",
+        "value": "+3.8 bps",
+        "benchmark": "\u2264 |10| bps",
+        "note": "EBLR 20% / Fixed 65%",
+        "status": "GREEN"
+      },
+      {
+        "label": "CET-1 Capital Adequacy",
+        "value": "20.8%",
+        "benchmark": "\u2265 13% Green",
+        "note": "RoA 4.10% \u00b7 ROE 19.6%",
+        "status": "GREEN"
+      },
+      {
+        "label": "Unsecured Loan Mix",
+        "value": "33.4%",
+        "benchmark": "\u2264 15% Green",
+        "note": "Collateral & credit-cost buffer",
+        "status": "AMBER"
+      }
+    ],
+    "capex_runway": null
+  },
+  "valuation": {
+    "model_type": "RESIDUAL_INCOME_PB",
+    "ke_ind_pct": 12.3,
+    "ke_components": {
+      "rf": 6.8,
+      "erp": 5.5,
+      "illiq": 0.0,
+      "forensic": 0.0,
+      "pledge": 0.0
+    },
+    "wacc_pct": 12.3,
+    "g_implied_pct": 26.9,
+    "g_hist_5y_pct": 22.6,
+    "g_term_pct": 5.5,
+    "ou_theta": 0.22,
+    "mc_paths": 10000,
+    "cmp": 1088.0,
+    "mc_p10": 166.0,
+    "mc_p50": 287.0,
+    "mc_p90": 440.0,
+    "prob_undervalued_pct": 0.0
+  },
+  "vpin_flow": {
+    "vpin_z": 0.54,
+    "vpt_inr": 75051.0,
+    "z_vpt_60d": 1.32,
+    "deliv_per_20d": 60.6,
+    "z_deliv_per": -0.03,
+    "informed_buy_20d": 0.03,
+    "ffav_20d_pct": 3.15,
+    "intraday_range_compression": "0.95\u00d7",
+    "signal_note": "Clean balance sheet; institutional ticket-size flow remains neutral below the +1.5\u03c3 trigger."
+  },
+  "concall_say_do": {
+    "say_do_score": 100.0,
+    "core_pbt_yoy_pct": 16.9,
+    "headline_pat_yoy_pct": 14.3,
+    "optical_beat_flag": false,
+    "caro_flags": [
+      "Banking Regulation Act & LFAR audit scope (CARO 2020 exempt)."
+    ],
+    "claims": [
+      {
+        "id": "bajfinance-c1",
+        "quarter_made": "FY25 Archive",
+        "metric_type": "REVENUE_GROWTH",
+        "target_display": "Baseline pending PDF batch",
+        "actual_display": "+22.6% CAGR observed",
+        "target_period": "FY25\u2013FY26",
+        "status": "MET",
+        "score_impact": "+1.00",
+        "speaker": "Automated Filing Pipeline",
+        "pdf_page": 1,
+        "document_name": "BAJFINANCE_Annual_Financials.pdf",
+        "verbatim_quote": "Concall transcript PDFs can be parsed locally via `concall_nlp.split_transcript_pdf` once placed in data/raw/."
+      }
+    ]
+  }
+}

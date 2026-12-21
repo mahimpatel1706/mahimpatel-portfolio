@@ -1,0 +1,45 @@
+name: PRISM Daily NSE EOD Update
+
+on:
+  schedule:
+    # 18:15 IST Mon-Fri (12:45 UTC)
+    - cron: '45 12 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh-vpin-flow:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: PRISM
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: PRISM/requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Fetch NSE EOD BhavCopy/MTO & refresh VPIN-FLOW matrices
+        run: python3 -m engines.vpin_flow --update-all --sessions 65
+
+      - name: Commit updated compiled matrices (only if changed)
+        run: |
+          if [ -n "$(git status --porcelain data/compiled web/js/compiled-data.js)" ]; then
+            git config user.name "prism-eod-bot"
+            git config user.email "bot@prismequity.local"
+            git add data/compiled web/js/compiled-data.js
+            git commit -m "chore(prism): refresh NSE EOD VPIN-FLOW matrix [skip ci]"
+            git push
+          else
+            echo "No EOD changes (NSE holiday or already up to date)."
+          fi

@@ -1,0 +1,286 @@
+{
+  "is_blowup": false,
+  "identity": {
+    "ticker": "DIXON",
+    "name": "Dixon Technologies (India) Ltd.",
+    "exchange": "NSE",
+    "sector_lens": "CAPGOODS_EMS",
+    "is_bfsi": false,
+    "cmp": 12942.0,
+    "day_change_pct": 2.07,
+    "market_cap_cr": 79167.5,
+    "ev_cr": 78991.8,
+    "as_of_date": "2026-12-18",
+    "filing_period": "EOD 2026-12-18 \u00b7 Live v1"
+  },
+  "headline_vs_cash": {
+    "reported": [
+      {
+        "label": "Reported PAT (TTM/FY)",
+        "value": "\u20b91,439 Cr",
+        "delta": "+31.3% YoY"
+      },
+      {
+        "label": "Optical P/E Multiple",
+        "value": "55.0x",
+        "delta": "Reported consolidated PAT"
+      },
+      {
+        "label": "Headline Promoter %",
+        "value": "32.4%",
+        "delta": "Ownership baseline"
+      },
+      {
+        "label": "CWIP / Gross Block",
+        "value": "14.9%",
+        "delta": "\u20b9621 Cr CWIP"
+      }
+    ],
+    "cash_truth": [
+      {
+        "label": "Lease-Adj Free Cash",
+        "value": "\u20b9677 Cr",
+        "delta": "3Y CFO/EBITDA 83%"
+      },
+      {
+        "label": "Real Cash P/E",
+        "value": "117.0x",
+        "delta": "Post-capex & Ind-AS 116"
+      },
+      {
+        "label": "Unpledged Promoter Skin",
+        "value": "32.4%",
+        "delta": "0.0% pledged"
+      },
+      {
+        "label": "Aged CWIP (>2Y) / GB",
+        "value": "0.2%",
+        "delta": "IND-M-Score -2.75"
+      }
+    ]
+  },
+  "scoring": {
+    "prism_score": 100.0,
+    "trust_score": 900,
+    "ind_m_score": -2.75,
+    "base_score": 100.0,
+    "circuit_breakers": [],
+    "vpin_z": 0.28,
+    "quadrant": "Q2_PATIENT_WATCHLIST",
+    "status_band": "FORTRESS"
+  },
+  "forensics": {
+    "conso_standalone_note": "Subsidiaries contribute 14.0% of consolidated PAT at 26.7% effective cash tax.",
+    "detectors": [
+      {
+        "id": "cfo_ebitda",
+        "label": "3Y Lease-Adj CFO / EBITDA",
+        "value_display": "83.0%",
+        "threshold_display": "\u2265 75% Green",
+        "status": "GREEN",
+        "formula_note": "Ind-AS 116 lease outflows deducted from CFO",
+        "blowup_analog": "Cox & Kings / Sintex"
+      },
+      {
+        "id": "sloan",
+        "label": "Sloan Operating Accrual",
+        "value_display": "-1.7%",
+        "threshold_display": "< +4.0% Green",
+        "status": "GREEN",
+        "formula_note": "(PAT \u2212 CFO_adj) / Avg Total Assets",
+        "blowup_analog": "Brightcom / Eros"
+      },
+      {
+        "id": "dsri",
+        "label": "Receivable Elasticity (DSRI)",
+        "value_display": "0.75x",
+        "threshold_display": "\u2264 1.08x Green",
+        "status": "GREEN",
+        "formula_note": "AR/Sales YoY; 4.0% aged >6M",
+        "blowup_analog": "Manpasand Beverages"
+      },
+      {
+        "id": "cwip",
+        "label": "CWIP Aged >2Y / Gross Block",
+        "value_display": "0.2%",
+        "threshold_display": "< 5.0% Green",
+        "status": "GREEN",
+        "formula_note": "Active CWIP <2Y excluded from penalty",
+        "blowup_analog": "Manpasand / Gensol"
+      },
+      {
+        "id": "ghost_cash",
+        "label": "Cash Yield vs. Cost of Debt",
+        "value_display": "0.6% / Low Debt",
+        "threshold_display": "\u2265 4.5% or Low Debt",
+        "status": "GREEN",
+        "formula_note": "Implied yield on \u20b91,170 Cr cash (D/E 0.21x)",
+        "blowup_analog": "Satyam FY08"
+      },
+      {
+        "id": "ctpr",
+        "label": "3Y Cash Tax / P&L Tax (CTPR)",
+        "value_display": "90.0%",
+        "threshold_display": "\u2265 85% Green",
+        "status": "GREEN",
+        "formula_note": "Cash tax paid (CF) vs current tax (P&L)",
+        "blowup_analog": "Brightcom / Geodesic"
+      },
+      {
+        "id": "gov",
+        "label": "Pledge / CL / RPT Matrix",
+        "value_display": "0% / 8% / 0.2%",
+        "threshold_display": "0% / <15% / <2%",
+        "status": "GREEN",
+        "formula_note": "Unpledged promoter skin 32.4%",
+        "blowup_analog": "DHFL / ZEEL / Gensol"
+      }
+    ]
+  },
+  "sankey_flow": {
+    "basis_label": "\u20b9100 Consolidated Revenue Basis",
+    "revenue": 100,
+    "opex": 96.1,
+    "ebitda": 3.9,
+    "tax_int_other": 1.0,
+    "pat": 2.9,
+    "real_cfo": 2.4,
+    "trapped_wc": 0.5,
+    "caption": "Of \u20b92.9 profit per \u20b9100 revenue, \u20b92.4 converts into 3Y lease-adjusted cash flow; \u20b90.5 absorbed in working capital."
+  },
+  "cycle_quadrant": {
+    "x_label": "OPM % (Cycle Pctile)",
+    "y_label": "EV/EBITDA (5Y Pctile)",
+    "x_pctile": 12,
+    "y_pctile": 67,
+    "current_x": "3.9%",
+    "median_x": "12.5%",
+    "current_y": "41.7x",
+    "median_y": "24.0x",
+    "trail_3y": [
+      {
+        "label": "FY24",
+        "x": 8,
+        "y": 55
+      },
+      {
+        "label": "FY25",
+        "x": 10,
+        "y": 62
+      },
+      {
+        "label": "TTM",
+        "x": 12,
+        "y": 67
+      }
+    ],
+    "verdict": "Tracks current operating margin regime vs. 5Y valuation percentile (OU mean-reversion guard)."
+  },
+  "sector_lens_data": {
+    "lens_title": "Capital Goods, Cables & EMS Unit-Economics Lens",
+    "kpis": [
+      {
+        "label": "3Y Lease-Adj CFO / EBITDA",
+        "value": "83.0%",
+        "benchmark": "\u2265 75% Green",
+        "note": "Operating profit realized as cash",
+        "status": "GREEN"
+      },
+      {
+        "label": "Receivable Days (DSO)",
+        "value": "49 days",
+        "benchmark": "Med 68d",
+        "note": "DSRI 0.75x YoY elasticity",
+        "status": "GREEN"
+      },
+      {
+        "label": "Sales / Capital Turns",
+        "value": "5.2\u00d7",
+        "benchmark": "Med 2.4\u00d7",
+        "note": "Capital reinvestment efficiency",
+        "status": "GREEN"
+      },
+      {
+        "label": "OU Reversion Speed (\u03b8)",
+        "value": "0.25/yr",
+        "benchmark": "Moat 0.20 / Cyc 0.45",
+        "note": "Monte Carlo margin fade speed",
+        "status": "NAVY"
+      },
+      {
+        "label": "Debt / Equity",
+        "value": "0.21x",
+        "benchmark": "< 0.50x Conservative",
+        "note": "Net Debt \u20b9-176 Cr",
+        "status": "GREEN"
+      }
+    ],
+    "capex_runway": {
+      "gross_block_cr": 4172.0,
+      "cwip_cr": 621.0,
+      "utilization_pct": 85.0,
+      "asset_turnover": 5.2,
+      "current_rev_cr": 48537.0,
+      "potential_rev_cr": 51768.0,
+      "commissioning_note": "\u20b9621 Cr active CWIP implies ~\u20b93,231 Cr incremental peak revenue capacity at 5.2\u00d7 turns."
+    }
+  },
+  "valuation": {
+    "model_type": "FCFF_OU_MC",
+    "ke_ind_pct": 12.3,
+    "ke_components": {
+      "rf": 6.8,
+      "erp": 5.5,
+      "illiq": 0.0,
+      "forensic": 0.0,
+      "pledge": 0.0
+    },
+    "wacc_pct": 12.3,
+    "g_implied_pct": 33.4,
+    "g_hist_5y_pct": 45.0,
+    "g_term_pct": 5.5,
+    "ou_theta": 0.25,
+    "mc_paths": 10000,
+    "cmp": 12942.0,
+    "mc_p10": 7820.0,
+    "mc_p50": 13974.0,
+    "mc_p90": 23392.0,
+    "prob_undervalued_pct": 56.9
+  },
+  "vpin_flow": {
+    "vpin_z": 0.28,
+    "vpt_inr": 100143.0,
+    "z_vpt_60d": 1.11,
+    "deliv_per_20d": 31.8,
+    "z_deliv_per": -0.36,
+    "informed_buy_20d": -0.08,
+    "ffav_20d_pct": 5.84,
+    "intraday_range_compression": "0.83\u00d7",
+    "signal_note": "Clean balance sheet; institutional ticket-size flow remains neutral below the +1.5\u03c3 trigger."
+  },
+  "concall_say_do": {
+    "say_do_score": 100.0,
+    "core_pbt_yoy_pct": 31.7,
+    "headline_pat_yoy_pct": 31.3,
+    "optical_beat_flag": false,
+    "caro_flags": [
+      "No material CARO 2020 (ii)(b)/(vii)/(xviii) exceptions flagged in baseline."
+    ],
+    "claims": [
+      {
+        "id": "dixon-c1",
+        "quarter_made": "FY25 Archive",
+        "metric_type": "REVENUE_GROWTH",
+        "target_display": "Baseline pending PDF batch",
+        "actual_display": "+45.0% CAGR observed",
+        "target_period": "FY25\u2013FY26",
+        "status": "MET",
+        "score_impact": "+1.00",
+        "speaker": "Automated Filing Pipeline",
+        "pdf_page": 1,
+        "document_name": "DIXON_Annual_Financials.pdf",
+        "verbatim_quote": "Concall transcript PDFs can be parsed locally via `concall_nlp.split_transcript_pdf` once placed in data/raw/."
+      }
+    ]
+  }
+}

@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PRISM — See Through the Numbers | Institutional Equity Forensics</title>
+  <link rel="icon" type="image/svg+xml" href="assets/prism-logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body data-truth-mode="reported">
+  <!-- Live Build / Provenance Notice -->
+  <div class="specimen-strip" role="status">
+    <div id="status-strip-text">
+      <strong>PRISM v1.0 Live Matrix</strong> — Hydrating official NSE EOD BhavCopy/MTO archives and consolidated financials.
+    </div>
+    <span class="mono" id="status-strip-meta">v1.0 · 34 NSE Live / 6 Blowup Backtests</span>
+  </div>
+
+  <!-- Masthead -->
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand-lockup">
+        <span class="brand-mark-wrap">
+          <img class="brand-mark" src="assets/prism-logo.svg" alt="PRISM emblem" width="28" height="28" />
+        </span>
+        <span class="brand-word">PRISM</span>
+        <span class="brand-tagline">See Through the Numbers</span>
+      </div>
+
+      <nav class="primary-nav" role="tablist" aria-label="PRISM Views">
+        <button class="nav-tab" role="tab" data-view="radar" aria-selected="true">Alpha Radar</button>
+        <button class="nav-tab" role="tab" data-view="dossier" aria-selected="false">Company Dossier</button>
+        <button class="nav-tab" role="tab" data-view="blowups" aria-selected="false">Blowup Forensics</button>
+        <button class="nav-tab" role="tab" data-view="xray" aria-selected="false">Portfolio X-Ray</button>
+      </nav>
+
+      <div class="masthead-actions">
+        <button class="btn-tool" id="btn-open-search" type="button" aria-label="Search tickers">
+          Search <span class="kbd">/</span>
+        </button>
+        <button class="btn-tool" id="btn-theme-toggle" type="button" aria-label="Toggle color theme">
+          Ink Theme
+        </button>
+        <button class="btn-tool is-primary" id="btn-print-sheet" type="button">
+          Print IC Sheet
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Print-only Header -->
+  <div class="print-header">
+    <span class="ph-brand" style="display:inline-flex;align-items:center;gap:8px;">
+      <img src="assets/prism-logo.svg" alt="" width="20" height="20" />
+      PRISM — INSTITUTIONAL IC TEAR-SHEET
+    </span>
+    <span class="ph-meta" id="print-meta">SCHEMA PREVIEW · ANALYTICS ONLY · NOT SEBI INVESTMENT ADVICE</span>
+  </div>
+
+  <!-- Broadsheet Asymmetric Workspace -->
+  <main class="workspace">
+    <!-- Left Index Rail -->
+    <aside class="index-rail" aria-label="Universe index">
+      <div class="rail-head">
+        <span class="rail-title">Coverage Index</span>
+        <span class="rail-count" id="rail-count">0 names</span>
+      </div>
+      <div class="rail-filter" id="rail-lens-filters" role="group" aria-label="Filter by sector lens">
+        <button class="chip-btn" data-lens="ALL" aria-pressed="true">All</button>
+        <button class="chip-btn" data-lens="BFSI" aria-pressed="false">BFSI</button>
+        <button class="chip-btn" data-lens="CAPGOODS_EMS" aria-pressed="false">CapGoods</button>
+        <button class="chip-btn" data-lens="CHEMICALS_MFG" aria-pressed="false">Chem</button>
+        <button class="chip-btn" data-lens="HOSPITALS" aria-pressed="false">Hospitals</button>
+        <button class="chip-btn" data-lens="CONSUMER_PLATFORMS" aria-pressed="false">Platform</button>
+      </div>
+      <ul class="rail-list" id="rail-list"></ul>
+      <div class="rail-foot">
+        <strong>Law 2 Active:</strong> BFSI tickers bypass EBITDA &amp; Beneish M-Score and route to the 6-factor balance-sheet audit.
+      </div>
+    </aside>
+
+    <!-- Primary Analytical Canvas -->
+    <div class="canvas">
+      <!-- VIEW 1: ALPHA RADAR -->
+      <section class="view-panel is-active" id="view-radar" role="tabpanel" aria-label="Alpha Radar">
+        <div class="editorial-lead">
+          <div>
+            <div class="eyebrow">PRISM × VPIN-FLOW Cross-Section</div>
+            <h1>Institutional Alpha Radar</h1>
+            <p class="subtitle">
+              Separating clean cash-compounders with stealth institutional delivery accumulation from optical growth stories and operator churn. Click any marker or ledger row to open its full dossier.
+            </p>
+          </div>
+          <div class="mono" style="font-size: var(--text-xs); color: var(--ink-muted); text-align: right;">
+            <div>Axis X: PRISM Forensic Score (0–100)</div>
+            <div>Axis Y: VPIN-FLOW Z-Score (σ)</div>
+          </div>
+        </div>
+
+        <article class="sheet-card">
+          <div class="card-kicker">
+            <div class="kicker-row">
+              <h2>4-Quadrant Conviction &amp; Trap Matrix</h2>
+              <span class="meta-tag">Q1 ≥ 72 &amp; ≥ +1.5σ · Q3/Q4 &lt; 55</span>
+            </div>
+            <div id="radar-lens-filters" style="display:flex; flex-wrap:wrap; gap:5px; margin-top:6px;" role="group" aria-label="Filter radar by sector lens">
+              <button class="chip-btn" data-lens="ALL" aria-pressed="true">All Lenses</button>
+              <button class="chip-btn" data-lens="BFSI" aria-pressed="false">BFSI</button>
+              <button class="chip-btn" data-lens="CAPGOODS_EMS" aria-pressed="false">CapGoods</button>
+              <button class="chip-btn" data-lens="CHEMICALS_MFG" aria-pressed="false">Chemicals</button>
+              <button class="chip-btn" data-lens="HOSPITALS" aria-pressed="false">Hospitals</button>
+              <button class="chip-btn" data-lens="CONSUMER_PLATFORMS" aria-pressed="false">Platforms</button>
+            </div>
+          </div>
+          <div class="chart-stage" id="radar-chart-mount"></div>
+          <div class="chart-caption">
+            <span><strong>Quadrants:</strong> Q1 Conviction Alpha · Q2 Patient Watchlist · Q3 Operator Trap · Q4 Wealth Destroyer</span>
+            <span>Hover any point for VPT / Delivery details · Click to inspect</span>
+          </div>
+        </article>
+
+        <article class="sheet-card">
+          <div class="card-kicker">
+            <h2>Cross-Sectional Screener Ledger</h2>
+            <span class="meta" id="radar-table-meta">Sorted by PRISM Score</span>
+          </div>
+          <div class="table-wrap">
+            <table class="ledger" id="radar-ledger-table">
+              <thead>
+                <tr>
+                  <th>Ticker / Company</th>
+                  <th>Sector Lens</th>
+                  <th class="num">CMP (₹)</th>
+                  <th class="num">PRISM (0–100)</th>
+                  <th class="num">Trust</th>
+                  <th class="num">VPIN Z</th>
+                  <th class="num">Say-Do</th>
+                  <th class="num">Prob &lt; IV</th>
+                  <th>Quadrant</th>
+                </tr>
+              </thead>
+              <tbody id="radar-ledger-body"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <!-- VIEW 2: COMPANY DOSSIER -->
+      <section class="view-panel" id="view-dossier" role="tabpanel" aria-label="Company Dossier">
+        <article class="sheet-card accent-left" id="dossier-header-card"></article>
+
+        <div class="sheet-grid-asym">
+          <article class="sheet-card" id="dossier-forensics-card"></article>
+          <article class="sheet-card" id="dossier-lens-card"></article>
+        </div>
+
+        <div class="sheet-grid-2">
+          <article class="sheet-card" id="dossier-sankey-card">
+            <div class="card-kicker">
+              <div class="kicker-row">
+                <h3 id="sankey-title">End-to-End Cash Pipeline</h3>
+                <span class="meta-tag">₹100 Basis</span>
+              </div>
+              <div class="kicker-sub" id="sankey-meta">Ind-AS 116 Adjusted</div>
+            </div>
+            <div class="chart-stage" id="sankey-chart-mount"></div>
+            <div class="chart-caption" id="sankey-caption"></div>
+          </article>
+
+          <article class="sheet-card" id="dossier-cycle-card">
+            <div class="card-kicker">
+              <div class="kicker-row">
+                <h3>10Y Margin &amp; Valuation Cycle</h3>
+                <span class="meta-tag">2×2 Quadrant</span>
+              </div>
+              <div class="kicker-sub" id="cycle-meta">Historical 10Y Percentile Trail</div>
+            </div>
+            <div class="chart-stage" id="cycle-chart-mount"></div>
+            <div class="chart-caption" id="cycle-caption"></div>
+          </article>
+        </div>
+
+        <div class="sheet-grid-asym">
+          <article class="sheet-card" id="dossier-mc-card">
+            <div class="card-kicker">
+              <div class="kicker-row">
+                <h3 id="mc-title">10,000-Path Ornstein-Uhlenbeck DCF Density</h3>
+                <span class="meta-tag" id="mc-tag">OU 10k Paths</span>
+              </div>
+              <div class="kicker-sub" id="mc-meta">Ke_IND Bottom-Up Hurdle</div>
+            </div>
+            <div class="chart-stage" id="mc-chart-mount"></div>
+            <div class="chart-caption" id="mc-caption"></div>
+          </article>
+
+          <article class="sheet-card" id="dossier-vpin-card"></article>
+        </div>
+
+        <article class="sheet-card" id="dossier-saydo-card"></article>
+      </section>
+
+      <!-- VIEW 3: BLOWUP FORENSICS -->
+      <section class="view-panel" id="view-blowups" role="tabpanel" aria-label="Blowup Forensics">
+        <div class="editorial-lead">
+          <div>
+            <div class="eyebrow">Historical Backtest Validation</div>
+            <h1>Pre-Crash Indian Blowup Autopsies</h1>
+            <p class="subtitle">
+              Point-in-time disclosures evaluated strictly prior to public restatements or collapse events. Every v1 release must pass automated assertions confirming early Red / Circuit-Breaker flags across all 6 historical cases.
+            </p>
+          </div>
+          <span class="stamp red">Circuit-Breaker Calibration Suite</span>
+        </div>
+
+        <div class="blowup-grid" id="blowup-grid"></div>
+      </section>
+
+      <!-- VIEW 4: PORTFOLIO X-RAY -->
+      <section class="view-panel" id="view-xray" role="tabpanel" aria-label="Portfolio X-Ray">
+        <div class="editorial-lead">
+          <div>
+            <div class="eyebrow">Client-Side Private Analysis</div>
+            <h1>Demat Portfolio Forensic X-Ray</h1>
+            <p class="subtitle">
+              Upload a CSV with columns <code>ticker, weight</code> (or <code>ticker, value</code>). Processing executes strictly in your browser memory — zero holdings leave your machine.
+            </p>
+          </div>
+          <button class="btn-tool is-primary" id="btn-load-sample-csv" type="button">
+            Load Sample Portfolio
+          </button>
+        </div>
+
+        <article class="sheet-card">
+          <div class="dropzone" id="csv-dropzone">
+            <p>Drop a holdings CSV file here, or choose a file from disk.</p>
+            <input type="file" id="csv-file-input" accept=".csv,text/csv" class="sr-only" />
+            <label for="csv-file-input" class="btn-tool">Select CSV File</label>
+          </div>
+        </article>
+
+        <article class="sheet-card" id="xray-result-card" style="display: none;"></article>
+      </section>
+    </div>
+  </main>
+
+  <!-- Regulatory Footer -->
+  <footer class="site-footer">
+    <div>
+      <strong>Analytical Disclaimer:</strong> PRISM is strictly a financial data, accounting-ratio, and statutory-disclosure analytics tool for educational and research purposes. It does <strong>not</strong> constitute SEBI-registered investment advice, equity recommendations, or target prices. All forensic labels describe mathematical filing indicators, never accusations of misconduct.
+    </div>
+    <div class="shortcuts-hint">
+      Keys: <span class="kbd">/</span> Search &nbsp; <span class="kbd">T</span> Cash Toggle &nbsp; <span class="kbd">Esc</span> Close
+    </div>
+  </footer>
+
+  <!-- Hover Tooltip -->
+  <div class="chart-tooltip" id="chart-tooltip" role="tooltip"></div>
+
+  <!-- Slide-Over Verbatim Concall Citation Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="citation-drawer" id="citation-drawer" aria-hidden="true" aria-label="Verbatim Transcript Citation">
+    <div class="drawer-head">
+      <div>
+        <div class="mono" style="font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-muted);">
+          Verified Transcript Source
+        </div>
+        <h3 id="drawer-title" style="font-family: var(--font-serif); font-size: var(--text-lg); margin-top: 2px;">Citation</h3>
+      </div>
+      <button class="btn-tool" id="btn-close-drawer" type="button">Close</button>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+  </aside>
+
+  <!-- Command Palette Search & Demand-Validation Waitlist Modal -->
+  <div class="modal-backdrop" id="palette-backdrop" aria-hidden="true">
+    <div class="palette-box" role="dialog" aria-modal="true" aria-label="Search tickers or request coverage">
+      <div class="palette-input-wrap">
+        <span class="mono" style="color: var(--ink-muted); font-size: var(--text-sm);">NSE:</span>
+        <input
+          type="text"
+          id="palette-input"
+          class="palette-input"
+          placeholder="Jump to ticker (e.g. BLS, TMB, POLYCAB) or test waitlist..."
+          autocomplete="off"
+        />
+        <span class="kbd">Esc</span>
+      </div>
+      <ul class="palette-results" id="palette-results"></ul>
+      <div id="palette-waitlist" class="waitlist-form" style="display: none;">
+        <div style="font-size: var(--text-sm); color: var(--ink-primary);">
+          <strong id="waitlist-ticker-label">TICKER</strong> is outside the preview universe.
+        </div>
+        <p style="font-size: var(--text-xs); color: var(--ink-muted);">
+          Version 1 Beta covers 34 flagship NSE stocks + 6 historical blowup backtests. Submit your email to prioritize this ticker in the Nifty 500 Pilot (saved locally in ₹0 mode).
+        </p>
+        <input type="email" id="waitlist-email" placeholder="analyst@firm.in" required />
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+          <button class="btn-tool is-primary" id="btn-submit-waitlist" type="button">Request Coverage</button>
+          <span id="waitlist-feedback" class="mono" style="font-size: var(--text-xs); color: var(--ink-green);"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ordered classic scripts (works both via file:// double-click AND http://localhost) -->
+  <script defer src="js/compiled-data.js"></script>
+  <script defer src="js/charts.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>

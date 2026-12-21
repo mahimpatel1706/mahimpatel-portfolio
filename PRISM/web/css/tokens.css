@@ -1,0 +1,192 @@
+/* ==========================================================================
+   PRISM — Design Tokens (Archival Institutional Broadsheet)
+   Inspired by Financial Times × Koyfin × Edward Tufte
+   Zero neon gradients · Zero glassmorphism · Crisp 1px hairline geometry
+   ========================================================================== */
+
+:root {
+  /* Paper & Ink Surfaces */
+  --bg-paper: #f5f2eb;
+  --bg-sheet: #fdfcf9;
+  --bg-subtle: #ede8dc;
+  --bg-hover: #efeae0;
+  --bg-inverse: #141923;
+
+  /* Editorial Ink Hierarchy */
+  --ink-primary: #141923;
+  --ink-secondary: #37404e;
+  --ink-muted: #5d6673;
+  --ink-faint: #848c96;
+  --ink-inverse: #f5f2eb;
+
+  /* Hairline Rules */
+  --rule-light: #dcd6ca;
+  --rule-mid: #c2b9a8;
+  --rule-strong: #2b313c;
+
+  /* Desaturated Semantic Ink Tokens */
+  --ink-navy: #1b365d;
+  --ink-navy-bg: rgba(27, 54, 93, 0.08);
+  --ink-green: #14532d;
+  --ink-green-bg: rgba(20, 83, 45, 0.09);
+  --ink-ochre: #9a5b13;
+  --ink-ochre-bg: rgba(154, 91, 19, 0.1);
+  --ink-crimson: #991b1b;
+  --ink-crimson-bg: rgba(153, 27, 27, 0.09);
+
+  /* Toggle Mode Accent (dynamically shifted in cash_truth mode) */
+  --mode-accent: var(--ink-navy);
+  --mode-accent-bg: var(--ink-navy-bg);
+
+  /* Typography */
+  --font-serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+
+  /* Modular Type Scale */
+  --text-xs: 0.71875rem;  /* 11.5px */
+  --text-sm: 0.8125rem;   /* 13px */
+  --text-base: 0.90625rem;/* 14.5px */
+  --text-md: 1.0625rem;   /* 17px */
+  --text-lg: 1.375rem;    /* 22px */
+  --text-xl: 1.875rem;    /* 30px */
+  --text-2xl: 2.35rem;    /* 37.6px */
+
+  /* Spacing Scale */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.25rem;
+  --sp-6: 1.5rem;
+  --sp-8: 2rem;
+  --sp-10: 2.5rem;
+
+  /* Geometry (Archival sharp corners) */
+  --radius-xs: 2px;
+  --radius-sm: 3px;
+  --radius-md: 4px;
+
+  /* Subtle Paper Elevation (no glow) */
+  --shadow-sheet: 0 1px 2px rgba(20, 25, 35, 0.04);
+  --shadow-drawer: -12px 0 36px rgba(20, 25, 35, 0.14);
+  --shadow-modal: 0 18px 48px rgba(20, 25, 35, 0.2);
+
+  /* Layout Metrics */
+  --masthead-h: 58px;
+  --rail-w: 292px;
+  --container-max: 1420px;
+
+  /* Tactile Transitions */
+  --ease-mechanical: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 140ms;
+  --dur-med: 240ms;
+}
+
+/* Optional Matte Charcoal Desk Theme (zero neon) */
+[data-theme="dark"] {
+  --bg-paper: #12151b;
+  --bg-sheet: #181c24;
+  --bg-subtle: #1f242f;
+  --bg-hover: #242a37;
+  --bg-inverse: #eae6dd;
+
+  --ink-primary: #eae6dd;
+  --ink-secondary: #cbc5b8;
+  --ink-muted: #9aa0aa;
+  --ink-faint: #6f7682;
+  --ink-inverse: #141923;
+
+  --rule-light: #2b313d;
+  --rule-mid: #3a4252;
+  --rule-strong: #c9c3b6;
+
+  --ink-navy: #8ba8d6;
+  --ink-navy-bg: rgba(139, 168, 214, 0.12);
+  --ink-green: #6fbf8d;
+  --ink-green-bg: rgba(111, 191, 141, 0.12);
+  --ink-ochre: #dfa456;
+  --ink-ochre-bg: rgba(223, 164, 86, 0.13);
+  --ink-crimson: #e07a7a;
+  --ink-crimson-bg: rgba(224, 122, 122, 0.13);
+
+  --shadow-sheet: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-drawer: -12px 0 36px rgba(0, 0, 0, 0.52);
+  --shadow-modal: 0 22px 54px rgba(0, 0, 0, 0.58);
+}
+
+/* Cash-Truth Mode shifts dossier accent cleanly from Navy -> Forest Green */
+body[data-truth-mode="cash_truth"] {
+  --mode-accent: var(--ink-green);
+  --mode-accent-bg: var(--ink-green-bg);
+}
+
+/* Base Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-paper);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.5;
+  transition: background-color var(--dur-med) var(--ease-mechanical),
+    color var(--dur-med) var(--ease-mechanical);
+}
+
+h1, h2, h3, h4, p, ul, ol, figure, blockquote {
+  margin: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: var(--ink-navy);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Tabular numeral discipline across financial data */
+.num,
+.mono,
+td.num,
+th.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

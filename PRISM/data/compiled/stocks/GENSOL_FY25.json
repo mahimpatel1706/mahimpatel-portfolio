@@ -1,0 +1,274 @@
+{
+  "is_blowup": true,
+  "identity": {
+    "ticker": "GENSOL_FY25",
+    "name": "Gensol Engineering (FY24\u201325 Stress Snapshot)",
+    "exchange": "NSE",
+    "sector_lens": "CAPGOODS_EMS",
+    "is_bfsi": false,
+    "cmp": 840.0,
+    "day_change_pct": -3.2,
+    "market_cap_cr": 3180.0,
+    "ev_cr": 3180.0,
+    "as_of_date": "FY24\u201325 Stress Snapshot",
+    "filing_period": "Backtest \u00b7 FY24\u201325 Stress Snapshot"
+  },
+  "headline_vs_cash": {
+    "reported": [
+      {
+        "label": "Historical Period",
+        "value": "FY24\u201325",
+        "delta": "Pre-collapse filing window"
+      },
+      {
+        "label": "Peak MCap (Approx)",
+        "value": "\u20b93,180 Cr",
+        "delta": "-85%+ subsequent drawdown"
+      },
+      {
+        "label": "PRISM Lead Time",
+        "value": "Pre-Enforcement",
+        "delta": "Prior to public event"
+      },
+      {
+        "label": "Optical Framing",
+        "value": "Growth Story",
+        "delta": "Screeners missed flags"
+      }
+    ],
+    "cash_truth": [
+      {
+        "label": "PRISM Forensic Score",
+        "value": "24 / 100",
+        "delta": "Trust 446/900"
+      },
+      {
+        "label": "Circuit-Breaker Vetoes",
+        "value": "2",
+        "delta": "CARO 2020 clause (ii)(b)/(vii) flag (capped at 40)"
+      },
+      {
+        "label": "Post-Event Drawdown",
+        "value": "-85%+",
+        "delta": "2025 rating downgrade, debt-service & governance enforcement actions"
+      },
+      {
+        "label": "VPIN-FLOW Regime",
+        "value": "+1.65\u03c3",
+        "delta": "Q3 OPERATOR TRAP"
+      }
+    ]
+  },
+  "scoring": {
+    "prism_score": 24.3,
+    "trust_score": 446,
+    "ind_m_score": -1.42,
+    "base_score": 24.3,
+    "circuit_breakers": [
+      "CARO 2020 clause (ii)(b)/(vii) flag (capped at 40)",
+      "Ghost cash + 3Y CFO/EBITDA <40% (capped at 35)"
+    ],
+    "vpin_z": 1.65,
+    "quadrant": "Q3_OPERATOR_TRAP",
+    "status_band": "HIGH RISK"
+  },
+  "forensics": {
+    "conso_standalone_note": "Subsidiaries contribute 13.6% of consolidated PAT at 25.0% effective cash tax.",
+    "detectors": [
+      {
+        "id": "cfo_ebitda",
+        "label": "3Y Lease-Adj CFO / EBITDA",
+        "value_display": "15.8%",
+        "threshold_display": "\u2265 75% Green",
+        "status": "RED",
+        "formula_note": "Ind-AS 116 lease outflows deducted from CFO",
+        "blowup_analog": "Cox & Kings / Sintex"
+      },
+      {
+        "id": "sloan",
+        "label": "Sloan Operating Accrual",
+        "value_display": "+2.7%",
+        "threshold_display": "< +4.0% Green",
+        "status": "GREEN",
+        "formula_note": "(PAT \u2212 CFO_adj) / Avg Total Assets",
+        "blowup_analog": "Brightcom / Eros"
+      },
+      {
+        "id": "dsri",
+        "label": "Receivable Elasticity (DSRI)",
+        "value_display": "1.53x",
+        "threshold_display": "\u2264 1.08x Green",
+        "status": "RED",
+        "formula_note": "AR/Sales YoY; 26.0% aged >6M",
+        "blowup_analog": "Manpasand Beverages"
+      },
+      {
+        "id": "cwip",
+        "label": "CWIP Aged >2Y / Gross Block",
+        "value_display": "16.5%",
+        "threshold_display": "< 5.0% Green",
+        "status": "RED",
+        "formula_note": "Active CWIP <2Y excluded from penalty",
+        "blowup_analog": "Manpasand / Gensol"
+      },
+      {
+        "id": "ghost_cash",
+        "label": "Cash Yield vs. Cost of Debt",
+        "value_display": "1.7% vs 10.2% Kd",
+        "threshold_display": "\u2265 4.5% or Low Debt",
+        "status": "RED",
+        "formula_note": "Implied yield on \u20b9820 Cr cash (D/E 2.15x)",
+        "blowup_analog": "Satyam FY08"
+      },
+      {
+        "id": "ctpr",
+        "label": "3Y Cash Tax / P&L Tax (CTPR)",
+        "value_display": "46.5%",
+        "threshold_display": "\u2265 85% Green",
+        "status": "RED",
+        "formula_note": "Cash tax paid (CF) vs current tax (P&L)",
+        "blowup_analog": "Brightcom / Geodesic"
+      },
+      {
+        "id": "gov",
+        "label": "Pledge / CL / RPT Matrix",
+        "value_display": "78% / 52% / 21.3%",
+        "threshold_display": "0% / <15% / <2%",
+        "status": "RED",
+        "formula_note": "Unpledged promoter skin 13.2%",
+        "blowup_analog": "DHFL / ZEEL / Gensol"
+      }
+    ]
+  },
+  "sankey_flow": {
+    "basis_label": "\u20b9100 Revenue Basis (FY25)",
+    "revenue": 100,
+    "opex": 72.4,
+    "ebitda": 27.6,
+    "tax_int_other": 19.2,
+    "pat": 8.4,
+    "real_cfo": 2.1,
+    "trapped_wc": 6.3,
+    "caption": "Backtest: Heavy debt service + working-capital absorption left minimal cash flow."
+  },
+  "cycle_quadrant": {
+    "x_label": "OPM % (10Y Pctile)",
+    "y_label": "EV/EBITDA (10Y Pctile)",
+    "x_pctile": 82,
+    "y_pctile": 89,
+    "current_x": "27.6%",
+    "median_x": "16.5%",
+    "current_y": "18.4x",
+    "median_y": "10.2x",
+    "trail_3y": [
+      {
+        "label": "FY23",
+        "x": 62,
+        "y": 55
+      },
+      {
+        "label": "FY24",
+        "x": 76,
+        "y": 78
+      },
+      {
+        "label": "FY25",
+        "x": 82,
+        "y": 89
+      }
+    ],
+    "verdict": "High-leverage expansion narrative sitting in peak danger zone."
+  },
+  "sector_lens_data": {
+    "lens_title": "Pre-Crash Forensic Autopsy Lens",
+    "kpis": [
+      {
+        "label": "3Y CFO / EBITDA",
+        "value": "15.8%",
+        "benchmark": "\u2265 75% Green",
+        "note": "Severe paper-profit divergence",
+        "status": "RED"
+      },
+      {
+        "label": "Sloan Accrual Ratio",
+        "value": "+2.7%",
+        "benchmark": "< +4% Green",
+        "note": "Earnings trapped in balance sheet",
+        "status": "RED"
+      },
+      {
+        "label": "3Y Cash Tax Ratio (CTPR)",
+        "value": "46.5%",
+        "benchmark": "\u2265 85% Green",
+        "note": "Cash paid vs P&L tax provision",
+        "status": "RED"
+      },
+      {
+        "label": "Circuit-Breaker Count",
+        "value": "2",
+        "benchmark": "0 expected",
+        "note": "CARO 2020 clause (ii)(b)/(vii) flag (capped at 40); Ghost cash + 3Y CFO/EBITDA <40% (capped at 35)",
+        "status": "RED"
+      }
+    ],
+    "capex_runway": null
+  },
+  "valuation": {
+    "model_type": "FCFF_OU_MC",
+    "ke_ind_pct": 19.5,
+    "ke_components": {
+      "rf": 6.8,
+      "erp": 5.5,
+      "illiq": 1.2,
+      "forensic": 3.5,
+      "pledge": 2.5
+    },
+    "wacc_pct": 16.0,
+    "g_implied_pct": 24.0,
+    "g_hist_5y_pct": 14.0,
+    "g_term_pct": 5.5,
+    "ou_theta": 0.4,
+    "mc_paths": 10000,
+    "cmp": 840.0,
+    "mc_p10": 0.0,
+    "mc_p50": 0.0,
+    "mc_p90": 0.0,
+    "prob_undervalued_pct": 0.0
+  },
+  "vpin_flow": {
+    "vpin_z": 1.65,
+    "vpt_inr": 14600,
+    "z_vpt_60d": -1.18,
+    "deliv_per_20d": 28.4,
+    "z_deliv_per": -1.52,
+    "informed_buy_20d": -0.41,
+    "ffav_20d_pct": 6.2,
+    "intraday_range_compression": "2.10\u00d7 (Stress)",
+    "signal_note": "Aggressive capex narrative paired with rising leverage, pledge overhang, RPT/ICD exposure, and weak cash conversion."
+  },
+  "concall_say_do": {
+    "say_do_score": 0.0,
+    "core_pbt_yoy_pct": -8.0,
+    "headline_pat_yoy_pct": 22.0,
+    "optical_beat_flag": true,
+    "caro_flags": [
+      "2025 rating downgrade, debt-service & governance enforcement actions"
+    ],
+    "claims": [
+      {
+        "id": "gensol_fy25-c1",
+        "quarter_made": "FY24\u201325 Stress Snapshot",
+        "metric_type": "PAT",
+        "target_display": "Pre-event guidance / filing",
+        "actual_display": "Material divergence",
+        "target_period": "Subsequent FY",
+        "status": "MISSED",
+        "score_impact": "+0.00",
+        "speaker": "Historical Public Filing Archive",
+        "pdf_page": 1,
+        "document_name": "GENSOL_FY25_Archive_Note.pdf",
+        "verbatim_quote": "Aggressive capex narrative paired with rising leverage, pledge overhang, RPT/ICD exposure, and weak cash conversion."
+      }
+    ]
+  }
+}

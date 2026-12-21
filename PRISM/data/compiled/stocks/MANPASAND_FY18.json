@@ -1,0 +1,273 @@
+{
+  "is_blowup": true,
+  "identity": {
+    "ticker": "MANPASAND_FY18",
+    "name": "Manpasand Beverages (FY18 Pre-Resignation)",
+    "exchange": "NSE",
+    "sector_lens": "CONSUMER_PLATFORMS",
+    "is_bfsi": false,
+    "cmp": 418.0,
+    "day_change_pct": -3.2,
+    "market_cap_cr": 4780.0,
+    "ev_cr": 4780.0,
+    "as_of_date": "FY18 Pre-Resignation",
+    "filing_period": "Backtest \u00b7 FY18 Pre-Resignation"
+  },
+  "headline_vs_cash": {
+    "reported": [
+      {
+        "label": "Historical Period",
+        "value": "FY18",
+        "delta": "Pre-collapse filing window"
+      },
+      {
+        "label": "Peak MCap (Approx)",
+        "value": "\u20b94,780 Cr",
+        "delta": "-94% subsequent drawdown"
+      },
+      {
+        "label": "PRISM Lead Time",
+        "value": "6 months",
+        "delta": "Prior to public event"
+      },
+      {
+        "label": "Optical Framing",
+        "value": "Growth Story",
+        "delta": "Screeners missed flags"
+      }
+    ],
+    "cash_truth": [
+      {
+        "label": "PRISM Forensic Score",
+        "value": "27 / 100",
+        "delta": "Trust 461/900"
+      },
+      {
+        "label": "Circuit-Breaker Vetoes",
+        "value": "1",
+        "delta": "Mid-term auditor/CFO resignation (capped at 45)"
+      },
+      {
+        "label": "Post-Event Drawdown",
+        "value": "-94%",
+        "delta": "May 2018 Deloitte statutory auditor resignation"
+      },
+      {
+        "label": "VPIN-FLOW Regime",
+        "value": "+1.62\u03c3",
+        "delta": "Q3 OPERATOR TRAP"
+      }
+    ]
+  },
+  "scoring": {
+    "prism_score": 26.8,
+    "trust_score": 461,
+    "ind_m_score": -1.31,
+    "base_score": 26.8,
+    "circuit_breakers": [
+      "Mid-term auditor/CFO resignation (capped at 45)"
+    ],
+    "vpin_z": 1.62,
+    "quadrant": "Q3_OPERATOR_TRAP",
+    "status_band": "HIGH RISK"
+  },
+  "forensics": {
+    "conso_standalone_note": "Subsidiaries contribute 0.0% of consolidated PAT at 0.0% effective cash tax.",
+    "detectors": [
+      {
+        "id": "cfo_ebitda",
+        "label": "3Y Lease-Adj CFO / EBITDA",
+        "value_display": "22.9%",
+        "threshold_display": "\u2265 75% Green",
+        "status": "RED",
+        "formula_note": "Ind-AS 116 lease outflows deducted from CFO",
+        "blowup_analog": "Cox & Kings / Sintex"
+      },
+      {
+        "id": "sloan",
+        "label": "Sloan Operating Accrual",
+        "value_display": "+5.3%",
+        "threshold_display": "< +4.0% Green",
+        "status": "AMBER",
+        "formula_note": "(PAT \u2212 CFO_adj) / Avg Total Assets",
+        "blowup_analog": "Brightcom / Eros"
+      },
+      {
+        "id": "dsri",
+        "label": "Receivable Elasticity (DSRI)",
+        "value_display": "1.42x",
+        "threshold_display": "\u2264 1.08x Green",
+        "status": "RED",
+        "formula_note": "AR/Sales YoY; 29.0% aged >6M",
+        "blowup_analog": "Manpasand Beverages"
+      },
+      {
+        "id": "cwip",
+        "label": "CWIP Aged >2Y / Gross Block",
+        "value_display": "21.6%",
+        "threshold_display": "< 5.0% Green",
+        "status": "RED",
+        "formula_note": "Active CWIP <2Y excluded from penalty",
+        "blowup_analog": "Manpasand / Gensol"
+      },
+      {
+        "id": "ghost_cash",
+        "label": "Cash Yield vs. Cost of Debt",
+        "value_display": "5.0% / Low Debt",
+        "threshold_display": "\u2265 4.5% or Low Debt",
+        "status": "GREEN",
+        "formula_note": "Implied yield on \u20b9240 Cr cash (D/E 0.07x)",
+        "blowup_analog": "Satyam FY08"
+      },
+      {
+        "id": "ctpr",
+        "label": "3Y Cash Tax / P&L Tax (CTPR)",
+        "value_display": "47.2%",
+        "threshold_display": "\u2265 85% Green",
+        "status": "RED",
+        "formula_note": "Cash tax paid (CF) vs current tax (P&L)",
+        "blowup_analog": "Brightcom / Geodesic"
+      },
+      {
+        "id": "gov",
+        "label": "Pledge / CL / RPT Matrix",
+        "value_display": "24% / 16% / 8.1%",
+        "threshold_display": "0% / <15% / <2%",
+        "status": "RED",
+        "formula_note": "Unpledged promoter skin 33.7%",
+        "blowup_analog": "DHFL / ZEEL / Gensol"
+      }
+    ]
+  },
+  "sankey_flow": {
+    "basis_label": "\u20b9100 Revenue Basis (FY18)",
+    "revenue": 100,
+    "opex": 78.9,
+    "ebitda": 21.1,
+    "tax_int_other": 10.2,
+    "pat": 10.9,
+    "real_cfo": 3.6,
+    "trapped_wc": 7.3,
+    "caption": "Backtest: Only \u20b93.6 of \u20b910.9 reported profit converted into cash flow."
+  },
+  "cycle_quadrant": {
+    "x_label": "OPM % (10Y Pctile)",
+    "y_label": "EV/EBITDA (10Y Pctile)",
+    "x_pctile": 88,
+    "y_pctile": 86,
+    "current_x": "21.1%",
+    "median_x": "16.0%",
+    "current_y": "24.1x",
+    "median_y": "14.2x",
+    "trail_3y": [
+      {
+        "label": "FY16",
+        "x": 74,
+        "y": 62
+      },
+      {
+        "label": "FY17",
+        "x": 81,
+        "y": 76
+      },
+      {
+        "label": "FY18",
+        "x": 88,
+        "y": 86
+      }
+    ],
+    "verdict": "Peak danger zone ahead of mid-term statutory auditor exit."
+  },
+  "sector_lens_data": {
+    "lens_title": "Pre-Crash Forensic Autopsy Lens",
+    "kpis": [
+      {
+        "label": "3Y CFO / EBITDA",
+        "value": "22.9%",
+        "benchmark": "\u2265 75% Green",
+        "note": "Severe paper-profit divergence",
+        "status": "RED"
+      },
+      {
+        "label": "Sloan Accrual Ratio",
+        "value": "+5.3%",
+        "benchmark": "< +4% Green",
+        "note": "Earnings trapped in balance sheet",
+        "status": "RED"
+      },
+      {
+        "label": "3Y Cash Tax Ratio (CTPR)",
+        "value": "47.2%",
+        "benchmark": "\u2265 85% Green",
+        "note": "Cash paid vs P&L tax provision",
+        "status": "RED"
+      },
+      {
+        "label": "Circuit-Breaker Count",
+        "value": "1",
+        "benchmark": "0 expected",
+        "note": "Mid-term auditor/CFO resignation (capped at 45)",
+        "status": "RED"
+      }
+    ],
+    "capex_runway": null
+  },
+  "valuation": {
+    "model_type": "FCFF_OU_MC",
+    "ke_ind_pct": 18.2,
+    "ke_components": {
+      "rf": 6.8,
+      "erp": 5.5,
+      "illiq": 1.2,
+      "forensic": 3.5,
+      "pledge": 1.2
+    },
+    "wacc_pct": 18.0,
+    "g_implied_pct": 24.0,
+    "g_hist_5y_pct": 14.0,
+    "g_term_pct": 5.5,
+    "ou_theta": 0.4,
+    "mc_paths": 10000,
+    "cmp": 418.0,
+    "mc_p10": 23.0,
+    "mc_p50": 36.0,
+    "mc_p90": 51.0,
+    "prob_undervalued_pct": 0.0
+  },
+  "vpin_flow": {
+    "vpin_z": 1.62,
+    "vpt_inr": 11200,
+    "z_vpt_60d": -1.35,
+    "deliv_per_20d": 26.4,
+    "z_deliv_per": -1.78,
+    "informed_buy_20d": -0.34,
+    "ffav_20d_pct": 6.2,
+    "intraday_range_compression": "2.10\u00d7 (Stress)",
+    "signal_note": "Rapid reported sales growth paired with stagnant uncommissioned CWIP, receivable stretch, and mid-term auditor exit."
+  },
+  "concall_say_do": {
+    "say_do_score": 0.0,
+    "core_pbt_yoy_pct": -8.0,
+    "headline_pat_yoy_pct": 22.0,
+    "optical_beat_flag": true,
+    "caro_flags": [
+      "May 2018 Deloitte statutory auditor resignation"
+    ],
+    "claims": [
+      {
+        "id": "manpasand_fy18-c1",
+        "quarter_made": "FY18 Pre-Resignation",
+        "metric_type": "PAT",
+        "target_display": "Pre-event guidance / filing",
+        "actual_display": "Material divergence",
+        "target_period": "Subsequent FY",
+        "status": "MISSED",
+        "score_impact": "+0.00",
+        "speaker": "Historical Public Filing Archive",
+        "pdf_page": 1,
+        "document_name": "MANPASAND_FY18_Archive_Note.pdf",
+        "verbatim_quote": "Rapid reported sales growth paired with stagnant uncommissioned CWIP, receivable stretch, and mid-term auditor exit."
+      }
+    ]
+  }
+}

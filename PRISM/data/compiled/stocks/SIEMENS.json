@@ -1,0 +1,286 @@
+{
+  "is_blowup": false,
+  "identity": {
+    "ticker": "SIEMENS",
+    "name": "Siemens Ltd.",
+    "exchange": "NSE",
+    "sector_lens": "CAPGOODS_EMS",
+    "is_bfsi": false,
+    "cmp": 3757.3,
+    "day_change_pct": -1.31,
+    "market_cap_cr": 133805.3,
+    "ev_cr": 126964.8,
+    "as_of_date": "2026-12-18",
+    "filing_period": "EOD 2026-12-18 \u00b7 Live v1"
+  },
+  "headline_vs_cash": {
+    "reported": [
+      {
+        "label": "Reported PAT (TTM/FY)",
+        "value": "\u20b92,104 Cr",
+        "delta": "-22.5% YoY"
+      },
+      {
+        "label": "Optical P/E Multiple",
+        "value": "63.6x",
+        "delta": "Reported consolidated PAT"
+      },
+      {
+        "label": "Headline Promoter %",
+        "value": "75.0%",
+        "delta": "Ownership baseline"
+      },
+      {
+        "label": "CWIP / Gross Block",
+        "value": "18.1%",
+        "delta": "\u20b9206 Cr CWIP"
+      }
+    ],
+    "cash_truth": [
+      {
+        "label": "Lease-Adj Free Cash",
+        "value": "\u20b9-57 Cr",
+        "delta": "3Y CFO/EBITDA 40%"
+      },
+      {
+        "label": "Real Cash P/E",
+        "value": "Reinv.",
+        "delta": "Post-capex & Ind-AS 116"
+      },
+      {
+        "label": "Unpledged Promoter Skin",
+        "value": "75.0%",
+        "delta": "0.0% pledged"
+      },
+      {
+        "label": "Aged CWIP (>2Y) / GB",
+        "value": "0.2%",
+        "delta": "IND-M-Score -2.45"
+      }
+    ]
+  },
+  "scoring": {
+    "prism_score": 68.2,
+    "trust_score": 709,
+    "ind_m_score": -2.45,
+    "base_score": 68.2,
+    "circuit_breakers": [],
+    "vpin_z": 1.45,
+    "quadrant": "TRANSITION_NEUTRAL",
+    "status_band": "MONITOR"
+  },
+  "forensics": {
+    "conso_standalone_note": "Subsidiaries contribute 14.0% of consolidated PAT at 25.4% effective cash tax.",
+    "detectors": [
+      {
+        "id": "cfo_ebitda",
+        "label": "3Y Lease-Adj CFO / EBITDA",
+        "value_display": "39.8%",
+        "threshold_display": "\u2265 75% Green",
+        "status": "RED",
+        "formula_note": "Ind-AS 116 lease outflows deducted from CFO",
+        "blowup_analog": "Cox & Kings / Sintex"
+      },
+      {
+        "id": "sloan",
+        "label": "Sloan Operating Accrual",
+        "value_display": "+7.9%",
+        "threshold_display": "< +4.0% Green",
+        "status": "AMBER",
+        "formula_note": "(PAT \u2212 CFO_adj) / Avg Total Assets",
+        "blowup_analog": "Brightcom / Eros"
+      },
+      {
+        "id": "dsri",
+        "label": "Receivable Elasticity (DSRI)",
+        "value_display": "0.58x",
+        "threshold_display": "\u2264 1.08x Green",
+        "status": "GREEN",
+        "formula_note": "AR/Sales YoY; 5.0% aged >6M",
+        "blowup_analog": "Manpasand Beverages"
+      },
+      {
+        "id": "cwip",
+        "label": "CWIP Aged >2Y / Gross Block",
+        "value_display": "0.2%",
+        "threshold_display": "< 5.0% Green",
+        "status": "GREEN",
+        "formula_note": "Active CWIP <2Y excluded from penalty",
+        "blowup_analog": "Manpasand / Gensol"
+      },
+      {
+        "id": "ghost_cash",
+        "label": "Cash Yield vs. Cost of Debt",
+        "value_display": "8.3% / Low Debt",
+        "threshold_display": "\u2265 4.5% or Low Debt",
+        "status": "GREEN",
+        "formula_note": "Implied yield on \u20b96,986 Cr cash (D/E 0.01x)",
+        "blowup_analog": "Satyam FY08"
+      },
+      {
+        "id": "ctpr",
+        "label": "3Y Cash Tax / P&L Tax (CTPR)",
+        "value_display": "90.0%",
+        "threshold_display": "\u2265 85% Green",
+        "status": "GREEN",
+        "formula_note": "Cash tax paid (CF) vs current tax (P&L)",
+        "blowup_analog": "Brightcom / Geodesic"
+      },
+      {
+        "id": "gov",
+        "label": "Pledge / CL / RPT Matrix",
+        "value_display": "0% / 16% / 1.2%",
+        "threshold_display": "0% / <15% / <2%",
+        "status": "AMBER",
+        "formula_note": "Unpledged promoter skin 75.0%",
+        "blowup_analog": "DHFL / ZEEL / Gensol"
+      }
+    ]
+  },
+  "sankey_flow": {
+    "basis_label": "\u20b9100 Consolidated Revenue Basis",
+    "revenue": 100,
+    "opex": 85.1,
+    "ebitda": 14.9,
+    "tax_int_other": 2.8,
+    "pat": 12.1,
+    "real_cfo": 4.8,
+    "trapped_wc": 7.3,
+    "caption": "Of \u20b912.1 profit per \u20b9100 revenue, \u20b94.8 converts into 3Y lease-adjusted cash flow; \u20b97.3 absorbed in working capital."
+  },
+  "cycle_quadrant": {
+    "x_label": "OPM % (Cycle Pctile)",
+    "y_label": "EV/EBITDA (5Y Pctile)",
+    "x_pctile": 62,
+    "y_pctile": 82,
+    "current_x": "14.9%",
+    "median_x": "12.5%",
+    "current_y": "49.1x",
+    "median_y": "24.0x",
+    "trail_3y": [
+      {
+        "label": "FY24",
+        "x": 52,
+        "y": 70
+      },
+      {
+        "label": "FY25",
+        "x": 58,
+        "y": 77
+      },
+      {
+        "label": "TTM",
+        "x": 62,
+        "y": 82
+      }
+    ],
+    "verdict": "Tracks current operating margin regime vs. 5Y valuation percentile (OU mean-reversion guard)."
+  },
+  "sector_lens_data": {
+    "lens_title": "Capital Goods, Cables & EMS Unit-Economics Lens",
+    "kpis": [
+      {
+        "label": "3Y Lease-Adj CFO / EBITDA",
+        "value": "39.8%",
+        "benchmark": "\u2265 75% Green",
+        "note": "Operating profit realized as cash",
+        "status": "RED"
+      },
+      {
+        "label": "Receivable Days (DSO)",
+        "value": "63 days",
+        "benchmark": "Med 68d",
+        "note": "DSRI 0.58x YoY elasticity",
+        "status": "GREEN"
+      },
+      {
+        "label": "Sales / Capital Turns",
+        "value": "2.8\u00d7",
+        "benchmark": "Med 2.4\u00d7",
+        "note": "Capital reinvestment efficiency",
+        "status": "GREEN"
+      },
+      {
+        "label": "OU Reversion Speed (\u03b8)",
+        "value": "0.22/yr",
+        "benchmark": "Moat 0.20 / Cyc 0.45",
+        "note": "Monte Carlo margin fade speed",
+        "status": "NAVY"
+      },
+      {
+        "label": "Debt / Equity",
+        "value": "0.01x",
+        "benchmark": "< 0.50x Conservative",
+        "note": "Net Debt \u20b9-6,840 Cr",
+        "status": "GREEN"
+      }
+    ],
+    "capex_runway": {
+      "gross_block_cr": 1136.0,
+      "cwip_cr": 206.0,
+      "utilization_pct": 80.0,
+      "asset_turnover": 2.8,
+      "current_rev_cr": 17364.0,
+      "potential_rev_cr": 17940.0,
+      "commissioning_note": "\u20b9206 Cr active CWIP implies ~\u20b9576 Cr incremental peak revenue capacity at 2.8\u00d7 turns."
+    }
+  },
+  "valuation": {
+    "model_type": "FCFF_OU_MC",
+    "ke_ind_pct": 13.0,
+    "ke_components": {
+      "rf": 6.8,
+      "erp": 5.5,
+      "illiq": 0.0,
+      "forensic": 0.7,
+      "pledge": 0.0
+    },
+    "wacc_pct": 13.0,
+    "g_implied_pct": 32.8,
+    "g_hist_5y_pct": 3.0,
+    "g_term_pct": 5.5,
+    "ou_theta": 0.22,
+    "mc_paths": 10000,
+    "cmp": 3757.3,
+    "mc_p10": 537.0,
+    "mc_p50": 726.0,
+    "mc_p90": 1010.0,
+    "prob_undervalued_pct": 0.0
+  },
+  "vpin_flow": {
+    "vpin_z": 1.45,
+    "vpt_inr": 56501.0,
+    "z_vpt_60d": 3.3,
+    "deliv_per_20d": 33.9,
+    "z_deliv_per": -0.17,
+    "informed_buy_20d": 0.19,
+    "ffav_20d_pct": 2.11,
+    "intraday_range_compression": "1.15\u00d7",
+    "signal_note": "Balanced delivery & ticket-size flow in neutral transition band."
+  },
+  "concall_say_do": {
+    "say_do_score": 100.0,
+    "core_pbt_yoy_pct": -33.6,
+    "headline_pat_yoy_pct": -22.5,
+    "optical_beat_flag": false,
+    "caro_flags": [
+      "No material CARO 2020 (ii)(b)/(vii)/(xviii) exceptions flagged in baseline."
+    ],
+    "claims": [
+      {
+        "id": "siemens-c1",
+        "quarter_made": "FY25 Archive",
+        "metric_type": "REVENUE_GROWTH",
+        "target_display": "Baseline pending PDF batch",
+        "actual_display": "+3.0% CAGR observed",
+        "target_period": "FY25\u2013FY26",
+        "status": "MET",
+        "score_impact": "+1.00",
+        "speaker": "Automated Filing Pipeline",
+        "pdf_page": 1,
+        "document_name": "SIEMENS_Annual_Financials.pdf",
+        "verbatim_quote": "Concall transcript PDFs can be parsed locally via `concall_nlp.split_transcript_pdf` once placed in data/raw/."
+      }
+    ]
+  }
+}

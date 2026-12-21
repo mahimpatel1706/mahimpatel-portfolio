@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0",
+  "note": "Initial 10Y Indian sector median calibration baselines for PRISM v1 prototyping. Re-calibrate against full BSE XBRL panel during Evening 1.",
+  "calibrated": false,
+  "macro_defaults": {
+    "rf_india_10y_gsec_pct": 6.8,
+    "erp_india_pct": 5.5,
+    "nominal_gdp_terminal_pct": 5.5,
+    "effective_tax_rate_pct": 25.2
+  },
+  "sectors": {
+    "BFSI": {
+      "label": "Banking & NBFCs",
+      "is_bfsi": true,
+      "routing_engine": "forensics_bfsi",
+      "valuation_model": "RESIDUAL_INCOME_PB",
+      "median_roa_pct": 1.45,
+      "median_roe_pct": 13.8,
+      "median_nim_pct": 3.8,
+      "median_pcr_pct": 72.0,
+      "median_casa_pct": 39.0,
+      "median_ldr_pct": 80.0,
+      "median_pb": 1.85,
+      "ou_reversion_theta": 0.25,
+      "sector_kpis": [
+        "RoA Tree (%)",
+        "Net Interest Margin (%)",
+        "CASA & Retail Deposit Share (%)",
+        "GNPA / Provision Coverage Ratio (%)",
+        "EBLR / MCLR / Fixed Mix",
+        "CET-1 Capital Adequacy (%)"
+      ]
+    },
+    "CAPGOODS_EMS": {
+      "label": "Capital Goods, Cables & EMS",
+      "is_bfsi": false,
+      "routing_engine": "forensics_indas",
+      "valuation_model": "FCFF_OU_MC",
+      "median_opm_pct": 12.5,
+      "median_roic_pct": 18.0,
+      "median_asset_turnover": 2.4,
+      "median_dso_days": 68,
+      "median_ev_ebitda": 24.0,
+      "ou_reversion_theta": 0.30,
+      "sector_kpis": [
+        "Order Book / TTM Sales (x)",
+        "Gross Block Turnover (x)",
+        "Capacity Utilization (%)",
+        "CWIP Commissioning Runway (₹ Cr)",
+        "Receivable Days (DSO)"
+      ]
+    },
+    "CHEMICALS_MFG": {
+      "label": "Specialty Chemicals & Manufacturing",
+      "is_bfsi": false,
+      "routing_engine": "forensics_indas",
+      "valuation_model": "FCFF_OU_MC",
+      "median_opm_pct": 18.5,
+      "median_roic_pct": 16.5,
+      "median_asset_turnover": 1.5,
+      "median_dso_days": 62,
+      "median_ev_ebitda": 18.5,
+      "ou_reversion_theta": 0.45,
+      "sector_kpis": [
+        "Gross Margin vs. 10Y Median (%)",
+        "Input Cost Spread Sensitivity (bps)",
+        "Fixed Asset Turnover (x)",
+        "CWIP Aged >2Y (%)",
+        "Export Revenue Share (%)"
+      ]
+    },
+    "HOSPITALS": {
+      "label": "Hospitals & Healthcare Providers",
+      "is_bfsi": false,
+      "routing_engine": "forensics_indas",
+      "valuation_model": "FCFF_OU_MC",
+      "median_opm_pct": 21.0,
+      "median_roic_pct": 14.5,
+      "median_asset_turnover": 0.95,
+      "median_dso_days": 38,
+      "median_ev_ebitda": 22.0,
+      "ou_reversion_theta": 0.22,
+      "sector_kpis": [
+        "ARPOB (₹ / occupied bed-day)",
+        "Bed Occupancy (%)",
+        "ALOS (days)",
+        "Ind-AS 116 Lease-Adjusted CFO / EBITDA (%)",
+        "Planned Bed Additions (3Y)"
+      ]
+    },
+    "CONSUMER_PLATFORMS": {
+      "label": "Consumer, Retail & Asset-Light Platforms",
+      "is_bfsi": false,
+      "routing_engine": "forensics_indas",
+      "valuation_model": "FCFF_OU_MC",
+      "median_opm_pct": 17.0,
+      "median_roic_pct": 24.0,
+      "median_asset_turnover": 3.1,
+      "median_dso_days": 28,
+      "median_ev_ebitda": 28.0,
+      "ou_reversion_theta": 0.20,
+      "sector_kpis": [
+        "Same-Store Sales Growth / Volume Growth (%)",
+        "Segment Cash Conversion (CFO / EBITDA %)",
+        "Revenue per Sq.Ft. / Unit Take Rate",
+        "Inventory Turnover (x) / Working Capital Days",
+        "FCF Yield (%)"
+      ]
+    }
+  }
+}
