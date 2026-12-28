@@ -5,7 +5,7 @@
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Macro Notes &amp; Sector Essays | Mahim Patel</title>
-    <meta name="description" content="Analytical essays by Mahim Patel on Indian banking deposit competition, Tamilnad Mercantile Bank investment thesis, IT services AI unit costs, and GIFT City corporate treasury rules." />
+    <meta name="description" content="Analytical essays by Mahim Patel on Bitcoin treasury companies (Strategy, Strive, Metaplanet) quantitative stress tests, Indian banking deposit competition, IT services AI unit costs, and GIFT City treasury rules." />
     <meta name="theme-color" content="#0B2447" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13,6 +13,164 @@
     <link rel="stylesheet" href="assets/css/tailwind.css" />
     <link rel="stylesheet" href="vendor/katex/katex.min.css" onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css';" />
     <link rel="stylesheet" href="assets/css/site.css" />
+    <style>
+      /* Scoped editorial & quantitative components for Essay 04 (Bitcoin Treasury Playbook) */
+      .btp-proof-box {
+        background: linear-gradient(135deg, #0B2447 0%, #12325E 100%);
+        color: #E8EEF7;
+        border: 1px solid #1B4577;
+        border-radius: 4px;
+        padding: 1.35rem 1.5rem;
+      }
+      .btp-proof-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.75rem;
+        margin-top: 1rem;
+      }
+      @media (min-width: 640px) {
+        .btp-proof-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      }
+      .btp-proof-cell {
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 3px;
+        padding: 0.65rem 0.75rem;
+      }
+      .btp-formula {
+        background: #F7F8FA;
+        border: 1px solid #E1E5EA;
+        border-left: 3px solid #0B2447;
+        border-radius: 3px;
+        padding: 1rem 1.25rem;
+        font-family: var(--mono);
+        font-size: 0.85rem;
+        color: #0B2447;
+        overflow-x: auto;
+      }
+      .btp-waterfall {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+      .btp-tier {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        padding: 0.7rem 0.9rem;
+        border-radius: 3px;
+        border: 1px solid #E1E5EA;
+        background: #FFFFFF;
+        font-size: 0.8125rem;
+      }
+      .btp-tier-1 { border-left: 4px solid #0B2447; background: #F8FAFC; }
+      .btp-tier-2 { border-left: 4px solid #8E6F38; }
+      .btp-tier-3 { border-left: 4px solid #265C45; }
+      .btp-tier-4 { border-left: 4px solid #923F36; background: #FFFBF9; }
+      .btp-arrow {
+        text-align: center;
+        font-family: var(--mono);
+        font-size: 0.7rem;
+        color: #687282;
+        letter-spacing: 0.06em;
+        line-height: 1;
+      }
+      .btp-badge {
+        display: inline-block;
+        padding: 0.15rem 0.5rem;
+        border-radius: 2px;
+        font-size: 0.6875rem;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+      .btp-badge-pos { background: #ECFDF5; color: #166534; border: 1px solid #A7F3D0; }
+      .btp-badge-warn { background: #FFFBEB; color: #92400E; border: 1px solid #FDE68A; }
+      .btp-badge-neg { background: #FEF2F2; color: #991B1B; border: 1px solid #FECACA; }
+      .btp-badge-navy { background: #EFF6FF; color: #0B2447; border: 1px solid #BFDBFE; }
+      .btp-chart-wrap {
+        background: #FFFFFF;
+        border: 1px solid #E1E5EA;
+        border-radius: 4px;
+        padding: 1.25rem;
+        overflow-x: auto;
+      }
+      .btp-calc {
+        background: #F7F8FA;
+        border: 1px solid #CBD1DA;
+        border-radius: 4px;
+        padding: 1.35rem;
+      }
+      .btp-profile-btn {
+        padding: 0.45rem 0.75rem;
+        border-radius: 3px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        border: 1px solid #CBD1DA;
+        background: #FFFFFF;
+        color: #363E4C;
+        cursor: pointer;
+        transition: all 0.15s ease;
+      }
+      .btp-profile-btn:hover { border-color: #0B2447; color: #0B2447; }
+      .btp-profile-btn.is-selected {
+        background: #0B2447;
+        color: #FFFFFF;
+        border-color: #0B2447;
+      }
+      .btp-amt-input {
+        width: 100%;
+        max-width: 220px;
+        padding: 0.5rem 0.75rem;
+        border: 1px solid #CBD1DA;
+        border-radius: 3px;
+        background: #FFFFFF;
+        color: #0B2447;
+        font-family: var(--mono);
+        font-size: 0.95rem;
+        font-weight: 600;
+      }
+      .btp-amt-input:focus { outline: 2px solid #8E6F38; border-color: #8E6F38; }
+      .btp-card-active {
+        box-shadow: 0 0 0 2px #0B2447;
+        background-color: #F8FAFC !important;
+      }
+      .btp-bar-track {
+        width: 100%;
+        height: 8px;
+        background: #E1E5EA;
+        border-radius: 4px;
+        overflow: hidden;
+      }
+      .btp-bar-fill {
+        height: 100%;
+        border-radius: 4px;
+        transition: width 0.25s ease;
+      }
+      /* Ensure Essay 04 utility classes render cleanly without requiring a Tailwind rebuild */
+      .bg-red-50\/40 { background-color: rgba(254, 242, 242, 0.45); }
+      .bg-red-50\/60 { background-color: rgba(254, 242, 242, 0.65); }
+      .bg-blue-50\/50 { background-color: rgba(239, 246, 255, 0.55); }
+      .border-red-200 { border-color: #FECACA; }
+      .text-red-700 { color: #923F36; }
+      .text-red-800 { color: #8A2C24; }
+      .text-red-900 { color: #7F1D1D; }
+      .text-red-950 { color: #450A0A; }
+      .items-end { align-items: flex-end; }
+      .mb-1 { margin-bottom: 0.25rem; }
+      .my-2 { margin-top: 0.5rem; margin-bottom: 0.5rem; }
+      @media (min-width: 640px) {
+        .sm\:p-6 { padding: 1.5rem; }
+        .sm\:text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+      }
+      @media (min-width: 768px) {
+        .md\:col-span-5 { grid-column: span 5 / span 5; }
+        .md\:col-span-7 { grid-column: span 7 / span 7; }
+      }
+    </style>
     <script src="assets/js/site.js" defer></script>
   </head>
   <body class="antialiased page-macro measure-reading">
@@ -71,7 +229,9 @@
         <div class="flex flex-wrap items-center gap-2 text-xs font-mono-num text-slate-500">
           <span class="px-2.5 py-0.5 rounded bg-[#0B2447] text-white font-semibold">MARKET STRUCTURE &amp; SECTOR NOTES</span>
           <span>•</span>
-          <span class="text-[#8E6F38] font-bold">3 ESSAYS</span>
+          <span class="text-[#8E6F38] font-bold">4 ESSAYS</span>
+          <span>•</span>
+          <span>LATEST: DEC 28, 2026</span>
         </div>
 
         <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-editorial text-navy-900 tracking-tight leading-tight">
@@ -79,7 +239,7 @@
         </h1>
 
         <p class="text-slate-700 text-base sm:text-lg font-serif italic leading-relaxed">
-          Long-form essays examining commercial bank asset-liability mismatches, regional bank valuation discounts, Indian IT services unit economics, and GIFT City corporate treasury rules.
+          Long-form essays examining Bitcoin treasury financial engineering &amp; quantitative stress tests, commercial bank asset-liability mismatches, Indian IT services AI unit costs, and GIFT City corporate treasury rules.
         </p>
 
         <!-- Author Strip -->
@@ -89,7 +249,7 @@
             <span class="text-slate-700 font-semibold">B.Tech EI (3rd Year), Nirma University • NISM-Series-XV Certified</span>
           </div>
           <div>
-            <span class="font-bold text-navy-900">Topics:</span> Banking ALM (NIM/LDR), IT Services &amp; GIFT City IFSC
+            <span class="font-bold text-navy-900">Topics:</span> BTC Treasury Quant, Banking ALM, IT Services &amp; IFSC
           </div>
         </div>
       </header>
@@ -102,13 +262,35 @@
           <div class="text-xs font-mono-num uppercase tracking-wider text-slate-500 font-bold">
             Select an Essay to Read at Full Length:
           </div>
-          <span class="text-xs font-mono-num text-slate-400">Click to switch or expand</span>
+          <span class="text-xs font-mono-num text-slate-400">Click any card to switch view</span>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+          <!-- Card 4 (Featured Latest): Bitcoin Treasury Companies Complete Macro & Quant Playbook -->
+          <div id="card-btc-treasury-playbook" class="card-formal rounded p-5 bg-white border border-slate-200 hover:border-slate-400 transition-all cursor-pointer space-y-3 flex flex-col justify-between" onclick="showArticle('btc-treasury-playbook')">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2 text-xs font-mono-num">
+                <span class="px-2 py-0.5 rounded bg-[#0B2447] text-white font-bold">ESSAY 04 • MACRO &amp; QUANT (NEW)</span>
+                <span class="text-[#8E6F38] font-bold">22 Min</span>
+              </div>
+              <div>
+                <h2 class="text-base sm:text-lg font-bold font-editorial text-navy-900 leading-snug">
+                  Bitcoin Treasury Companies From Scratch: History, Exact Structures &amp; A 50,000-Path Stress Test
+                </h2>
+                <p class="text-xs text-slate-600 font-sans mt-1.5 leading-relaxed">
+                  A beginner-friendly yet institutional breakdown of Strategy, Strive, and Metaplanet—paired with timestamped Dec 28, 2026 live valuations, Monte Carlo stress tests, 2028 $200k–$225k return grids, and Kelly-sized allocation rules.
+                </p>
+              </div>
+            </div>
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-mono-num">
+              <span class="text-[#8E6F38] font-semibold">Dec 28, 2026 • Timestamped</span>
+              <span id="btn-read-btc-treasury-playbook" class="text-[#0B2447] font-bold">Active in View ↓</span>
+            </div>
+          </div>
 
           <!-- Card 1: IT Services Article Preview -->
-          <div id="card-it-services" class="card-formal rounded p-5 bg-white border border-slate-200 hover:border-slate-400 transition-all cursor-pointer space-y-3 border-t-[#0B2447] flex flex-col justify-between" onclick="showArticle('it-services')">
+          <div id="card-it-services" class="card-formal rounded p-5 bg-white border border-slate-200 hover:border-slate-400 transition-all cursor-pointer space-y-3 flex flex-col justify-between" onclick="showArticle('it-services')">
             <div class="space-y-2.5">
               <div class="flex items-center justify-between text-xs font-mono-num">
                 <span class="px-2 py-0.5 rounded bg-slate-100 text-navy-900 font-bold border border-slate-200">ESSAY 01 • TECH</span>
@@ -130,7 +312,7 @@
           </div>
 
           <!-- Card 2: Banking NIM Squeeze Article Preview -->
-          <div id="card-banking-squeeze" class="card-formal rounded p-5 bg-white border border-slate-200 hover:border-slate-400 transition-all cursor-pointer space-y-3 border-t-emerald-700 flex flex-col justify-between" onclick="showArticle('banking-squeeze')">
+          <div id="card-banking-squeeze" class="card-formal rounded p-5 bg-white border border-slate-200 hover:border-slate-400 transition-all cursor-pointer space-y-3 flex flex-col justify-between" onclick="showArticle('banking-squeeze')">
             <div class="space-y-2.5">
               <div class="flex items-center justify-between text-xs font-mono-num">
                 <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-900 font-bold border border-emerald-300">ESSAY 02 • BANKING</span>
@@ -152,10 +334,10 @@
           </div>
 
           <!-- Card 3: Bitcoin Corporate Treasuries Preview -->
-          <div id="card-btc-treasury" class="card-formal rounded p-5 bg-white border border-slate-200 hover:border-slate-400 transition-all cursor-pointer space-y-3 border-t-amber-600 flex flex-col justify-between" onclick="showArticle('btc-treasury')">
+          <div id="card-btc-treasury" class="card-formal rounded p-5 bg-white border border-slate-200 hover:border-slate-400 transition-all cursor-pointer space-y-3 flex flex-col justify-between" onclick="showArticle('btc-treasury')">
             <div class="space-y-2.5">
               <div class="flex items-center justify-between text-xs font-mono-num">
-                <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-900 font-bold border border-amber-300">ESSAY 03 • FINTECH</span>
+                <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-900 font-bold border border-amber-300">ESSAY 03 • FINTECH &amp; INDIA</span>
                 <span class="text-amber-800 font-bold">11 Min</span>
               </div>
               <div>
@@ -177,20 +359,1113 @@
       </section>
 
       <!-- Active Reading View Navigation Pill Bar -->
-      <div class="flex items-center justify-between p-3 bg-slate-100 rounded border border-slate-200 text-xs font-mono-num">
-        <span class="text-slate-500 hidden sm:inline">Active Article in Reading View:</span>
-        <div class="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-start">
-          <button id="tab-it-services" onclick="showArticle('it-services')" class="px-3 py-1.5 rounded font-bold transition-all bg-[#0B2447] text-white">
+      <div class="flex flex-wrap items-center justify-between gap-2 p-3 bg-slate-100 rounded border border-slate-200 text-xs font-mono-num">
+        <span class="text-slate-500 hidden sm:inline">Active Article:</span>
+        <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+          <button id="tab-btc-treasury-playbook" onclick="showArticle('btc-treasury-playbook')" class="px-3 py-1.5 rounded font-bold transition-all bg-[#0B2447] text-white cursor-pointer">
+            4. BTC Treasury Quant Playbook (New)
+          </button>
+          <button id="tab-it-services" onclick="showArticle('it-services')" class="px-3 py-1.5 rounded font-bold transition-all bg-white text-slate-700 hover:text-navy-900 border border-slate-300 cursor-pointer">
             1. IT Services
           </button>
-          <button id="tab-banking-squeeze" onclick="showArticle('banking-squeeze')" class="px-3 py-1.5 rounded font-bold transition-all bg-white text-slate-700 hover:text-navy-900 border border-slate-300">
+          <button id="tab-banking-squeeze" onclick="showArticle('banking-squeeze')" class="px-3 py-1.5 rounded font-bold transition-all bg-white text-slate-700 hover:text-navy-900 border border-slate-300 cursor-pointer">
             2. Banking Squeeze &amp; TMB
           </button>
-          <button id="tab-btc-treasury" onclick="showArticle('btc-treasury')" class="px-3 py-1.5 rounded font-bold transition-all bg-white text-slate-700 hover:text-navy-900 border border-slate-300">
-            3. Bitcoin Treasuries &amp; IFSC
+          <button id="tab-btc-treasury" onclick="showArticle('btc-treasury')" class="px-3 py-1.5 rounded font-bold transition-all bg-white text-slate-700 hover:text-navy-900 border border-slate-300 cursor-pointer">
+            3. India &amp; GIFT City IFSC
           </button>
         </div>
       </div>
+
+      <!-- ============================================================== -->
+      <!-- ARTICLE 04: BITCOIN TREASURY COMPANIES MACRO & QUANT PLAYBOOK  -->
+      <!-- ============================================================== -->
+      <article id="article-btc-treasury-playbook-view" class="space-y-12 text-slate-800 font-sans leading-relaxed text-base sm:text-[17px]">
+
+        <!-- Article 4 Header -->
+        <header class="space-y-5 border-b border-slate-200 pb-8">
+          <div class="flex flex-wrap items-center gap-2 text-xs font-mono-num text-slate-500">
+            <span class="px-2.5 py-0.5 rounded bg-[#0B2447] text-white font-bold">ESSAY 04 • GLOBAL MACRO &amp; QUANTITATIVE RISK</span>
+            <span>•</span>
+            <span class="font-bold text-[#8E6F38]">PUBLISHED: DECEMBER 28, 2026</span>
+            <span>•</span>
+            <span>22 MIN READ</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-editorial text-navy-900 tracking-tight leading-tight">
+            Bitcoin Treasury Companies From Scratch: The Macro Thesis, Exact Capital Structures &amp; A 50,000-Path Stress Test
+          </h1>
+
+          <p class="text-slate-700 text-base sm:text-lg font-serif italic leading-relaxed">
+            How public corporations turned balance-sheet engineering into leveraged Bitcoin engines, what 300 years of financial history from the Bank of England to 1929 investment trusts warn us about them, and how to separate mispriced risk-to-reward opportunities from structural traps heading into 2027–2028.
+          </p>
+
+          <!-- Timestamped Public Proof-of-Record Box -->
+          <div class="btp-proof-box">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b" style="border-color: rgba(255,255,255,0.16);">
+              <div class="text-xs font-mono uppercase tracking-wider font-bold" style="color: #E6D9B8;">
+                TIMESTAMPED PUBLIC RECORD • AUDITABLE PROOF FOR FUTURE REVIEW
+              </div>
+              <div class="text-xs font-mono" style="color: #C5D0E2;">
+                Recorded: December 28, 2026 • Target Horizon: Dec 31, 2028 (24 Months)
+              </div>
+            </div>
+            <p class="text-xs sm:text-sm mt-3 leading-relaxed" style="color: #DCE6F4;">
+              Anyone can sound smart in hindsight. Every balance-sheet metric, Monte Carlo probability, stress-test failure point, and 2028 return range in this essay is locked to live December 28, 2026 market prices and official SEC/TSE filings so readers can grade the thesis objectively in 2028.
+            </p>
+            <div class="btp-proof-grid font-mono-num text-xs">
+              <div class="btp-proof-cell">
+                <div style="color: #9FB3CE; font-size: 10px; text-transform: uppercase;">Spot Bitcoin (BTC)</div>
+                <div class="text-base font-bold text-white mt-0.5">$48,300</div>
+                <div style="color: #C5D0E2; font-size: 11px;">Range: $47.6k–$49.9k</div>
+              </div>
+              <div class="btp-proof-cell">
+                <div style="color: #9FB3CE; font-size: 10px; text-transform: uppercase;">Strategy (MSTR)</div>
+                <div class="text-base font-bold text-white mt-0.5">$65.90</div>
+                <div style="color: #C5D0E2; font-size: 11px;">$27.80B Mcap • 1.03x EV mNAV</div>
+              </div>
+              <div class="btp-proof-cell">
+                <div style="color: #9FB3CE; font-size: 10px; text-transform: uppercase;">Metaplanet (3350.T)</div>
+                <div class="text-base font-bold text-white mt-0.5">¥154.5 (~$0.98)</div>
+                <div style="color: #C5D0E2; font-size: 11px;">$1.28B Mcap • 0.94x EV mNAV</div>
+              </div>
+              <div class="btp-proof-cell">
+                <div style="color: #9FB3CE; font-size: 10px; text-transform: uppercase;">Strive (ASST)</div>
+                <div class="text-base font-bold text-white mt-0.5">$12.00</div>
+                <div style="color: #C5D0E2; font-size: 11px;">$1.58B Mcap • 1.52x EV mNAV</div>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- Executive Snapshot Strip -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div class="card-formal rounded p-4 text-center">
+            <div class="text-[11px] font-mono-num uppercase tracking-wider text-slate-500">Macro Setup</div>
+            <div class="text-2xl font-bold font-editorial text-navy-900 mt-1">Post-Washout</div>
+            <div class="text-[11px] font-mono-num text-slate-600 mt-0.5">mNAVs crushed from 3x → ~1x</div>
+          </div>
+          <div class="card-formal rounded p-4 text-center">
+            <div class="text-[11px] font-mono-num uppercase tracking-wider text-slate-500">Quant Engine</div>
+            <div class="text-2xl font-bold font-editorial text-navy-900 mt-1">50,000 Paths</div>
+            <div class="text-[11px] font-mono-num text-slate-600 mt-0.5">Jump-Diffusion + Merton Credit</div>
+          </div>
+          <div class="card-formal rounded p-4 text-center">
+            <div class="text-[11px] font-mono-num uppercase tracking-wider text-slate-500">Top Risk/Reward</div>
+            <div class="text-2xl font-bold font-editorial text-emerald-800 mt-1">3350 &amp; MSTR</div>
+            <div class="text-[11px] font-mono-num text-slate-600 mt-0.5">$1.66 &amp; $1.49 BTC per $1</div>
+          </div>
+          <div class="card-formal rounded p-4 text-center">
+            <div class="text-[11px] font-mono-num uppercase tracking-wider text-slate-500">2028 @ $200k–$225k</div>
+            <div class="text-2xl font-bold font-editorial text-[#8E6F38] mt-1">5.7x – 9.3x</div>
+            <div class="text-[11px] font-mono-num text-slate-600 mt-0.5">vs. 4.1x–4.7x Spot BTC</div>
+          </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 1: THE MACRO THESIS -->
+        <!-- ============================================================ -->
+        <section class="space-y-4">
+          <div class="text-xs font-mono-num text-[#8E6F38] uppercase tracking-widest font-bold">1. The Macro Thesis</div>
+          <h2 class="text-2xl sm:text-3xl font-bold font-editorial text-navy-900">
+            Why Corporate Treasuries Are Becoming Leveraged Monetary Playbooks—And Why Late 2026 Matters
+          </h2>
+          <p>
+            Every major investment opportunity starts with a simple macro truth. Across developed economies—the United States, Japan, and Europe—sovereign debt has crossed structural thresholds where governments cannot afford prolonged real interest rates above nominal growth without triggering fiscal strain. Over long horizons, the path of least resistance for sovereign balance sheets is quiet monetary debasement: expanding fiat liquidity faster than the real economy grows.
+          </p>
+          <p>
+            For an ordinary company sitting on spare cash, treasury bills look "safe" on paper, yet steadily lose purchasing power against scarce real assets—prime real estate, equities, gold, and increasingly, <strong>Bitcoin (capped mathematically at 21 million units)</strong>. In August 2020, MicroStrategy (now rebranded as <strong>Strategy</strong>) made a radical bet: instead of treating Bitcoin as a side hobby, what if a public corporation rebuilt its <em>entire capital structure</em> to issue fiat debt and equity and permanently convert those dollars into Bitcoin?
+          </p>
+          <p>
+            To avoid confusion right from the start, separate two completely different corporate species:
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-2">
+            <div class="p-4 bg-slate-50 rounded border border-slate-200 space-y-1.5">
+              <div class="text-xs font-mono-num font-bold uppercase text-slate-600">Type A • Passive Treasury Holders</div>
+              <div class="font-bold font-editorial text-navy-900 text-base">Example: Tesla, Block</div>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                Operating businesses that park a slice of excess cash in Bitcoin as an inflation hedge. Their stock still trades primarily on cars, payments, or software earnings.
+              </p>
+            </div>
+            <div class="p-4 bg-white rounded border border-slate-300 space-y-1.5">
+              <div class="text-xs font-mono-num font-bold uppercase text-[#8E6F38]">Type B • Active BTC Treasury Companies (DATs)</div>
+              <div class="font-bold font-editorial text-navy-900 text-base">Example: Strategy, Metaplanet, Strive</div>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                Public corporations whose <strong>core business model is capital-market financial engineering</strong>—issuing stock, convertible bonds, and preferred shares to grow <em>Bitcoin per share</em> over time.
+              </p>
+            </div>
+          </div>
+          <p class="font-serif italic text-lg font-semibold text-navy-900 pl-4 border-l-4 border-l-[#0B2447]">
+            Here is the contrarian macro hook of December 2026: Buying Bitcoin treasury stocks at the top of a mania (at 3.0x their underlying Bitcoin value) is a sucker's bet. Buying structurally sound treasury companies AFTER a brutal washout—when Spot BTC is down at $48,300 and valuation premiums have collapsed to 0.94x–1.03x—transforms the trade into an asymmetric risk-to-reward setup.
+          </p>
+          <p>
+            But not all Bitcoin treasury stocks are created equal. Underneath the same macro slogan sit radically different debt walls, dividend burns, and failure modes. Before we pick winners and size positions, let us build the mechanics from zero.
+          </p>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 2: THE MODEL FROM SCRATCH -->
+        <!-- ============================================================ -->
+        <section class="space-y-5">
+          <div class="text-xs font-mono-num text-[#8E6F38] uppercase tracking-widest font-bold">2. The Model Explained From Scratch</div>
+          <h2 class="text-2xl sm:text-3xl font-bold font-editorial text-navy-900">
+            How the "Accretive Dilution" Flywheel Works (In Plain English)
+          </h2>
+          <p>
+            Beginners are usually puzzled by one headline contradiction: <em>"How can a company keep printing new shares—diluting existing shareholders—and somehow make every shareholder richer in Bitcoin?"</em> To see the trick, you only need two numbers:
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="btp-formula">
+              <div class="text-[11px] uppercase tracking-wider text-slate-500 font-sans font-bold mb-1">Metric 1 • Valuation Multiple</div>
+              <strong>mNAV</strong> = Enterprise Value ÷ Market Value of BTC Held
+              <div class="text-xs font-sans text-slate-600 mt-2">
+                <code>mNAV &gt; 1.0x</code> = Stock trades at a <strong>premium</strong> to its Bitcoin.<br/>
+                <code>mNAV &lt; 1.0x</code> = Stock trades at a <strong>discount</strong> to its Bitcoin.
+              </div>
+            </div>
+            <div class="btp-formula">
+              <div class="text-[11px] uppercase tracking-wider text-slate-500 font-sans font-bold mb-1">Metric 2 • Growth Engine</div>
+              <strong>BTC Yield</strong> = % Growth in (Total BTC ÷ Diluted Shares)
+              <div class="text-xs font-sans text-slate-600 mt-2">
+                Measures whether financial engineering actually increased the amount of Bitcoin backing each share you own.
+              </div>
+            </div>
+          </div>
+
+          <h3 class="text-lg sm:text-xl font-bold font-editorial text-navy-900 pt-2">
+            A 30-Second Toy Example: Good Dilution vs. Bad Dilution
+          </h3>
+          <p>
+            Imagine <strong>Company X</strong> has zero debt, <strong>1,000,000 shares</strong>, and holds <strong>1,000 BTC</strong> priced at $100,000 each (total Bitcoin value = <strong>$100 Million</strong>). Each share is backed by exactly <strong>0.001 BTC</strong> ($100 worth).
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-2">
+            <!-- Premium Case -->
+            <div class="p-5 rounded border border-emerald-200 bg-emerald-50/40 space-y-2.5 text-sm">
+              <div class="flex items-center justify-between">
+                <span class="btp-badge btp-badge-pos">Flywheel ON • mNAV = 2.0x</span>
+                <span class="font-mono-num text-xs text-emerald-900 font-bold">Stock = $200/sh</span>
+              </div>
+              <ol class="list-decimal pl-5 space-y-1.5 text-slate-700 text-xs sm:text-sm">
+                <li>Market values Company X at <strong>$200M</strong> (2x its $100M Bitcoin).</li>
+                <li>Company X prints <strong>500,000 new shares</strong> at $200, raising <strong>$100M cash</strong>.</li>
+                <li>It immediately buys <strong>1,000 more BTC</strong>. Now it owns <strong>2,000 BTC</strong> across <strong>1,500,000 shares</strong>.</li>
+              </ol>
+              <div class="pt-2 border-t border-emerald-200 font-mono-num text-xs text-emerald-950 font-bold">
+                Result: 0.001 → 0.001333 BTC/share (+33.3% BTC Yield!)
+              </div>
+              <p class="text-xs text-slate-600">
+                Existing owners got diluted in % ownership, yet own <strong>33.3% more Bitcoin per share</strong> without spending a dime.
+              </p>
+            </div>
+
+            <!-- Discount Case -->
+            <div class="p-5 rounded border border-red-200 bg-red-50/40 space-y-2.5 text-sm">
+              <div class="flex items-center justify-between">
+                <span class="btp-badge btp-badge-neg">Flywheel BROKEN • mNAV = 0.5x</span>
+                <span class="font-mono-num text-xs text-red-900 font-bold">Stock = $50/sh</span>
+              </div>
+              <ol class="list-decimal pl-5 space-y-1.5 text-slate-700 text-xs sm:text-sm">
+                <li>Market values Company X at only <strong>$50M</strong> (half its $100M Bitcoin).</li>
+                <li>Printing 500,000 shares at $50 raises only <strong>$25M</strong> (250 BTC) → <strong>0.000833 BTC/sh (−16.7% destruction)</strong>.</li>
+                <li><strong>The Reverse Move:</strong> Selling 250 BTC ($25M) to buy back 500,000 cheap shares leaves 750 BTC across 500,000 shares!</li>
+              </ol>
+              <div class="pt-2 border-t border-red-200 font-mono-num text-xs text-red-950 font-bold">
+                Buyback Result: 0.001 → 0.0015 BTC/share (+50% BTC Yield!)
+              </div>
+              <p class="text-xs text-slate-600">
+                Below 1.0x mNAV, printing stock destroys value—yet most firms resist selling BTC because it breaks their "never sell" brand.
+              </p>
+            </div>
+          </div>
+
+          <h3 class="text-lg sm:text-xl font-bold font-editorial text-navy-900 pt-2">
+            Wait: Why Would Any Rational Investor Ever Pay $2 for $1 of Bitcoin?
+          </h3>
+          <p>
+            It sounds irrational until you look at how global institutional capital is actually regulated and mandated:
+          </p>
+          <ul class="list-disc pl-5 space-y-2 text-sm sm:text-base text-slate-700">
+            <li><strong>Regulatory &amp; Tax Arbitrage:</strong> Huge pools of capital—pension funds, bond funds, sovereign mandates, and foreign retail accounts—cannot legally buy spot Bitcoin or spot ETFs, or face brutal taxes on them. In Japan, spot crypto gains can be taxed up to ~55%, whereas stocks like Metaplanet qualify for ~20% capital gains or tax-free NISA accounts.</li>
+            <li><strong>Monetizing Stock Volatility via Bond Markets:</strong> A spot Bitcoin ETF cannot borrow money. A public corporation can sell <strong>0% interest convertible bonds</strong> to convertible-arbitrage hedge funds. Those funds do not want interest; they want the stock's extreme volatility (because higher volatility makes the embedded equity call option more valuable). The company turns its own volatility into near-free fiat capital.</li>
+            <li><strong>Non-Margin-Callable Leverage:</strong> If a retail investor borrows on margin to buy Bitcoin and BTC drops 40%, they get liquidated overnight. A corporation issuing 5-year unsecured bonds or perpetual preferred shares has no daily margin call—giving equity holders durable leveraged exposure.</li>
+            <li><strong>Pricing In Future BTC Yield:</strong> Just like stock investors pay 25x earnings for a growing software company, bullish investors pay a premium for a treasury firm they believe can compound BTC per share at 15%–30% a year—a reflexive loop that works wonderfully until sentiment turns.</li>
+          </ul>
+
+          <h3 class="text-lg sm:text-xl font-bold font-editorial text-navy-900 pt-2">
+            The Three-Layer Capital Toolkit
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs sm:text-sm">
+            <div class="p-4 bg-slate-50 rounded border border-slate-200 space-y-1.5">
+              <div class="font-mono-num font-bold text-navy-900 uppercase text-xs">1. ATM Equity / Warrants</div>
+              <p class="text-slate-700">Dripping newly minted common shares into daily market liquidity whenever <code>mNAV &gt; 1.0x</code>. Zero debt risk, instant BTC/share accretion—but shuts down below 1.0x.</p>
+            </div>
+            <div class="p-4 bg-slate-50 rounded border border-slate-200 space-y-1.5">
+              <div class="font-mono-num font-bold text-navy-900 uppercase text-xs">2. Convertible Senior Notes</div>
+              <p class="text-slate-700">0%–1% unsecured debt convertible into stock if the share price rallies. Cheap annual interest, <em>but</em> creates cash repayment "put walls" if the stock stays depressed.</p>
+            </div>
+            <div class="p-4 bg-slate-50 rounded border border-slate-200 space-y-1.5">
+              <div class="font-mono-num font-bold text-navy-900 uppercase text-xs">3. Perpetual Preferred Stock</div>
+              <p class="text-slate-700">Permanent equity with <strong>no maturity date</strong>, paying 5%–15% cash dividends. Eliminates bankruptcy maturity walls, <em>but</em> imposes heavy ongoing cash burn on a 0%-yielding asset.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 3: HISTORICAL PRECEDENTS -->
+        <!-- ============================================================ -->
+        <section class="space-y-5">
+          <div class="text-xs font-mono-num text-[#8E6F38] uppercase tracking-widest font-bold">3. History Doesn't Repeat, It Rhymes</div>
+          <h2 class="text-2xl sm:text-3xl font-bold font-editorial text-navy-900">
+            Has This Ever Been Done Before? From the Bank of England and Gold Trusts to 1929
+          </h2>
+          <p>
+            Whenever Wall Street invents a new label like "Digital Asset Treasury," financial historians smile. Bitcoin is new, but <strong>wrapping a scarce reserve asset inside a public corporation that trades at wild premiums and discounts to book value is over 330 years old</strong>. Every bull argument—and every cautionary disaster—has already happened before:
+          </p>
+
+          <div class="overflow-x-auto card-formal rounded">
+            <table class="w-full text-left border-collapse table-formal text-xs sm:text-sm">
+              <thead>
+                <tr>
+                  <th class="p-3">Historical Precedent</th>
+                  <th class="p-3">Asset Anchor</th>
+                  <th class="p-3">How It Mirrors BTC Treasuries</th>
+                  <th class="p-3">Where the Analogy Breaks / The Warning</th>
+                </tr>
+              </thead>
+              <tbody class="text-slate-700">
+                <tr>
+                  <td class="p-3 font-bold text-navy-900">Bank of England (1694) &amp; 1920s Gold Standard</td>
+                  <td class="p-3 font-mono-num">Sovereign Debt &amp; Gold</td>
+                  <td class="p-3">Founded in 1694 as a <em>private joint-stock corporation</em> issuing paper claims backed by a reserve balance sheet; in the 1920s, defended a fixed hard-asset standard despite macro strain.</td>
+                  <td class="p-3">BoE held a <strong>sovereign monopoly charter</strong> and lender-of-last-resort power. BTC treasuries are private firms with zero state backing.</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-bold text-navy-900">South Sea Company (1720) &amp; Mississippi Co.</td>
+                  <td class="p-3 font-mono-num">Sovereign Debt</td>
+                  <td class="p-3"><strong>The original "accretive dilution" flywheel.</strong> South Sea repeatedly issued shares at massive premiums to book value to absorb debt—genuinely raising book value per share on each issuance.</td>
+                  <td class="p-3">Once market confidence cracked, the valuation multiple collapsed and the reflexive loop shattered overnight.</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-bold text-navy-900">Gold Closed-End Trusts: ASA Gold (1958) &amp; Central Fund of Canada</td>
+                  <td class="p-3 font-mono-num">Physical Gold &amp; Miners</td>
+                  <td class="p-3">From 1933–1974, U.S. citizens couldn't legally own gold bullion. ASA and later Central Fund of Canada traded at persistent hefty premiums simply because they gave brokerage investors compliant access.</td>
+                  <td class="p-3"><strong>Direct ETF Warning:</strong> When spot Gold ETF <code>GLD</code> launched in 2004, arbitrage permanently crushed closed-end premiums (Central Fund later slid to discounts and was acquired by Sprott).</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-bold text-navy-900">1920s Leveraged Investment Trusts (Goldman Sachs Trading Corp, 1929)</td>
+                  <td class="p-3 font-mono-num">Equities</td>
+                  <td class="p-3">Issued layered bonds, preferreds, and common stock at 1.5x–2.0x+ NAV to buy appreciating assets. Spectacular outperformance on the way up.</td>
+                  <td class="p-3">When the 1929 crash hit, senior debt and preferred layers wiped out common shareholders by <strong>&gt;95%</strong>.</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-bold text-navy-900">Grayscale Bitcoin Trust (GBTC, 2013–2024)</td>
+                  <td class="p-3 font-mono-num">Bitcoin</td>
+                  <td class="p-3">Immediate crypto precursor: traded up to a <strong>+100% premium (2.0x NAV)</strong> when it was the sole brokerage proxy, spawning leveraged carry trades.</td>
+                  <td class="p-3">Flipped violently to a <strong>−48% discount (0.52x NAV)</strong> in late 2022, blowing up funds like Three Arrows Capital before converting into a spot ETF.</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-bold text-navy-900">Berkshire Hathaway vs. 1980s Japanese <em>Zaitech</em></td>
+                  <td class="p-3 font-mono-num">Cash-Flowing Co's vs. Speculative Land/Stocks</td>
+                  <td class="p-3">Bulls compare DATs to Berkshire using cheap float to buy compounding assets. Bears compare them to 1980s <em>Zaitech</em>—industrial firms issuing warrant bonds to speculate on assets.</td>
+                  <td class="p-3">Berkshire owns <strong>cash-generating businesses</strong> and negative-cost insurance float. Bitcoin pays <strong>0% cash yield</strong> to service corporate liabilities.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 4: THE 2025-2026 RECKONING & RULES -->
+        <!-- ============================================================ -->
+        <section class="space-y-5">
+          <div class="text-xs font-mono-num text-[#8E6F38] uppercase tracking-widest font-bold">4. The 2025–2026 Stress Test &amp; The Fine Print</div>
+          <h2 class="text-2xl sm:text-3xl font-bold font-editorial text-navy-900">
+            The "Double-Whammy" Reckoning, Accounting Rules &amp; Wrapper Trade-Offs
+          </h2>
+          <p>
+            After Strategy's explosive 2023–early 2025 run—when rising Bitcoin prices combined with <code>mNAV</code> expanding to 2.5x–3.5x+—dozens of global copycats piled into the trade. Then 2025–2026 delivered a brutal lesson in reflexivity. As spot Bitcoin pulled back into the <strong>$47k–$50k</strong> zone and spot BTC ETFs steadily eroded access premiums, nearly the entire sector compressed below <code>1.0x mNAV</code>. Smaller adopters like KULR and Sequans abandoned their strategies altogether.
+          </p>
+          <p>
+            Why did DAT equities drop far harder than Bitcoin itself? Because of the <strong>Double-Whammy Equation</strong>:
+          </p>
+          <div class="btp-formula">
+            <strong>Stock Return Factor</strong> ≈ (BTC_new ÷ BTC_old) × (mNAV_new ÷ mNAV_old)
+            <div class="text-xs font-sans text-slate-600 mt-2">
+              <strong>Example:</strong> If Bitcoin falls <strong>−40%</strong> (0.60x) while the stock's mNAV compresses from <strong>2.5x → 0.8x</strong> (0.32x), equity holders lose <strong>−81%</strong> (0.60 × 0.32 = 0.192x)—even with zero bankruptcy!
+            </div>
+          </div>
+
+          <h3 class="text-lg font-bold font-editorial text-navy-900 pt-1">
+            Two Crucial Rule Changes That Stabilized the Sector in 2025
+          </h3>
+          <ul class="list-disc pl-5 space-y-2 text-sm sm:text-base text-slate-700">
+            <li><strong>FASB ASU 2023-08 (Fair-Value Accounting):</strong> Effective for fiscal years starting after Dec 15, 2024, U.S. GAAP ended the archaic "impairment-only" rule (where companies had to write Bitcoin losses down but could never write recoveries back up). Corporate balance sheets now mark Bitcoin to fair market value quarterly—eliminating optical accounting distortion, though making quarterly GAAP EPS swing violently.</li>
+            <li><strong>IRS Notice 2025-49 (CAMT Relief):</strong> Fair-value gains initially threatened to trigger a 15% U.S. Corporate Alternative Minimum Tax (CAMT) on <em>unrealized paper profits</em>. In September 2025, Treasury/IRS resolved that existential overhang by granting a Fair Value Item exclusion option for unrealized digital asset gains. Still, <strong>realized</strong> sales inside a C-corp remain subject to corporate-level tax (unlike spot BTC or grantor-trust ETFs).</li>
+          </ul>
+
+          <!-- Wrapper Comparison Table -->
+          <div class="overflow-x-auto card-formal rounded">
+            <table class="w-full text-left border-collapse table-formal text-xs sm:text-sm">
+              <thead>
+                <tr>
+                  <th class="p-3">Dimension</th>
+                  <th class="p-3">Self-Custodied Spot BTC</th>
+                  <th class="p-3">Spot BTC ETF (e.g., IBIT)</th>
+                  <th class="p-3">BTC Treasury Stock (e.g., MSTR / 3350)</th>
+                </tr>
+              </thead>
+              <tbody class="text-slate-700">
+                <tr>
+                  <td class="p-3 font-bold text-navy-900">Tracks BTC 1:1?</td>
+                  <td class="p-3">Exact (1.00x)</td>
+                  <td class="p-3">Near-exact (~0.2% fee drag)</td>
+                  <td class="p-3 font-semibold text-navy-900">No — amplified by leverage &amp; mNAV swings</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-bold text-navy-900">Can Grow BTC/Share?</td>
+                  <td class="p-3">No</td>
+                  <td class="p-3">No (slight fee decay)</td>
+                  <td class="p-3">Yes (when <code>mNAV &gt; 1x</code>) or shrink (via dilution)</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-bold text-navy-900">Debt / Senior Overhang</td>
+                  <td class="p-3">Zero</td>
+                  <td class="p-3">Zero (segregated trust)</td>
+                  <td class="p-3 text-red-800 font-semibold">Yes — bondholders &amp; preferreds get paid first</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-bold text-navy-900">Primary Risk</td>
+                  <td class="p-3">Key custody / security</td>
+                  <td class="p-3">Custodial / fee</td>
+                  <td class="p-3">Double whammy, put walls &amp; dividend bleed</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 5: EXACT STRUCTURES OF STRATEGY, STRIVE, METAPLANET -->
+        <!-- ============================================================ -->
+        <section class="space-y-6">
+          <div class="text-xs font-mono-num text-[#8E6F38] uppercase tracking-widest font-bold">5. Capital Structure Forensics</div>
+          <h2 class="text-2xl sm:text-3xl font-bold font-editorial text-navy-900">
+            Inside the Exact Architectures: Strategy vs. Strive vs. Metaplanet
+          </h2>
+          <p>
+            To invest intelligently in this space, you have to read each company's <strong>capital-stack waterfall</strong>—the legal pecking order deciding who gets paid first in a downturn and who captures the upside in a boom. As of late December 2026, the three flagship players represent three completely different financial blueprints:
+          </p>
+
+          <!-- COMPANY A: STRATEGY -->
+          <div class="card-featured rounded p-5 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200">
+              <div>
+                <span class="btp-badge btp-badge-navy">BLUEPRINT A • FULL-SPECTRUM USD CREDIT BANK</span>
+                <h3 class="text-xl font-bold font-editorial text-navy-900 mt-1.5">1. Strategy Inc. (NASDAQ: MSTR)</h3>
+              </div>
+              <div class="text-right font-mono-num text-xs">
+                <div class="font-bold text-navy-900 text-sm">855,000 BTC (~4.07% of Supply)</div>
+                <div class="text-slate-500">Avg Cost: ~$75,340 • USD Cash/Reserve: ~$4.70B</div>
+              </div>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              The undisputed titan. Strategy pairs a legacy BI software unit (~$60M/yr cash flow) with a dedicated <strong>~$3.65B USD Reserve</strong> (~$4.70B total liquid cash) built specifically to backstop recurring interest and preferred dividend bills without touching BTC. Due to heavy Class A issuance, Executive Chairman Michael Saylor's 10-vote Class B control diluted below 50% (into the ~33%–46% range), ending NASDAQ "controlled company" exemptions while leaving him the decisive strategic anchor.
+            </p>
+            <div class="btp-waterfall">
+              <div class="btp-tier btp-tier-1">
+                <div><strong>Tier 1 — Senior Unsecured Convertible Notes</strong> <span class="text-slate-500">(~$6.71B principal, down from ~$8.2B peak)</span></div>
+                <span class="font-mono-num text-xs font-bold text-navy-900">~0.42% avg coupon • 2027–2029 Put Walls</span>
+              </div>
+              <div class="btp-arrow">▼ SENIORITY WATERFALL ▼</div>
+              <div class="btp-tier btp-tier-2">
+                <div><strong>Tier 2 — Senior Perpetual Preferreds: <code>STRF</code> &amp; <code>STRE</code></strong> <span class="text-slate-500">(USD Nasdaq &amp; Euro Luxembourg)</span></div>
+                <span class="font-mono-num text-xs font-bold text-[#8E6F38]">10.00% Fixed • Cumulative (+1%/yr penalty to 18%)</span>
+              </div>
+              <div class="btp-tier btp-tier-2">
+                <div><strong>Tier 3 — Mid Preferreds: <code>STRC</code> ($10B+ flagship) &amp; <code>STRK</code></strong></div>
+                <span class="font-mono-num text-xs font-bold text-[#8E6F38]">STRC: Variable ~9–12% ($100 par target) • STRK: 8% Conv.</span>
+              </div>
+              <div class="btp-tier btp-tier-3">
+                <div><strong>Tier 4 — Junior Perpetual Preferred: <code>STRD</code></strong> <span class="text-slate-500">(~$1.1B scale)</span></div>
+                <span class="font-mono-num text-xs font-bold text-emerald-800">10.00% Fixed • Non-Cumulative (Board-skippable)</span>
+              </div>
+              <div class="btp-arrow">▼ RESIDUAL EQUITY CLAIM (~$19.36B SENIOR CLAIMS AHEAD) ▼</div>
+              <div class="btp-tier btp-tier-4">
+                <div><strong>Tier 5 — Common Stock: <code>MSTR</code> (Class A &amp; B)</strong></div>
+                <span class="font-mono-num text-xs font-bold text-red-900">Absorbs first losses • Captures full leveraged BTC upside</span>
+              </div>
+            </div>
+            <p class="text-xs text-slate-600 pt-1">
+              <strong>Key Vulnerability:</strong> With ~$1.29B/yr in preferred dividends + debt interest against ~$4.70B cash, Strategy has ~4.4 years of dividend runway—<em>but</em> its 2028–2032 convertible notes contain <strong>investor put dates starting in late 2027 through June 2029</strong>. If MSTR trades below conversion strikes while credit markets are shut, cash drains quickly.
+            </p>
+          </div>
+
+          <!-- COMPANY B: STRIVE -->
+          <div class="card-featured rounded p-5 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200">
+              <div>
+                <span class="btp-badge btp-badge-warn">BLUEPRINT B • PREFERRED-ONLY M&amp;A MACHINE</span>
+                <h3 class="text-xl font-bold font-editorial text-navy-900 mt-1.5">2. Strive, Inc. (NASDAQ: ASST)</h3>
+              </div>
+              <div class="text-right font-mono-num text-xs">
+                <div class="font-bold text-navy-900 text-sm">44,444 BTC (Dec 28, 2026 Form 8-K)</div>
+                <div class="text-slate-500">Cash + STRC: $489.1M • Pref Par: $2.12B</div>
+              </div>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              Co-founded by Vivek Ramaswamy and Anson Frericks, Strive entered public markets via a Sept 2025 reverse merger with Asset Entities and closed an all-stock acquisition of <strong>Semler Scientific</strong> in Jan 2026 (absorbing 5,048 BTC and ring-fencing Semler's medical business into <em>Clinivanta</em> for monetization). Alongside its multi-billion-dollar ETF manager (<strong>Strive Asset Management</strong> — <code>DRLL</code>, <code>STXF</code>, <code>BUXX</code>, <code>DCAP</code>), insiders hold ~82% voting power via Class B shares. Strive's core thesis is <strong>eliminating maturing debt</strong> and relying strictly on perpetual preferreds ("Amplification Ratio" of 60%–80%).
+            </p>
+            <div class="btp-waterfall">
+              <div class="btp-tier btp-tier-1">
+                <div><strong>Tier 1 — Residual Debt &amp; Subsidiary Liabilities</strong> <span class="text-slate-500">(Legacy Semler notes targeted for retirement)</span></div>
+                <span class="font-mono-num text-xs font-bold text-navy-900">Minimal (~$50M residual)</span>
+              </div>
+              <div class="btp-arrow">▼ NO DEBT MATURITY WALLS, BUT HEAVY DAILY CASH BURN ▼</div>
+              <div class="btp-tier btp-tier-2">
+                <div><strong>Tier 2 — <code>SATA</code> Variable Perpetual Preferred</strong> <span class="text-slate-500">(14.03M sh × $100 par = $1.403B)</span></div>
+                <span class="font-mono-num text-xs font-bold text-[#8E6F38]">13.50% (Jan 2027) • Daily Cash • Cumulative ROC</span>
+              </div>
+              <div class="btp-tier btp-tier-2">
+                <div><strong>Tier 3 — <code>SATS</code> Fixed Perpetual Preferred</strong> <span class="text-slate-500">(7.18M sh × $100 par = $0.718B)</span></div>
+                <span class="font-mono-num text-xs font-bold text-[#8E6F38]">15.00% Fixed • Daily Cash • Cumulative ROC</span>
+              </div>
+              <div class="btp-arrow">▼ THIN EQUITY CUSHION ($2.12B PREF PAR ON $2.15B BTC!) ▼</div>
+              <div class="btp-tier btp-tier-4">
+                <div><strong>Tier 4 — Common Equity: <code>ASST</code> (Class A &amp; B)</strong></div>
+                <span class="font-mono-num text-xs font-bold text-red-900">$297M/yr cash burn • Already tapping ATM to fund cash!</span>
+              </div>
+            </div>
+            <p class="text-xs text-slate-600 pt-1">
+              <strong>Key Vulnerability:</strong> While daily Return-of-Capital (ROC) dividends are tax-efficient for preferred buyers, <code>SATA</code> and <code>SATS</code> already trade at ~$82–$83 (~18% below par), pricing in credit stress. With ~$489M liquid cash against ~$258M/yr net burn, Strive has &lt;2 years of runway—and in its Dec 28, 2026 Form 8-K literally sold $26.7M of <code>ASST</code> common stock while buying only $4.5M of BTC to replenish its dividend cash buffer.
+            </p>
+          </div>
+
+          <!-- COMPANY C: METAPLANET -->
+          <div class="card-featured rounded p-5 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200">
+              <div>
+                <span class="btp-badge btp-badge-pos">BLUEPRINT C • CROSS-BORDER YEN CARRY &amp; VOLATILITY-YIELD HYBRID</span>
+                <h3 class="text-xl font-bold font-editorial text-navy-900 mt-1.5">3. Metaplanet Inc. (TSE: 3350) + Superplanet (NASDAQ: SUPA)</h3>
+              </div>
+              <div class="text-right font-mono-num text-xs">
+                <div class="font-bold text-navy-900 text-sm">44,000 BTC Group Baseline (2,100+ in SUPA)</div>
+                <div class="text-slate-500">Debt + Pref: ¥137.9B (~$873M) • Fixed Burn: ~$29M/yr</div>
+              </div>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              Asia's flagship BTC treasury solved Japan's ban on U.S.-style ATMs by pairing 0% Yen bonds with <strong>EVO FUND Moving Strike Warrants</strong> gated by hard <code>&gt;1.01x mNAV</code> clauses so dilution automatically freezes at a discount. On <strong>Dec 3, 2026</strong>, it expanded into U.S. capital markets by launching Nasdaq-listed subsidiary <strong>Superplanet (<code>SUPA</code>)</strong> with 2,100 BTC. Unlike Strategy, Metaplanet actively harvests cash flow via its <strong>Bitcoin Income Generation (BIG)</strong> desk—selling cash-secured BTC put options—and adopted a landmark <strong>December 2026 Capital Allocation Policy</strong> forbidding equity issuance below 1.0x mNAV while permitting up to 15% staged BTC sales for accretive share buybacks.
+            </p>
+            <div class="btp-waterfall">
+              <div class="btp-tier btp-tier-1">
+                <div><strong>Tier 1 — BTC-Collateralized Credit Facilities</strong> <span class="text-slate-500">(Partially rolled into 0% convertibles in Q4 2026)</span></div>
+                <span class="font-mono-num text-xs font-bold text-navy-900">~$394M est. secured • Floating rate • LTV risk</span>
+              </div>
+              <div class="btp-tier btp-tier-1">
+                <div><strong>Tier 2 — Unsecured 0% Yen Convertible Bonds</strong> <span class="text-slate-500">(Oct 2026 ¥52B / ~$329M due 2031)</span></div>
+                <span class="font-mono-num text-xs font-bold text-navy-900">0.0% Coupon • Long runway</span>
+              </div>
+              <div class="btp-tier btp-tier-2">
+                <div><strong>Tier 3 — Preferreds: <code>MARS</code> (Class A) &amp; <code>MERCURY</code> (Class B)</strong> <span class="text-slate-500">(¥23.6B / ~$149M)</span></div>
+                <span class="font-mono-num text-xs font-bold text-emerald-800">MERCURY: Just 4.9% Fixed Yen! (Conv. &gt; ¥1,000)</span>
+              </div>
+              <div class="btp-arrow">▼ LOWEST FIXED BURN ($29M/YR) &amp; TRADING BELOW INTRINSIC NAV ▼</div>
+              <div class="btp-tier btp-tier-3">
+                <div><strong>Tier 4 — Common Stock: <code>3350.T</code> + mNAV-Gated Warrants</strong></div>
+                <span class="font-mono-num text-xs font-bold text-emerald-900">0.94x EV mNAV Discount • Dec 2026 Buyback Shield</span>
+              </div>
+            </div>
+            <p class="text-xs text-slate-600 pt-1">
+              <strong>Key Vulnerability:</strong> Borrowing perpetual preferred Yen at <strong>4.9%</strong> (less than half of USD rates) is a structural superpower—but Metaplanet still carries <strong>LTV margin-call exposure</strong> on remaining BTC-collateralized credit lines below ~$22k BTC, short-put crash tail risk in BIG, and Yen FX appreciation risk during global risk-off panics.
+            </p>
+          </div>
+
+          <!-- THE KILLER "PER $1 INVESTED" X-RAY TABLE -->
+          <div class="space-y-3 pt-2">
+            <h3 class="text-xl font-bold font-editorial text-navy-900">
+              The "Per-$1 Invested" X-Ray: Why Valuation Starting Points Decide Everything
+            </h3>
+            <p class="text-sm sm:text-base text-slate-700">
+              Strip away the hype and ask one simple question: <strong>On December 28, 2026 (BTC = $48,300), what does $1.00 of your money actually buy inside each stock?</strong>
+            </p>
+            <div class="overflow-x-auto card-featured rounded">
+              <table class="w-full text-left border-collapse table-formal text-xs sm:text-sm">
+                <thead>
+                  <tr>
+                    <th class="p-3">Structural Metric (Dec 28, 2026)</th>
+                    <th class="p-3 text-right">Strategy (MSTR)</th>
+                    <th class="p-3 text-right">Metaplanet (3350)</th>
+                    <th class="p-3 text-right">Strive (ASST)</th>
+                  </tr>
+                </thead>
+                <tbody class="font-mono-num text-slate-800">
+                  <tr>
+                    <td class="p-3 font-sans font-semibold text-navy-900">Market Cap / BTC Value Held</td>
+                    <td class="p-3 text-right">$27.80B / $41.30B</td>
+                    <td class="p-3 text-right">$1.28B / $2.13B</td>
+                    <td class="p-3 text-right">$1.58B / $2.15B</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-sans font-semibold text-navy-900">Enterprise Value mNAV</td>
+                    <td class="p-3 text-right font-bold text-navy-900">1.03x (Par)</td>
+                    <td class="p-3 text-right font-bold text-emerald-700">0.94x (Discount)</td>
+                    <td class="p-3 text-right font-bold text-red-700">1.52x (Premium)</td>
+                  </tr>
+                  <tr class="bg-slate-50">
+                    <td class="p-3 font-sans font-bold text-navy-900">Gross BTC Controlled per $1 Invested</td>
+                    <td class="p-3 text-right font-bold text-navy-900">$1.49</td>
+                    <td class="p-3 text-right font-bold text-emerald-700">$1.66 (Highest)</td>
+                    <td class="p-3 text-right font-bold text-red-700">$1.36 (Lowest)</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-sans font-semibold text-navy-900">Net Senior Claims Ahead of You per $1</td>
+                    <td class="p-3 text-right">$0.53</td>
+                    <td class="p-3 text-right">$0.57</td>
+                    <td class="p-3 text-right font-bold text-red-700">$1.06 (2x Peers)</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-sans font-semibold text-navy-900">Intrinsic Net BTC Equity per $1</td>
+                    <td class="p-3 text-right font-bold">$0.96</td>
+                    <td class="p-3 text-right font-bold text-emerald-700">$1.09</td>
+                    <td class="p-3 text-right font-bold text-red-700">$0.29 (~3.4x P/NAV)</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-sans font-semibold text-navy-900">Annual Fixed Interest + Pref Div / Mcap</td>
+                    <td class="p-3 text-right">4.65%/yr ($1.29B)</td>
+                    <td class="p-3 text-right font-bold text-emerald-700">2.26%/yr ($29M)</td>
+                    <td class="p-3 text-right font-bold text-red-700">18.96%/yr ($300M!)</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-sans font-semibold text-navy-900">BTC Breakeven (Common Equity = $0)</td>
+                    <td class="p-3 text-right font-bold text-emerald-800">$17,146 / BTC</td>
+                    <td class="p-3 text-right font-bold text-emerald-800">$16,523 / BTC</td>
+                    <td class="p-3 text-right font-bold text-red-700">$37,839 / BTC</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 italic">
+              <strong>Takeaway:</strong> Look at Row 3 and Row 6. Today, Strive gives common shareholders <em>less</em> Bitcoin per dollar ($1.36) than either Metaplanet ($1.66) or Strategy ($1.49), while stacking <strong>double the senior claims</strong> ahead of them and burning <strong>19% of market cap every year</strong> in cumulative daily cash dividends.
+            </p>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 6: QUANTITATIVE STRESS TEST & 50,000-PATH SIMULATION -->
+        <!-- ============================================================ -->
+        <section class="space-y-6">
+          <div class="text-xs font-mono-num text-[#8E6F38] uppercase tracking-widest font-bold">6. Quantitative Stress Testing (50,000 Paths)</div>
+          <h2 class="text-2xl sm:text-3xl font-bold font-editorial text-navy-900">
+            Putting All Three Through a 2-Year Monte Carlo &amp; Structural Credit Torture Test
+          </h2>
+          <p>
+            To move beyond narratives, I simulated <strong>50,000 correlated weekly paths</strong> from <strong>December 28, 2026 to December 31, 2028</strong> (104 weekly steps) in Python. Unlike naive spreadsheets that assume Bitcoin moves in a straight line and <code>mNAV</code> stays frozen, this engine models real-world fragility:
+          </p>
+          <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-slate-700">
+            <li><strong>Fat-Tailed Bitcoin Process:</strong> Merton Jump-Diffusion (62% annualized diffusion volatility + crash jumps averaging −20% and melt-up jumps averaging +18%) calibrated to a post-trough recovery drift (37%/yr arithmetic mean → 2-year median BTC <strong>$66.9k</strong>, mean <strong>$101.2k</strong>, and a <strong>44.3% chance</strong> BTC briefly wicks below $30k along the way).</li>
+            <li><strong>Smooth Merton Structural Equity Valuation:</strong> Common equity is priced as a Black-Scholes/Merton call option on Enterprise Value struck at total senior claims, paired with reflexive <code>mNAV</code> driven by trailing momentum, coverage ratios, and post-ETF premium ceilings (0.68x–1.75x).</li>
+            <li><strong>Exact Company Mechanics:</strong> Models Strategy's late-2027/2028 convertible put walls and upside conversion dilution (~6.4%); Strive's daily $5.71M/week dividend burn, ATM cash-refill dilution, and cumulative arrears; and Metaplanet's risk-off USD/JPY FX shock, BIG short-put crash drag, secured-line LTV trims, Dec 2026 buybacks below 0.80x, and warrant/convertible dilution.</li>
+          </ul>
+
+          <!-- SVG VISUAL CHART 1: PROBABILISTIC DISTRIBUTION (P10 / MEDIAN / P90) -->
+          <div class="btp-chart-wrap space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100">
+              <div>
+                <div class="text-xs font-mono-num font-bold uppercase tracking-wider text-navy-900">Exhibit 1 • 50,000-Path Probabilistic Outcome Bands (Dec 2026 → Dec 2028)</div>
+                <div class="text-xs text-slate-500">Horizontal bars show P10 (Bear Tail) → Median (Dot) → P90 (Bull Tail) ending wealth multiples on $1.00 invested</div>
+              </div>
+              <span class="btp-badge btp-badge-navy">Simulated: Dec 28, 2026</span>
+            </div>
+            <svg viewBox="0 0 760 240" width="100%" role="img" aria-label="Monte Carlo 2-year probabilistic return bands comparing Spot BTC, Metaplanet, Strategy, and Strive">
+              <!-- Gridlines (0x to 9x, x = 165 + val * 60) -->
+              <g stroke="#EBEEF2" stroke-width="1">
+                <line x1="165" y1="22" x2="165" y2="195" stroke="#CBD1DA"/>
+                <line x1="225" y1="22" x2="225" y2="195" stroke="#94A3B8" stroke-dasharray="3,3"/>
+                <line x1="345" y1="22" x2="345" y2="195"/>
+                <line x1="465" y1="22" x2="465" y2="195"/>
+                <line x1="585" y1="22" x2="585" y2="195"/>
+                <line x1="705" y1="22" x2="705" y2="195"/>
+              </g>
+              <!-- Axis labels -->
+              <g font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#687282" text-anchor="middle">
+                <text x="165" y="213">0x</text>
+                <text x="225" y="213" fill="#0B2447" font-weight="600">1x (Even)</text>
+                <text x="345" y="213">3x</text>
+                <text x="465" y="213">5x</text>
+                <text x="585" y="213">7x</text>
+                <text x="705" y="213">9x</text>
+              </g>
+
+              <!-- Row 1: Metaplanet (P10 0.27x -> P90 8.31x, Med 1.84x) -->
+              <text x="10" y="48" font-family="IBM Plex Sans, sans-serif" font-size="12.5" font-weight="600" fill="#0B2447">Metaplanet (3350)</text>
+              <text x="10" y="63" font-family="IBM Plex Mono, monospace" font-size="10" fill="#265C45">Stress Prob: 22.9%</text>
+              <rect x="181.2" y="40" width="482.4" height="16" rx="3" fill="#D1FAE5" stroke="#265C45" stroke-width="1"/>
+              <circle cx="275.4" cy="48" r="6" fill="#265C45"/>
+              <text x="176" y="52" font-family="IBM Plex Mono, monospace" font-size="10" fill="#923F36" text-anchor="end">0.27x</text>
+              <text x="275.4" y="34" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#265C45" text-anchor="middle">Med 1.84x</text>
+              <text x="670" y="52" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#265C45">8.31x</text>
+
+              <!-- Row 2: Strategy (P10 0.19x -> P90 7.54x, Med 1.53x) -->
+              <text x="10" y="96" font-family="IBM Plex Sans, sans-serif" font-size="12.5" font-weight="600" fill="#0B2447">Strategy (MSTR)</text>
+              <text x="10" y="111" font-family="IBM Plex Mono, monospace" font-size="10" fill="#8E6F38">Stress Prob: 43.3%</text>
+              <rect x="176.4" y="88" width="441.0" height="16" rx="3" fill="#DBEAFE" stroke="#0B2447" stroke-width="1"/>
+              <circle cx="256.8" cy="96" r="6" fill="#0B2447"/>
+              <text x="172" y="100" font-family="IBM Plex Mono, monospace" font-size="10" fill="#923F36" text-anchor="end">0.19x</text>
+              <text x="256.8" y="82" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#0B2447" text-anchor="middle">Med 1.53x</text>
+              <text x="624" y="100" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#0B2447">7.54x</text>
+
+              <!-- Row 3: Strive (P10 0.16x -> P90 6.10x, Med 1.07x) -->
+              <text x="10" y="144" font-family="IBM Plex Sans, sans-serif" font-size="12.5" font-weight="600" fill="#0B2447">Strive (ASST)</text>
+              <text x="10" y="159" font-family="IBM Plex Mono, monospace" font-size="10" fill="#923F36">Stress Prob: 57.6%</text>
+              <rect x="174.6" y="136" width="356.4" height="16" rx="3" fill="#FEE2E2" stroke="#923F36" stroke-width="1"/>
+              <circle cx="229.2" cy="144" r="6" fill="#923F36"/>
+              <text x="170" y="148" font-family="IBM Plex Mono, monospace" font-size="10" fill="#923F36" text-anchor="end">0.16x</text>
+              <text x="229.2" y="130" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#923F36" text-anchor="middle">Med 1.07x</text>
+              <text x="537" y="148" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#923F36">6.10x</text>
+
+              <!-- Row 4: Spot BTC (P10 0.43x -> P90 4.43x, Med 1.38x) -->
+              <text x="10" y="186" font-family="IBM Plex Sans, sans-serif" font-size="12.5" font-weight="600" fill="#4B5463">Spot BTC (Anchor)</text>
+              <text x="10" y="200" font-family="IBM Plex Mono, monospace" font-size="10" fill="#4B5463">Stress Prob: 0.0%</text>
+              <rect x="190.8" y="177" width="240.0" height="16" rx="3" fill="#F3ECDB" stroke="#8E6F38" stroke-width="1"/>
+              <circle cx="247.8" cy="185" r="6" fill="#8E6F38"/>
+              <text x="186" y="189" font-family="IBM Plex Mono, monospace" font-size="10" fill="#687282" text-anchor="end">0.43x</text>
+              <text x="247.8" y="172" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#8E6F38" text-anchor="middle">Med 1.38x</text>
+              <text x="437" y="189" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#8E6F38">4.43x</text>
+            </svg>
+          </div>
+
+          <!-- Full Monte Carlo Metrics Table -->
+          <div class="overflow-x-auto card-formal rounded">
+            <table class="w-full text-left border-collapse table-formal text-xs sm:text-sm">
+              <thead>
+                <tr>
+                  <th class="p-3">2-Year Monte Carlo Metric (50k Paths)</th>
+                  <th class="p-3 text-right">Spot BTC</th>
+                  <th class="p-3 text-right">Strategy (MSTR)</th>
+                  <th class="p-3 text-right">Metaplanet (3350)</th>
+                  <th class="p-3 text-right">Strive (ASST)</th>
+                </tr>
+              </thead>
+              <tbody class="font-mono-num text-slate-800">
+                <tr>
+                  <td class="p-3 font-sans font-semibold text-navy-900">Median Ending Multiple</td>
+                  <td class="p-3 text-right">1.38x (+38%)</td>
+                  <td class="p-3 text-right font-bold">1.53x (+53%)</td>
+                  <td class="p-3 text-right font-bold text-emerald-700">1.84x (+84%)</td>
+                  <td class="p-3 text-right text-red-700">1.07x (+7%)</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-sans font-semibold text-navy-900">Mean Ending Multiple</td>
+                  <td class="p-3 text-right">2.10x (+110%)</td>
+                  <td class="p-3 text-right">3.08x (+208%)</td>
+                  <td class="p-3 text-right font-bold text-emerald-700">3.49x (+249%)</td>
+                  <td class="p-3 text-right">2.46x (+146%)</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-sans font-semibold text-navy-900">Prob. of Any Loss (&lt; 1.0x)</td>
+                  <td class="p-3 text-right">36.0%</td>
+                  <td class="p-3 text-right">38.5%</td>
+                  <td class="p-3 text-right font-bold text-emerald-700">32.1%</td>
+                  <td class="p-3 text-right font-bold text-red-700">48.2%</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-sans font-semibold text-navy-900">Prob. of &gt;50% Loss / &gt;80% Wipeout</td>
+                  <td class="p-3 text-right">13.2% / 1.6%</td>
+                  <td class="p-3 text-right">23.0% / 10.4%</td>
+                  <td class="p-3 text-right">17.4% / 7.1%</td>
+                  <td class="p-3 text-right font-bold text-red-700">30.5% / 12.8%</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-sans font-semibold text-navy-900">Prob. of ≥ 5x Return</td>
+                  <td class="p-3 text-right">7.9%</td>
+                  <td class="p-3 text-right">18.1%</td>
+                  <td class="p-3 text-right font-bold text-emerald-700">20.9%</td>
+                  <td class="p-3 text-right">13.3%</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-sans font-semibold text-navy-900">Median Max Drawdown / 95% CVaR</td>
+                  <td class="p-3 text-right">−56.1% / −77.6%</td>
+                  <td class="p-3 text-right">−73.2% / −95.0%</td>
+                  <td class="p-3 text-right">−70.9% / −90.4%</td>
+                  <td class="p-3 text-right text-red-700">−75.3% / −93.3%</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-sans font-semibold text-navy-900">Balance-Sheet Stress Event Prob.</td>
+                  <td class="p-3 text-right font-bold text-emerald-700">0.0%</td>
+                  <td class="p-3 text-right">43.3% (puts/cov)</td>
+                  <td class="p-3 text-right">22.9% (LTV/FX)</td>
+                  <td class="p-3 text-right font-bold text-red-700">57.6% (div bleed)</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-sans font-semibold text-navy-900">Risk-Adjusted Score (Sharpe-Proxy)</td>
+                  <td class="p-3 text-right">0.30</td>
+                  <td class="p-3 text-right">0.31</td>
+                  <td class="p-3 text-right font-bold text-emerald-700">0.34 (Best)</td>
+                  <td class="p-3 text-right text-red-700">0.24 (Weakest)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- 5-Regime Deterministic Stress Matrix -->
+          <div class="space-y-3 pt-2">
+            <h3 class="text-xl font-bold font-editorial text-navy-900">
+              5-Regime Stress Matrix: Where Each Company Shines—and Where It Breaks
+            </h3>
+            <p class="text-sm text-slate-700">
+              Notice <strong>Regime 2 (Crab Market)</strong> and <strong>Regime 5 (V-Crash)</strong> below. Even when Bitcoin finishes <em>up +8%</em> at $52,000, Strive loses <strong>−29%</strong> due to daily dividend dilution bleed. And if Bitcoin dips to $28k in 2027 before rocketing to $212.5k, Strive suffers a permanent <strong>−15% dilution scar</strong> while Metaplanet actually finishes <em>stronger</em> thanks to cheap share buybacks during the crash.
+            </p>
+            <div class="overflow-x-auto card-formal rounded">
+              <table class="w-full text-left border-collapse table-formal text-xs sm:text-sm">
+                <thead>
+                  <tr>
+                    <th class="p-3">Macro Path (Dec 2026 → Dec 2028)</th>
+                    <th class="p-3 text-right">Spot BTC</th>
+                    <th class="p-3 text-right">Strategy (MSTR)</th>
+                    <th class="p-3 text-right">Metaplanet (3350)</th>
+                    <th class="p-3 text-right">Strive (ASST)</th>
+                  </tr>
+                </thead>
+                <tbody class="font-mono-num text-slate-800">
+                  <tr>
+                    <td class="p-3 font-sans font-semibold text-navy-900">1. Severe Winter ($22k trough → $28k)</td>
+                    <td class="p-3 text-right">0.58x (−42%)</td>
+                    <td class="p-3 text-right text-red-700 font-bold">0.35x (Put Stress)</td>
+                    <td class="p-3 text-right text-amber-800 font-bold">0.54x (Discount Buffer)</td>
+                    <td class="p-3 text-right text-red-700 font-bold">0.23x (Underwater)</td>
+                  </tr>
+                  <tr class="bg-amber-50/40">
+                    <td class="p-3 font-sans font-semibold text-navy-900">2. Slow Bleed / Crab ($40k → $52k)</td>
+                    <td class="p-3 text-right">1.08x (+8%)</td>
+                    <td class="p-3 text-right">1.04x (+4%)</td>
+                    <td class="p-3 text-right font-bold text-emerald-700">1.32x (+32%)</td>
+                    <td class="p-3 text-right font-bold text-red-700">0.71x (−29% Bleed!)</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-sans font-semibold text-navy-900">3. Grinding Recovery ($48.3k → $115k)</td>
+                    <td class="p-3 text-right">2.38x (+138%)</td>
+                    <td class="p-3 text-right font-bold">3.49x</td>
+                    <td class="p-3 text-right font-bold text-emerald-700">3.82x</td>
+                    <td class="p-3 text-right">2.62x</td>
+                  </tr>
+                  <tr class="bg-emerald-50/40">
+                    <td class="p-3 font-sans font-semibold text-navy-900">4. Clean Bull Rally ($48.3k → $212.5k)</td>
+                    <td class="p-3 text-right font-bold">4.40x (+340%)</td>
+                    <td class="p-3 text-right font-bold text-navy-900">7.57x</td>
+                    <td class="p-3 text-right font-bold text-emerald-800">8.25x</td>
+                    <td class="p-3 text-right font-bold">6.24x</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-sans font-semibold text-navy-900">5. V-Crash ($28k in 2027) → $212.5k</td>
+                    <td class="p-3 text-right">4.40x (+340%)</td>
+                    <td class="p-3 text-right font-bold text-navy-900">8.02x</td>
+                    <td class="p-3 text-right font-bold text-emerald-800">9.24x (Buyback Boost)</td>
+                    <td class="p-3 text-right text-amber-800 font-bold">5.33x (−15% Scar)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 7: WHAT IF BTC HITS $200K - $225K BY END OF 2028? -->
+        <!-- ============================================================ -->
+        <section class="space-y-5">
+          <div class="text-xs font-mono-num text-[#8E6F38] uppercase tracking-widest font-bold">7. The Upside Asymmetry</div>
+          <h2 class="text-2xl sm:text-3xl font-bold font-editorial text-navy-900">
+            What Returns Can You Expect If Bitcoin Hits $200,000–$225,000 Before End of 2028?
+          </h2>
+          <p>
+            First, stay intellectually honest about base rates. Moving from <strong>$48,300 to $200,000–$225,000</strong> in 24 months is a <strong>4.14x–4.66x rally (+314% to +366%, or &gt;100% CAGR for two straight years)</strong>. Across our jump-diffusion models, the probability that Bitcoin <em>touches</em> $200k+ before end of 2028 is roughly <strong>10%–14% under conservative drift</strong> and <strong>~18% under a cyclical recovery drift</strong>. It is a realistic right-tail bull cycle outcome—not a certainty.
+          </p>
+          <p>
+            If that bull cycle plays out, your returns depend on two forces: Bitcoin leverage <em>plus</em> the exit <code>mNAV</code> multiple markets are willing to pay at the top. Accounting for convertible-bond equity conversion on rallies (~6.4% dilution at Strategy, ~13.5% combined convertible+MERCURY dilution at Metaplanet) and pre-rally dividend ATM dilution (~15% at Strive), here is the exact payoff matrix at the midpoint <strong>BTC = $212,500 (4.40x Spot)</strong>:
+          </p>
+
+          <!-- SVG VISUAL CHART 2: EXIT mNAV SENSITIVITY AT BTC = $212.5k -->
+          <div class="btp-chart-wrap space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100">
+              <div>
+                <div class="text-xs font-mono-num font-bold uppercase tracking-wider text-navy-900">Exhibit 2 • Projected Return Multiple at BTC = $212,500 (4.40x Spot) by Exit EV mNAV</div>
+                <div class="text-xs text-slate-500">Comparing Conservative Bull (1.15x mNAV) vs. Base Bull Target (1.35x mNAV) vs. Euphoric Top (1.60x mNAV)</div>
+              </div>
+              <span class="btp-badge btp-badge-pos">Spot BTC Baseline = 4.40x</span>
+            </div>
+            <svg viewBox="0 0 760 225" width="100%" role="img" aria-label="Grouped bar chart of projected returns at 212,500 BTC across exit mNAV scenarios">
+              <!-- Horizontal Gridlines (0x to 12x, y = 185 - val * 13) -->
+              <g stroke="#EBEEF2" stroke-width="1">
+                <line x1="65" y1="185" x2="730" y2="185" stroke="#CBD1DA"/>
+                <line x1="65" y1="159" x2="730" y2="159"/>
+                <line x1="65" y1="133" x2="730" y2="133"/>
+                <line x1="65" y1="107" x2="730" y2="107"/>
+                <line x1="65" y1="81" x2="730" y2="81"/>
+                <line x1="65" y1="55" x2="730" y2="55"/>
+                <line x1="65" y1="29" x2="730" y2="29"/>
+              </g>
+              <!-- Spot BTC 4.40x reference line (y = 185 - 4.4*13 = 127.8) -->
+              <line x1="65" y1="127.8" x2="730" y2="127.8" stroke="#8E6F38" stroke-width="1.5" stroke-dasharray="5,4"/>
+              <text x="726" y="123" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#8E6F38" text-anchor="end">Spot BTC = 4.40x</text>
+
+              <!-- Y Axis Labels -->
+              <g font-family="IBM Plex Mono, monospace" font-size="10" fill="#687282" text-anchor="end">
+                <text x="58" y="188">0x</text>
+                <text x="58" y="162">2x</text>
+                <text x="58" y="136">4x</text>
+                <text x="58" y="110">6x</text>
+                <text x="58" y="84">8x</text>
+                <text x="58" y="58">10x</text>
+                <text x="58" y="32">12x</text>
+              </g>
+
+              <!-- Group 1: Metaplanet (7.93x, 9.32x, 11.06x) -->
+              <g transform="translate(105,0)">
+                <rect x="0" y="81.9" width="42" height="103.1" rx="2" fill="#A7F3D0" stroke="#265C45"/>
+                <text x="21" y="76" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#265C45" text-anchor="middle">7.9x</text>
+                <rect x="48" y="63.8" width="42" height="121.2" rx="2" fill="#265C45"/>
+                <text x="69" y="58" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#265C45" text-anchor="middle">9.3x</text>
+                <rect x="96" y="41.2" width="42" height="143.8" rx="2" fill="#064E3B"/>
+                <text x="117" y="35" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#064E3B" text-anchor="middle">11.1x</text>
+                <text x="69" y="205" font-family="IBM Plex Sans, sans-serif" font-size="12" font-weight="600" fill="#0B2447" text-anchor="middle">Metaplanet (3350)</text>
+              </g>
+
+              <!-- Group 2: Strategy (7.02x, 8.30x, 9.89x) -->
+              <g transform="translate(325,0)">
+                <rect x="0" y="93.7" width="42" height="91.3" rx="2" fill="#BFDBFE" stroke="#0B2447"/>
+                <text x="21" y="88" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#0B2447" text-anchor="middle">7.0x</text>
+                <rect x="48" y="77.1" width="42" height="107.9" rx="2" fill="#1B4577"/>
+                <text x="69" y="71" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#0B2447" text-anchor="middle">8.3x</text>
+                <rect x="96" y="56.4" width="42" height="128.6" rx="2" fill="#0B2447"/>
+                <text x="117" y="50" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#0B2447" text-anchor="middle">9.9x</text>
+                <text x="69" y="205" font-family="IBM Plex Sans, sans-serif" font-size="12" font-weight="600" fill="#0B2447" text-anchor="middle">Strategy (MSTR)</text>
+              </g>
+
+              <!-- Group 3: Strive (5.03x, 6.07x, 7.37x) -->
+              <g transform="translate(545,0)">
+                <rect x="0" y="119.6" width="42" height="65.4" rx="2" fill="#FECACA" stroke="#923F36"/>
+                <text x="21" y="114" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#923F36" text-anchor="middle">5.0x</text>
+                <rect x="48" y="106.1" width="42" height="78.9" rx="2" fill="#923F36"/>
+                <text x="69" y="100" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#923F36" text-anchor="middle">6.1x</text>
+                <rect x="96" y="89.2" width="42" height="95.8" rx="2" fill="#7F1D1D"/>
+                <text x="117" y="83" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#7F1D1D" text-anchor="middle">7.4x</text>
+                <text x="69" y="205" font-family="IBM Plex Sans, sans-serif" font-size="12" font-weight="600" fill="#0B2447" text-anchor="middle">Strive (ASST)</text>
+              </g>
+
+              <!-- Compact Legend -->
+              <g font-family="IBM Plex Mono, monospace" font-size="10" fill="#4B5463">
+                <rect x="195" y="6" width="10" height="10" rx="1" fill="#BFDBFE" stroke="#0B2447"/>
+                <text x="210" y="15">1.15x Exit mNAV</text>
+                <rect x="335" y="6" width="10" height="10" rx="1" fill="#1B4577"/>
+                <text x="350" y="15">1.35x Base Bull</text>
+                <rect x="470" y="6" width="10" height="10" rx="1" fill="#0B2447"/>
+                <text x="485" y="15">1.60x Euphoria</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="overflow-x-auto card-formal rounded">
+            <table class="w-full text-left border-collapse table-formal text-xs sm:text-sm">
+              <thead>
+                <tr>
+                  <th class="p-3">Exit EV mNAV at BTC = $212,500</th>
+                  <th class="p-3 text-right">Strategy (MSTR)</th>
+                  <th class="p-3 text-right">Metaplanet (3350)</th>
+                  <th class="p-3 text-right">Strive (ASST)</th>
+                </tr>
+              </thead>
+              <tbody class="font-mono-num text-slate-800">
+                <tr>
+                  <td class="p-3 font-sans font-semibold text-navy-900">0.90x (ETF Compression / Muted)</td>
+                  <td class="p-3 text-right">5.4x (~$357)</td>
+                  <td class="p-3 text-right font-bold text-emerald-700">6.2x (~¥957)</td>
+                  <td class="p-3 text-right text-red-700">3.7x (~$45)</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-sans font-semibold text-navy-900">1.15x (Conservative Bull)</td>
+                  <td class="p-3 text-right font-bold">7.0x (~$463)</td>
+                  <td class="p-3 text-right font-bold text-emerald-700">7.9x (~¥1,225)</td>
+                  <td class="p-3 text-right">5.0x (~$60)</td>
+                </tr>
+                <tr class="bg-slate-50">
+                  <td class="p-3 font-sans font-bold text-navy-900">1.35x (Base Bull Target)</td>
+                  <td class="p-3 text-right font-bold text-navy-900">8.3x (~$547)</td>
+                  <td class="p-3 text-right font-bold text-emerald-800">9.3x (~¥1,440)</td>
+                  <td class="p-3 text-right font-bold">6.1x (~$73)</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-sans font-semibold text-navy-900">1.60x (Euphoric Blow-Off Top)</td>
+                  <td class="p-3 text-right font-bold text-navy-900">9.9x (~$652)</td>
+                  <td class="p-3 text-right font-bold text-emerald-800">11.1x (~¥1,709)</td>
+                  <td class="p-3 text-right font-bold">7.4x (~$88)</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-sans font-semibold text-slate-600">Monte Carlo Conditional Median ($200k–$225k)</td>
+                  <td class="p-3 text-right font-bold">7.42x (P10–P90: 6.7–8.2x)</td>
+                  <td class="p-3 text-right font-bold text-emerald-800">8.17x (P10–P90: 7.3–9.2x)</td>
+                  <td class="p-3 text-right">6.00x (P10–P90: 5.3–6.8x)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700">
+            <strong>The Counterintuitive Finding:</strong> Even in a raging $212.5k bull run, <strong>Metaplanet (~8.2x–9.3x)</strong> and <strong>Strategy (~7.4x–8.3x)</strong> mathematically beat <strong>Strive (~6.0x)</strong>—because you enter them at <code>0.94x</code> and <code>1.03x</code> EV mNAV rather than paying <code>1.52x</code> upfront and absorbing 2027 dividend-funding dilution. The only catalyst that lets Strive leapfrog peers is executing deeply accretive stock-for-BTC M&amp;A deals (repeating the Semler Scientific playbook) while its premium remains elevated.
+          </p>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 8: IMPLEMENTATION, PORTFOLIO SIZING & CALCULATOR -->
+        <!-- ============================================================ -->
+        <section class="space-y-6">
+          <div class="text-xs font-mono-num text-[#8E6F38] uppercase tracking-widest font-bold">8. Risk-Managed Implementation</div>
+          <h2 class="text-2xl sm:text-3xl font-bold font-editorial text-navy-900">
+            Turning a Macro Thesis Into a Disciplined Risk-to-Reward Playbook
+          </h2>
+          <p>
+            A great macro thesis still fails if you size it recklessly. Running log-utility (<strong>Fractional Kelly</strong>) and <strong>95% CVaR</strong> optimization across all 50,000 paths establishes three non-negotiable portfolio rules:
+          </p>
+          <ol class="list-decimal pl-5 space-y-2 text-sm sm:text-base text-slate-700">
+            <li><strong>Size your total crypto/DAT risk budget first (Quarter-Kelly):</strong> Conservative investors should cap total BTC + DAT exposure at <strong>5%–10%</strong> of investable net worth; balanced conviction macro investors at <strong>15%–25%</strong>; aggressive risk-tolerant investors at <strong>25%–35% max</strong> (never money needed within 3–5 years).</li>
+            <li><strong>Keep Spot BTC as your unbreakable anchor:</strong> Replacing 100% of Spot BTC with DAT equities pushes worst-5% tail losses (95% CVaR) from −77.6% to −93%+ and introduces corporate put-wall and dilution risks Spot BTC never faces.</li>
+            <li><strong>Never equal-weight (33/33/33) these three companies:</strong> Allocating 33% to Strive lowers geometric compound growth (<code>E[ln R]</code> drops from 0.371 to 0.305) while spiking &gt;50% drawdown risk. Treat <code>MSTR</code> and <code>3350</code> as your core leveraged engines and cap <code>ASST</code> at 3%–10% as a small M&amp;A/preferred-scale call option.</li>
+          </ol>
+
+          <!-- INTERACTIVE ALLOCATION & 2028 PAYOFF CALCULATOR -->
+          <div class="btp-calc space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-200">
+              <div>
+                <div class="text-xs font-mono-num font-bold uppercase tracking-wider text-navy-900">Interactive Risk-Managed Sleeve Simulator</div>
+                <div class="text-xs text-slate-600 mt-0.5">Enter your intended BTC/DAT sleeve capital to inspect exact weights &amp; simulated 2028 scenario values</div>
+              </div>
+              <span class="btp-badge btp-badge-navy">Anchored to 50k-Path Model</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+              <div class="md:col-span-5 space-y-1.5">
+                <label for="btp-capital-input" class="block text-xs font-mono-num font-bold text-slate-700 uppercase">Sleeve Capital (USD)</label>
+                <div class="flex flex-wrap items-center gap-2">
+                  <input id="btp-capital-input" type="number" min="100" step="500" value="50000" class="btp-amt-input" oninput="updateBtpCalc()" />
+                  <button type="button" class="btp-profile-btn" onclick="setBtpCapital(10000)">$10k</button>
+                  <button type="button" class="btp-profile-btn" onclick="setBtpCapital(50000)">$50k</button>
+                  <button type="button" class="btp-profile-btn" onclick="setBtpCapital(100000)">$100k</button>
+                </div>
+              </div>
+              <div class="md:col-span-7 space-y-1.5">
+                <div class="text-xs font-mono-num font-bold text-slate-700 uppercase">Risk Profile Inside BTC/DAT Sleeve</div>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" id="btp-prof-conservative" class="btp-profile-btn" onclick="setBtpProfile('conservative')">Conservative (60/22/15/3)</button>
+                  <button type="button" id="btp-prof-balanced" class="btp-profile-btn is-selected" onclick="setBtpProfile('balanced')">Balanced Optimal (45/28/22/5)</button>
+                  <button type="button" id="btp-prof-aggressive" class="btp-profile-btn" onclick="setBtpProfile('aggressive')">High-Beta (20/40/32/8)</button>
+                  <button type="button" id="btp-prof-dat_only" class="btp-profile-btn" onclick="setBtpProfile('dat_only')">DAT-Only (0/50/40/10)</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Allocation Breakdown -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1 font-mono-num">
+              <div class="p-3 bg-white rounded border border-slate-200 space-y-1.5">
+                <div class="flex justify-between text-xs"><span class="text-slate-500">Spot BTC</span><strong id="btp-w-btc" class="text-[#8E6F38]">45%</strong></div>
+                <div id="btp-a-btc" class="text-lg font-bold text-navy-900">$22,500</div>
+                <div class="btp-bar-track"><div id="btp-b-btc" class="btp-bar-fill" style="width:45%; background:#8E6F38;"></div></div>
+              </div>
+              <div class="p-3 bg-white rounded border border-slate-200 space-y-1.5">
+                <div class="flex justify-between text-xs"><span class="text-slate-500">Strategy (MSTR)</span><strong id="btp-w-mstr" class="text-navy-900">28%</strong></div>
+                <div id="btp-a-mstr" class="text-lg font-bold text-navy-900">$14,000</div>
+                <div class="btp-bar-track"><div id="btp-b-mstr" class="btp-bar-fill" style="width:28%; background:#0B2447;"></div></div>
+              </div>
+              <div class="p-3 bg-white rounded border border-slate-200 space-y-1.5">
+                <div class="flex justify-between text-xs"><span class="text-slate-500">Metaplanet (3350)</span><strong id="btp-w-meta" class="text-emerald-700">22%</strong></div>
+                <div id="btp-a-meta" class="text-lg font-bold text-navy-900">$11,000</div>
+                <div class="btp-bar-track"><div id="btp-b-meta" class="btp-bar-fill" style="width:22%; background:#265C45;"></div></div>
+              </div>
+              <div class="p-3 bg-white rounded border border-slate-200 space-y-1.5">
+                <div class="flex justify-between text-xs"><span class="text-slate-500">Strive (ASST)</span><strong id="btp-w-asst" class="text-red-700">5%</strong></div>
+                <div id="btp-a-asst" class="text-lg font-bold text-navy-900">$2,500</div>
+                <div class="btp-bar-track"><div id="btp-b-asst" class="btp-bar-fill" style="width:5%; background:#923F36;"></div></div>
+              </div>
+            </div>
+
+            <!-- Simulated 2028 Scenario Payoffs -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 pt-1 font-mono-num text-xs">
+              <div class="p-3 rounded bg-red-50/60 border border-red-200">
+                <div class="text-red-900 font-bold uppercase text-[10px]">Severe Winter ($28k)</div>
+                <div id="btp-out-winter" class="text-base font-bold text-red-900 mt-1">$24,500</div>
+                <div id="btp-mult-winter" class="text-red-700">0.49x (−51%)</div>
+              </div>
+              <div class="p-3 rounded bg-slate-100 border border-slate-200">
+                <div class="text-slate-600 font-bold uppercase text-[10px]">Crab / Sideways ($52k)</div>
+                <div id="btp-out-crab" class="text-base font-bold text-navy-900 mt-1">$55,000</div>
+                <div id="btp-mult-crab" class="text-slate-600">1.10x (+10%)</div>
+              </div>
+              <div class="p-3 rounded bg-blue-50/50 border border-blue-200">
+                <div class="text-navy-900 font-bold uppercase text-[10px]">Base Recovery ($115k)</div>
+                <div id="btp-out-rec" class="text-base font-bold text-navy-900 mt-1">$151,000</div>
+                <div id="btp-mult-rec" class="text-blue-900">3.02x (+202%)</div>
+              </div>
+              <div class="p-3 rounded bg-emerald-50/70 border border-emerald-300">
+                <div class="text-emerald-900 font-bold uppercase text-[10px]">Bull Target ($200k–$225k)</div>
+                <div id="btp-out-bull" class="text-base font-bold text-emerald-900 mt-1">$311,500</div>
+                <div id="btp-mult-bull" class="text-emerald-800">6.23x (Range: 5.8x–7.2x)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Execution Guardrails & Canary Watchlist -->
+          <div class="space-y-3 pt-2">
+            <h3 class="text-xl font-bold font-editorial text-navy-900">
+              Four Execution Rules &amp; "Canary in the Coal Mine" Indicators
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+              <div class="p-4 bg-white rounded border border-slate-200 space-y-1.5">
+                <div class="font-mono-num font-bold text-navy-900 uppercase text-xs">Rule 1 • Stagger Entries Across 3–4 Tranches</div>
+                <p class="text-slate-700 leading-relaxed">
+                  Our simulation assigns a <strong>44.3% probability</strong> that BTC briefly flushes below $30k during 2027–2028 even on winning paths. Keep 25%–35% of your intended sleeve in short-term T-bills as dry powder for a $30k–$38k liquidity wick.
+                </p>
+              </div>
+              <div class="p-4 bg-white rounded border border-slate-200 space-y-1.5">
+                <div class="font-mono-num font-bold text-navy-900 uppercase text-xs">Rule 2 • Monitor Preferred Credit Canaries</div>
+                <p class="text-slate-700 leading-relaxed">
+                  <strong>Strive:</strong> If <code>SATA</code> drops below $75 or cash dips under $250M while BTC &lt; $42k, cut exposure. <strong>Strategy:</strong> Watch the USD Reserve heading into H2 2027 put dates (warning below $2.0B). <strong>Metaplanet:</strong> Verify Q1 2027 filings confirm secured BTC credit lines are rolling into unsecured 0% convertibles.
+                </p>
+              </div>
+              <div class="p-4 bg-white rounded border border-slate-200 space-y-1.5">
+                <div class="font-mono-num font-bold text-navy-900 uppercase text-xs">Rule 3 • Rotate Profits When mNAV Overheats</div>
+                <p class="text-slate-700 leading-relaxed">
+                  Never ride a valuation multiple all the way up and back down. If BTC crosses $150k–$200k <em>and</em> <code>MSTR</code> or <code>3350</code> expand above <strong>1.50x–1.75x EV mNAV</strong>, mechanically trim DAT equities back into Spot BTC or cash—locking in both leverage and premium expansion.
+                </p>
+              </div>
+              <div class="p-4 bg-white rounded border border-slate-200 space-y-1.5">
+                <div class="font-mono-num font-bold text-navy-900 uppercase text-xs">Rule 4 • Remember the Asymmetric Math</div>
+                <p class="text-slate-700 leading-relaxed">
+                  You do not need a 90% probability of $212k Bitcoin for this trade to make sense. When disciplined position sizing caps your total net-worth downside to single digits while giving 6x–9x upside inside your sleeve, <strong>asymmetry does the heavy lifting</strong>.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <p class="font-editorial text-xl font-bold text-navy-900 pt-2">
+            Great macro investing is never about predicting the future with certainty—it is about buying mispriced balance sheets after a washout, sizing for survival through the worst path, and letting convexity work when the cycle turns.
+          </p>
+
+          <div class="p-4 bg-slate-50 border border-slate-200 rounded text-xs text-slate-600 leading-relaxed">
+            <strong>Research &amp; Methodology Disclaimer:</strong> All calculations, balance-sheet snapshots, and 50,000-path stochastic simulations reflect publicly disclosed data as of December 28, 2026 (Spot BTC ~$48,300; MSTR ~$65.90; Metaplanet ~¥154.5; Strive ~$12.00). Monte Carlo simulations rely on assumed volatility, jump-intensity, and multiple-reflexivity parameters that can diverge sharply from realized markets. Published strictly for independent educational and research documentation—not personalized investment advice.
+          </div>
+        </section>
+
+        <!-- Article 4 Footer & Navigation -->
+        <footer class="pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono-num text-slate-500">
+          <div>© 2026 Mahim Patel • Timestamped Dec 28, 2026</div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="showArticle('btc-treasury')" class="px-3 py-1.5 rounded bg-amber-600 text-white font-bold hover:bg-amber-700 cursor-pointer">
+              Related: Essay 03 (India &amp; GIFT City IFSC) →
+            </button>
+            <button onclick="showArticle('banking-squeeze')" class="px-3 py-1.5 rounded bg-slate-100 text-slate-700 font-bold hover:bg-slate-200 cursor-pointer">
+              Essay 02 (Banking Squeeze)
+            </button>
+          </div>
+        </footer>
+
+      </article>
 
       <!-- ============================================================== -->
       <!-- ARTICLE 02: THE GREAT DEPOSIT SQUEEZE & TMB THESIS -->
@@ -489,7 +1764,7 @@
       <!-- ============================================================== -->
       <!-- ARTICLE 01: LIVING ON BORROWED SILICON (IT SERVICES THESIS) -->
       <!-- ============================================================== -->
-      <article id="article-it-services-view" class="space-y-12 text-slate-800 font-sans leading-relaxed text-base sm:text-[17px]">
+      <article id="article-it-services-view" class="space-y-12 text-slate-800 font-sans leading-relaxed text-base sm:text-[17px] hidden">
 
         <!-- Article 1 Header -->
         <header class="space-y-4 border-b border-slate-200 pb-8">
@@ -1448,95 +2723,126 @@
 
     </main>
 
-    <!-- JavaScript Article Switcher Logic -->
+    <!-- JavaScript Article Switcher + Interactive Allocation Simulator -->
     <script>
-      function showArticle(articleId) {
-        const itView = document.getElementById('article-it-services-view');
-        const bankView = document.getElementById('article-banking-squeeze-view');
-        const btcView = document.getElementById('article-btc-treasury-view');
+      const ARTICLES = {
+        'btc-treasury-playbook': {
+          view: 'article-btc-treasury-playbook-view',
+          tab: 'tab-btc-treasury-playbook',
+          card: 'card-btc-treasury-playbook',
+          btn: 'btn-read-btc-treasury-playbook',
+          activeTabClass: 'px-3 py-1.5 rounded font-bold transition-all bg-[#0B2447] text-white cursor-pointer'
+        },
+        'it-services': {
+          view: 'article-it-services-view',
+          tab: 'tab-it-services',
+          card: 'card-it-services',
+          btn: 'btn-read-it-services',
+          activeTabClass: 'px-3 py-1.5 rounded font-bold transition-all bg-[#0B2447] text-white cursor-pointer'
+        },
+        'banking-squeeze': {
+          view: 'article-banking-squeeze-view',
+          tab: 'tab-banking-squeeze',
+          card: 'card-banking-squeeze',
+          btn: 'btn-read-banking-squeeze',
+          activeTabClass: 'px-3 py-1.5 rounded font-bold transition-all bg-emerald-800 text-white cursor-pointer'
+        },
+        'btc-treasury': {
+          view: 'article-btc-treasury-view',
+          tab: 'tab-btc-treasury',
+          card: 'card-btc-treasury',
+          btn: 'btn-read-btc-treasury',
+          activeTabClass: 'px-3 py-1.5 rounded font-bold transition-all bg-amber-600 text-white cursor-pointer'
+        }
+      };
 
-        const itTab = document.getElementById('tab-it-services');
-        const bankTab = document.getElementById('tab-banking-squeeze');
-        const btcTab = document.getElementById('tab-btc-treasury');
+      const INACTIVE_TAB_CLASS = 'px-3 py-1.5 rounded font-bold transition-all bg-white text-slate-700 hover:text-navy-900 border border-slate-300 cursor-pointer';
 
-        const itCard = document.getElementById('card-it-services');
-        const bankCard = document.getElementById('card-banking-squeeze');
-        const btcCard = document.getElementById('card-btc-treasury');
+      function showArticle(articleId, shouldScroll = true) {
+        const targetId = ARTICLES[articleId] ? articleId : 'btc-treasury-playbook';
+        Object.keys(ARTICLES).forEach(function (id) {
+          const cfg = ARTICLES[id];
+          const viewEl = document.getElementById(cfg.view);
+          const tabEl = document.getElementById(cfg.tab);
+          const cardEl = document.getElementById(cfg.card);
+          const btnEl = document.getElementById(cfg.btn);
+          const isActive = (id === targetId);
 
-        const itReadBtn = document.getElementById('btn-read-it-services');
-        const bankReadBtn = document.getElementById('btn-read-banking-squeeze');
-        const btcReadBtn = document.getElementById('btn-read-btc-treasury');
+          if (viewEl) viewEl.classList.toggle('hidden', !isActive);
+          if (tabEl) tabEl.className = isActive ? cfg.activeTabClass : INACTIVE_TAB_CLASS;
+          if (cardEl) cardEl.classList.toggle('btp-card-active', isActive);
+          if (btnEl) btnEl.textContent = isActive ? 'Active in View ↓' : 'Read Full Article ↓';
+        });
 
-        if (articleId === 'btc-treasury') {
-          itView.classList.add('hidden');
-          bankView.classList.add('hidden');
-          btcView.classList.remove('hidden');
-
-          btcTab.className = 'px-3 py-1.5 rounded font-bold transition-all bg-amber-600 text-white';
-          itTab.className = 'px-3 py-1.5 rounded font-bold transition-all bg-white text-slate-700 hover:text-navy-900 border border-slate-300';
-          bankTab.className = 'px-3 py-1.5 rounded font-bold transition-all bg-white text-slate-700 hover:text-navy-900 border border-slate-300';
-
-          btcCard.classList.add('ring-2', 'ring-amber-500', 'bg-amber-50/30');
-          itCard.classList.remove('ring-2', 'ring-[#0B2447]', 'bg-slate-50/50');
-          bankCard.classList.remove('ring-2', 'ring-emerald-600', 'bg-emerald-50/30');
-
-          btcReadBtn.textContent = 'Active in View ↓';
-          itReadBtn.textContent = 'Read Full Article ↓';
-          bankReadBtn.textContent = 'Read Full Article ↓';
-
-          window.location.hash = 'btc-treasury';
-          btcView.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        } else if (articleId === 'banking-squeeze') {
-          itView.classList.add('hidden');
-          btcView.classList.add('hidden');
-          bankView.classList.remove('hidden');
-
-          bankTab.className = 'px-3 py-1.5 rounded font-bold transition-all bg-emerald-800 text-white';
-          itTab.className = 'px-3 py-1.5 rounded font-bold transition-all bg-white text-slate-700 hover:text-navy-900 border border-slate-300';
-          btcTab.className = 'px-3 py-1.5 rounded font-bold transition-all bg-white text-slate-700 hover:text-navy-900 border border-slate-300';
-
-          bankCard.classList.add('ring-2', 'ring-emerald-600', 'bg-emerald-50/30');
-          itCard.classList.remove('ring-2', 'ring-[#0B2447]', 'bg-slate-50/50');
-          btcCard.classList.remove('ring-2', 'ring-amber-500', 'bg-amber-50/30');
-
-          bankReadBtn.textContent = 'Active in View ↓';
-          itReadBtn.textContent = 'Read Full Article ↓';
-          btcReadBtn.textContent = 'Read Full Article ↓';
-
-          window.location.hash = 'banking-squeeze';
-          bankView.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        } else {
-          bankView.classList.add('hidden');
-          btcView.classList.add('hidden');
-          itView.classList.remove('hidden');
-
-          itTab.className = 'px-3 py-1.5 rounded font-bold transition-all bg-[#0B2447] text-white';
-          bankTab.className = 'px-3 py-1.5 rounded font-bold transition-all bg-white text-slate-700 hover:text-navy-900 border border-slate-300';
-          btcTab.className = 'px-3 py-1.5 rounded font-bold transition-all bg-white text-slate-700 hover:text-navy-900 border border-slate-300';
-
-          itCard.classList.add('ring-2', 'ring-[#0B2447]', 'bg-slate-50/50');
-          bankCard.classList.remove('ring-2', 'ring-emerald-600', 'bg-emerald-50/30');
-          btcCard.classList.remove('ring-2', 'ring-amber-500', 'bg-amber-50/30');
-
-          itReadBtn.textContent = 'Active in View ↓';
-          bankReadBtn.textContent = 'Read Full Article ↓';
-          btcReadBtn.textContent = 'Read Full Article ↓';
-
-          window.location.hash = 'it-services';
-          itView.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (shouldScroll) {
+          window.location.hash = targetId;
+          const activeView = document.getElementById(ARTICLES[targetId].view);
+          if (activeView) activeView.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
       }
 
-      // Check URL Hash on Load
-      document.addEventListener('DOMContentLoaded', function() {
-        if (window.location.hash === '#btc-treasury') {
-          showArticle('btc-treasury');
-        } else if (window.location.hash === '#banking-squeeze') {
-          showArticle('banking-squeeze');
+      // Interactive Allocation & 2028 Scenario Simulator (Anchored to 50k-Path Merton Stress Model)
+      const BTP_PROFILES = {
+        conservative: { w: [0.60, 0.22, 0.15, 0.03], winter: 0.51, crab: 1.10, recovery: 2.85, bullLo: 5.37, bullMid: 5.73, bullHi: 6.50 },
+        balanced:     { w: [0.45, 0.28, 0.22, 0.05], winter: 0.49, crab: 1.10, recovery: 3.02, bullLo: 5.82, bullMid: 6.23, bullHi: 7.18 },
+        aggressive:   { w: [0.20, 0.40, 0.32, 0.08], winter: 0.45, crab: 1.11, recovery: 3.30, bullLo: 6.58, bullMid: 7.05, bullHi: 8.32 },
+        dat_only:     { w: [0.00, 0.50, 0.40, 0.10], winter: 0.41, crab: 1.12, recovery: 3.54, bullLo: 7.18, bullMid: 7.71, bullHi: 9.23 }
+      };
+      let currentBtpProfile = 'balanced';
+
+      function fmtUSD(n) {
+        return '$' + Math.round(n).toLocaleString('en-US');
+      }
+
+      function setBtpCapital(val) {
+        const inp = document.getElementById('btp-capital-input');
+        if (inp) { inp.value = val; updateBtpCalc(); }
+      }
+
+      function setBtpProfile(key) {
+        if (!BTP_PROFILES[key]) return;
+        currentBtpProfile = key;
+        Object.keys(BTP_PROFILES).forEach(function (k) {
+          const b = document.getElementById('btp-prof-' + k);
+          if (b) b.classList.toggle('is-selected', k === key);
+        });
+        updateBtpCalc();
+      }
+
+      function updateBtpCalc() {
+        const inp = document.getElementById('btp-capital-input');
+        const cap = Math.max(0, parseFloat(inp ? inp.value : 50000) || 0);
+        const p = BTP_PROFILES[currentBtpProfile];
+        const keys = ['btc', 'mstr', 'meta', 'asst'];
+        keys.forEach(function (k, idx) {
+          const pct = Math.round(p.w[idx] * 100);
+          const wEl = document.getElementById('btp-w-' + k);
+          const aEl = document.getElementById('btp-a-' + k);
+          const bEl = document.getElementById('btp-b-' + k);
+          if (wEl) wEl.textContent = pct + '%';
+          if (aEl) aEl.textContent = fmtUSD(cap * p.w[idx]);
+          if (bEl) bEl.style.width = pct + '%';
+        });
+
+        const setTxt = function (id, txt) { const el = document.getElementById(id); if (el) el.textContent = txt; };
+        setTxt('btp-out-winter', fmtUSD(cap * p.winter));
+        setTxt('btp-mult-winter', p.winter.toFixed(2) + 'x (' + Math.round((p.winter - 1) * 100) + '%)');
+        setTxt('btp-out-crab', fmtUSD(cap * p.crab));
+        setTxt('btp-mult-crab', p.crab.toFixed(2) + 'x (+' + Math.round((p.crab - 1) * 100) + '%)');
+        setTxt('btp-out-rec', fmtUSD(cap * p.recovery));
+        setTxt('btp-mult-rec', p.recovery.toFixed(2) + 'x (+' + Math.round((p.recovery - 1) * 100) + '%)');
+        setTxt('btp-out-bull', fmtUSD(cap * p.bullMid));
+        setTxt('btp-mult-bull', p.bullMid.toFixed(2) + 'x (Range: ' + p.bullLo.toFixed(1) + 'x–' + p.bullHi.toFixed(1) + 'x)');
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        const hash = (window.location.hash || '').replace('#', '');
+        if (ARTICLES[hash]) {
+          showArticle(hash, false);
         } else {
-          // Default to it-services or check hash
-          showArticle('it-services');
+          showArticle('btc-treasury-playbook', false);
         }
+        updateBtpCalc();
       });
     </script>
 
