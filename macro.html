@@ -224,50 +224,20 @@
 
     <main id="main" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">
 
-      <!-- Journal Header -->
-      <header class="space-y-4 border-b border-slate-200 pb-8">
-        <div class="flex flex-wrap items-center gap-2 text-xs font-mono-num text-slate-500">
-          <span class="px-2.5 py-0.5 rounded bg-[#0B2447] text-white font-semibold">MARKET STRUCTURE &amp; SECTOR NOTES</span>
-          <span>•</span>
-          <span class="text-[#8E6F38] font-bold">4 ESSAYS</span>
-          <span>•</span>
-          <span>LATEST: DEC 28, 2026</span>
-        </div>
-
-        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-editorial text-navy-900 tracking-tight leading-tight">
-          Macro Perspectives &amp; Sector Structure Notes
-        </h1>
-
-        <p class="text-slate-700 text-base sm:text-lg font-serif italic leading-relaxed">
-          Long-form essays examining Bitcoin treasury financial engineering &amp; quantitative stress tests, commercial bank asset-liability mismatches, Indian IT services AI unit costs, and GIFT City corporate treasury rules.
-        </p>
-
-        <!-- Author Strip -->
-        <div class="p-4 bg-slate-50 border border-slate-200 rounded flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-mono-num text-slate-600">
-          <div>
-            <span class="font-bold text-navy-900">Author:</span> Mahim Patel • 
-            <span class="text-slate-700 font-semibold">B.Tech EI (3rd Year), Nirma University • NISM-Series-XV Certified</span>
-          </div>
-          <div>
-            <span class="font-bold text-navy-900">Topics:</span> BTC Treasury Quant, Banking ALM, IT Services &amp; IFSC
-          </div>
-        </div>
-      </header>
-
       <!-- ============================================================== -->
-      <!-- ARTICLE DIRECTORY / SELECTION CARDS (SHOWCASE FEED) -->
+      <!-- ARTICLE DIRECTORY / SELECTION CARDS (NEWEST FIRST: 04 -> 01) -->
       <!-- ============================================================== -->
-      <section class="space-y-6">
-        <div class="flex items-center justify-between">
+      <section class="space-y-5 border-b border-slate-200 pb-8">
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="text-xs font-mono-num uppercase tracking-wider text-slate-500 font-bold">
-            Select an Essay to Read at Full Length:
+            Select an Essay to Read at Full Length
           </div>
-          <span class="text-xs font-mono-num text-slate-400">Click any card to switch view</span>
+          <span class="text-xs font-mono-num text-slate-400">4 Essays • Newest First</span>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
 
-          <!-- Card 4 (Featured Latest): Bitcoin Treasury Companies Complete Macro & Quant Playbook -->
+          <!-- Card 4 (Newest): Bitcoin Treasury Companies Complete Macro & Quant Playbook -->
           <div id="card-btc-treasury-playbook" class="card-formal rounded p-5 bg-white border border-slate-200 hover:border-slate-400 transition-all cursor-pointer space-y-3 flex flex-col justify-between" onclick="showArticle('btc-treasury-playbook')">
             <div class="space-y-2.5">
               <div class="flex items-center justify-between gap-2 text-xs font-mono-num">
@@ -286,50 +256,6 @@
             <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-mono-num">
               <span class="text-[#8E6F38] font-semibold">Dec 28, 2026 • Timestamped</span>
               <span id="btn-read-btc-treasury-playbook" class="text-[#0B2447] font-bold">Active in View ↓</span>
-            </div>
-          </div>
-
-          <!-- Card 1: IT Services Article Preview -->
-          <div id="card-it-services" class="card-formal rounded p-5 bg-white border border-slate-200 hover:border-slate-400 transition-all cursor-pointer space-y-3 flex flex-col justify-between" onclick="showArticle('it-services')">
-            <div class="space-y-2.5">
-              <div class="flex items-center justify-between text-xs font-mono-num">
-                <span class="px-2 py-0.5 rounded bg-slate-100 text-navy-900 font-bold border border-slate-200">ESSAY 01 • TECH</span>
-                <span class="text-[#8E6F38] font-bold">14 Min</span>
-              </div>
-              <div>
-                <h2 class="text-base sm:text-lg font-bold font-editorial text-navy-900 leading-snug">
-                  Living on Borrowed Silicon: Indian IT Services
-                </h2>
-                <p class="text-xs text-slate-600 font-sans mt-1.5 leading-relaxed">
-                  Why three decades of human labor cost arbitrage face an existential squeeze as GPU memory walls collapse and custom silicon closes token parity.
-                </p>
-              </div>
-            </div>
-            <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-mono-num">
-              <span class="text-slate-400">Nov 2026</span>
-              <span id="btn-read-it-services" class="text-[#0B2447] font-bold">Read Full Article ↓</span>
-            </div>
-          </div>
-
-          <!-- Card 2: Banking NIM Squeeze Article Preview -->
-          <div id="card-banking-squeeze" class="card-formal rounded p-5 bg-white border border-slate-200 hover:border-slate-400 transition-all cursor-pointer space-y-3 flex flex-col justify-between" onclick="showArticle('banking-squeeze')">
-            <div class="space-y-2.5">
-              <div class="flex items-center justify-between text-xs font-mono-num">
-                <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-900 font-bold border border-emerald-300">ESSAY 02 • BANKING</span>
-                <span class="text-emerald-800 font-bold">12 Min</span>
-              </div>
-              <div>
-                <h2 class="text-base sm:text-lg font-bold font-editorial text-navy-900 leading-snug">
-                  The Great Deposit Squeeze &amp; Why I Bought TMB
-                </h2>
-                <p class="text-xs text-slate-600 font-sans mt-1.5 leading-relaxed">
-                  How the migration of savings into mutual fund SIPs caught private banks off-guard, and the regional bank that avoided the balance sheet trap.
-                </p>
-              </div>
-            </div>
-            <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-mono-num">
-              <span class="text-slate-400">Nov 2026</span>
-              <span id="btn-read-banking-squeeze" class="text-emerald-800 font-bold">Read Full Article ↓</span>
             </div>
           </div>
 
@@ -355,27 +281,52 @@
             </div>
           </div>
 
+          <!-- Card 2: Banking NIM Squeeze Article Preview -->
+          <div id="card-banking-squeeze" class="card-formal rounded p-5 bg-white border border-slate-200 hover:border-slate-400 transition-all cursor-pointer space-y-3 flex flex-col justify-between" onclick="showArticle('banking-squeeze')">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between text-xs font-mono-num">
+                <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-900 font-bold border border-emerald-300">ESSAY 02 • BANKING</span>
+                <span class="text-emerald-800 font-bold">12 Min</span>
+              </div>
+              <div>
+                <h2 class="text-base sm:text-lg font-bold font-editorial text-navy-900 leading-snug">
+                  The Great Deposit Squeeze &amp; Why I Bought TMB
+                </h2>
+                <p class="text-xs text-slate-600 font-sans mt-1.5 leading-relaxed">
+                  How the migration of savings into mutual fund SIPs caught private banks off-guard, and the regional bank that avoided the balance sheet trap.
+                </p>
+              </div>
+            </div>
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-mono-num">
+              <span class="text-slate-400">Nov 2026</span>
+              <span id="btn-read-banking-squeeze" class="text-emerald-800 font-bold">Read Full Article ↓</span>
+            </div>
+          </div>
+
+          <!-- Card 1: IT Services Article Preview -->
+          <div id="card-it-services" class="card-formal rounded p-5 bg-white border border-slate-200 hover:border-slate-400 transition-all cursor-pointer space-y-3 flex flex-col justify-between" onclick="showArticle('it-services')">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between text-xs font-mono-num">
+                <span class="px-2 py-0.5 rounded bg-slate-100 text-navy-900 font-bold border border-slate-200">ESSAY 01 • TECH</span>
+                <span class="text-[#8E6F38] font-bold">14 Min</span>
+              </div>
+              <div>
+                <h2 class="text-base sm:text-lg font-bold font-editorial text-navy-900 leading-snug">
+                  Living on Borrowed Silicon: Indian IT Services
+                </h2>
+                <p class="text-xs text-slate-600 font-sans mt-1.5 leading-relaxed">
+                  Why three decades of human labor cost arbitrage face an existential squeeze as GPU memory walls collapse and custom silicon closes token parity.
+                </p>
+              </div>
+            </div>
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-mono-num">
+              <span class="text-slate-400">Nov 2026</span>
+              <span id="btn-read-it-services" class="text-[#0B2447] font-bold">Read Full Article ↓</span>
+            </div>
+          </div>
+
         </div>
       </section>
-
-      <!-- Active Reading View Navigation Pill Bar -->
-      <div class="flex flex-wrap items-center justify-between gap-2 p-3 bg-slate-100 rounded border border-slate-200 text-xs font-mono-num">
-        <span class="text-slate-500 hidden sm:inline">Active Article:</span>
-        <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
-          <button id="tab-btc-treasury-playbook" onclick="showArticle('btc-treasury-playbook')" class="px-3 py-1.5 rounded font-bold transition-all bg-[#0B2447] text-white cursor-pointer">
-            4. BTC Treasury Quant Playbook (New)
-          </button>
-          <button id="tab-it-services" onclick="showArticle('it-services')" class="px-3 py-1.5 rounded font-bold transition-all bg-white text-slate-700 hover:text-navy-900 border border-slate-300 cursor-pointer">
-            1. IT Services
-          </button>
-          <button id="tab-banking-squeeze" onclick="showArticle('banking-squeeze')" class="px-3 py-1.5 rounded font-bold transition-all bg-white text-slate-700 hover:text-navy-900 border border-slate-300 cursor-pointer">
-            2. Banking Squeeze &amp; TMB
-          </button>
-          <button id="tab-btc-treasury" onclick="showArticle('btc-treasury')" class="px-3 py-1.5 rounded font-bold transition-all bg-white text-slate-700 hover:text-navy-900 border border-slate-300 cursor-pointer">
-            3. India &amp; GIFT City IFSC
-          </button>
-        </div>
-      </div>
 
       <!-- ============================================================== -->
       <!-- ARTICLE 04: BITCOIN TREASURY COMPANIES MACRO & QUANT PLAYBOOK  -->
