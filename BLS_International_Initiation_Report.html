@@ -229,9 +229,125 @@
     padding: 6px;
     margin: 4px 0;
   }
+
+  .coverage-log {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-left: 4px solid #0f2b48;
+    padding: 10px 14px;
+    margin: 0 0 12px 0;
+    font-size: 7.4pt;
+    line-height: 1.45;
+    color: #334155;
+  }
+  .coverage-log-title {
+    font-size: 7.2pt;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    color: #0f2b48;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .coverage-log-badge {
+    font-weight: 700;
+    color: #0f2b48;
+    margin-bottom: 3px;
+  }
+  .coverage-log-list {
+    margin: 5px 0 0 16px;
+    padding: 0;
+  }
+  .coverage-log-list li {
+    margin-bottom: 3px;
+  }
+  .coverage-log a {
+    color: #0f2b48;
+    font-weight: 700;
+    text-decoration: underline;
+  }
+  @media print {
+    .coverage-log {
+      margin: 0 0 6px 0;
+      padding: 7px 11px;
+    }
+    .coverage-log + .page {
+      height: 236mm;
+      max-height: 236mm;
+    }
+  }
+  .update-ribbon {
+    background: #fffbeb;
+    border: 1px solid #f59e0b;
+    border-left: 4px solid #d97706;
+    color: #78350f;
+    padding: 3.5px 9px;
+    margin-bottom: 6px;
+    border-radius: 3px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 6.6pt;
+    font-weight: 700;
+    letter-spacing: 0.35px;
+  }
+  .badge-update {
+    display: inline-block;
+    background: #d97706;
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 6.6pt;
+    padding: 1.5px 7px;
+    border-radius: 3px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  td.nowrap, th.nowrap {
+    white-space: nowrap;
+  }
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin: 5px 0 7px 0;
+  }
+  .kpi-card {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-top: 2.5px solid #0f2b48;
+    border-radius: 4px;
+    padding: 5px 7px;
+  }
+  .kpi-label {
+    font-size: 6.1pt;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: #64748b;
+    font-weight: 700;
+  }
+  .kpi-val {
+    font-size: 9.2pt;
+    font-weight: 800;
+    color: #0f2b48;
+    margin-top: 1px;
+  }
+  .kpi-sub {
+    font-size: 6.2pt;
+    color: #475569;
+  }
 </style>
 </head>
 <body>
+
+<section class="coverage-log" aria-label="Coverage Record and Update Log">
+  <div class="coverage-log-title">Coverage Record &amp; Update Log — BLS International Services Ltd (NSE: BLS)</div>
+  <div class="coverage-log-badge">First Coverage (Initiation): October 6, 2026 &middot; Rating: BUY &middot; Initiation CMP: ₹224.00 &middot; 12M Target: ₹375.00 (+67.4%)</div>
+  <div><strong>Coverage Updates:</strong> Original 8-page initiation report (Pages 1–8) is frozen below for timestamp integrity. Dated post-initiation updates are appended separately and logged chronologically here:</div>
+  <ul class="coverage-log-list">
+    <li><strong>January 2, 2027 — Coverage Update #1 (Nov–Dec 2026 Review):</strong> Ref. CMP ₹270.90 (Jan 1 NSE close; +20.9% since initiation; Dec peak ₹298.56) &middot; Rating: <strong>BUY</strong> (12M Target ₹375.00 under review post-Jan 15 EGM; pro-forma diluted idle-cash SOTP floor ₹363.20). Covers Q2/H1 FY27 actuals vs. model, ₹974.97 Cr preferential fundraise &amp; cash-vs-dilution audit, Atyati JLG deferral, governance updates, and 5-year revenue trajectory (FY27E–FY32E). <a href="#update-2027-01-02">Jump to Full Update Note (Pages U-1 &amp; U-2) ↓</a></li>
+  </ul>
+</section>
 
 <!-- ============================================================== -->
 <!-- PAGE 1: COVER TEAR SHEET & INVESTMENT SNAPSHOT -->
@@ -239,7 +355,7 @@
 <div class="page">
   <div class="analyst-header">
     <div style="font-weight: 800; font-size: 8.5pt; letter-spacing: 0.5px;">INSTITUTIONAL EQUITY RESEARCH <span style="font-weight: 400; opacity: 0.85;">| TECH-ENABLED B2G OUTSOURCING & GLOBAL MOBILITY</span></div>
-    <div style="font-size: 7.2pt; font-weight: 600;">INITIATION REPORT | OCTOBER 2026</div>
+    <div style="font-size: 7.2pt; font-weight: 600;">INITIATION REPORT | OCTOBER 6, 2026</div>
   </div>
 
   <div class="two-col">
@@ -294,7 +410,7 @@
         <div style="font-size: 7.2pt; text-transform: uppercase; letter-spacing: 0.5px; opacity: 0.9;">INSTITUTIONAL RATING</div>
         <div style="margin: 3px 0;"><span class="badge-buy">BUY</span></div>
         <div style="font-size: 9.2pt; font-weight: 700; color: #a7f3d0;">12M Target Price: ₹375.00</div>
-        <div style="font-size: 7.2pt; opacity: 0.85;">Current Price: ₹224.00 | Upside: <strong>+67.4%</strong></div>
+        <div style="font-size: 7.2pt; opacity: 0.85;">Initiated: Oct 6, 2026 | CMP: ₹224.00 | Upside: <strong>+67.4%</strong></div>
       </div>
 
       <div style="font-weight: 700; color: #0f2b48; font-size: 7.5pt; margin-bottom: 2px;">MARKET DATA & CAPITAL STRUCTURE</div>
@@ -343,7 +459,7 @@
   </div>
 
   <div class="running-footer">
-    <span>BLS INTERNATIONAL | INITIATION OF COVERAGE | OCTOBER 2026</span>
+    <span>BLS INTERNATIONAL | INITIATION OF COVERAGE | OCTOBER 6, 2026</span>
     <span>INDEPENDENT EQUITY RESEARCH | AUTHOR: MAHIM PATEL (NISM SERIES XV CERTIFIED)</span>
     <span>Page 1</span>
   </div>
@@ -355,7 +471,7 @@
 <div class="page">
   <div class="running-header">
     <span>BLS INTERNATIONAL SERVICES LTD (NSE: BLS) | EQUITY RESEARCH</span>
-    <span>PAGE 2</span>
+    <span>INITIATED: OCT 6, 2026 | PAGE 2</span>
   </div>
 
   <div class="section-title">1. Company Overview & Business Architecture</div>
@@ -461,7 +577,7 @@
   </div>
 
   <div class="running-footer">
-    <span>BLS INTERNATIONAL | INITIATION OF COVERAGE | OCTOBER 2026</span>
+    <span>BLS INTERNATIONAL | INITIATION OF COVERAGE | OCTOBER 6, 2026</span>
     <span>INDEPENDENT EQUITY RESEARCH | AUTHOR: MAHIM PATEL (NISM SERIES XV CERTIFIED)</span>
     <span>Page 2</span>
   </div>
@@ -473,7 +589,7 @@
 <div class="page">
   <div class="running-header">
     <span>BLS INTERNATIONAL SERVICES LTD (NSE: BLS) | EQUITY RESEARCH</span>
-    <span>PAGE 3</span>
+    <span>INITIATED: OCT 6, 2026 | PAGE 3</span>
   </div>
 
   <div class="section-title">3. Forensic Case Study: The MEA Debarment Saga &amp; Tender Chronology</div>
@@ -608,7 +724,7 @@
       </tr>
       <tr class="highlight">
         <td><strong>SC Re-Tender Order / CMP</strong></td>
-        <td>Oct 2026</td>
+        <td>Oct 6, 2026</td>
         <td class="num"><strong>₹224.00</strong></td>
         <td class="num">25,800</td>
         <td class="num"><strong>-23.9%</strong></td>
@@ -618,7 +734,7 @@
   </table>
 
   <div class="running-footer">
-    <span>BLS INTERNATIONAL | INITIATION OF COVERAGE | OCTOBER 2026</span>
+    <span>BLS INTERNATIONAL | INITIATION OF COVERAGE | OCTOBER 6, 2026</span>
     <span>INDEPENDENT EQUITY RESEARCH | AUTHOR: MAHIM PATEL (NISM SERIES XV CERTIFIED)</span>
     <span>Page 3</span>
   </div>
@@ -630,7 +746,7 @@
 <div class="page">
   <div class="running-header">
     <span>BLS INTERNATIONAL SERVICES LTD (NSE: BLS) | EQUITY RESEARCH</span>
-    <span>PAGE 4</span>
+    <span>INITIATED: OCT 6, 2026 | PAGE 4</span>
   </div>
 
   <div class="section-title">4. Operational Engine: The Yield Expansion Story (₹3,302 Net Rev/App)</div>
@@ -750,7 +866,7 @@
   </div>
 
   <div class="running-footer">
-    <span>BLS INTERNATIONAL | INITIATION OF COVERAGE | OCTOBER 2026</span>
+    <span>BLS INTERNATIONAL | INITIATION OF COVERAGE | OCTOBER 6, 2026</span>
     <span>INDEPENDENT EQUITY RESEARCH | AUTHOR: MAHIM PATEL (NISM SERIES XV CERTIFIED)</span>
     <span>Page 4</span>
   </div>
@@ -762,7 +878,7 @@
 <div class="page">
   <div class="running-header">
     <span>BLS INTERNATIONAL SERVICES LTD (NSE: BLS) | EQUITY RESEARCH</span>
-    <span>PAGE 5</span>
+    <span>INITIATED: OCT 6, 2026 | PAGE 5</span>
   </div>
 
   <div class="section-title">5. Financial Modeling & Segment P&L Breakdown (FY24A – FY28E)</div>
@@ -944,7 +1060,7 @@
   </table>
 
   <div class="running-footer">
-    <span>BLS INTERNATIONAL | INITIATION OF COVERAGE | OCTOBER 2026</span>
+    <span>BLS INTERNATIONAL | INITIATION OF COVERAGE | OCTOBER 6, 2026</span>
     <span>INDEPENDENT EQUITY RESEARCH | AUTHOR: MAHIM PATEL (NISM SERIES XV CERTIFIED)</span>
     <span>Page 5</span>
   </div>
@@ -956,7 +1072,7 @@
 <div class="page">
   <div class="running-header">
     <span>BLS INTERNATIONAL SERVICES LTD (NSE: BLS) | EQUITY RESEARCH</span>
-    <span>PAGE 6</span>
+    <span>INITIATED: OCT 6, 2026 | PAGE 6</span>
   </div>
 
   <div class="section-title">6. Sum-of-the-Parts (SOTP) Valuation & Sensitivity Modeling</div>
@@ -1117,7 +1233,7 @@
   </table>
 
   <div class="running-footer">
-    <span>BLS INTERNATIONAL | INITIATION OF COVERAGE | OCTOBER 2026</span>
+    <span>BLS INTERNATIONAL | INITIATION OF COVERAGE | OCTOBER 6, 2026</span>
     <span>INDEPENDENT EQUITY RESEARCH | AUTHOR: MAHIM PATEL (NISM SERIES XV CERTIFIED)</span>
     <span>Page 6</span>
   </div>
@@ -1129,7 +1245,7 @@
 <div class="page">
   <div class="running-header">
     <span>BLS INTERNATIONAL SERVICES LTD (NSE: BLS) | EQUITY RESEARCH</span>
-    <span>PAGE 7</span>
+    <span>INITIATED: OCT 6, 2026 | PAGE 7</span>
   </div>
 
   <div class="section-title">7. Cross-Sector Comps: The "No Direct Listed Peer" Solution</div>
@@ -1303,7 +1419,7 @@
   </div>
 
   <div class="running-footer">
-    <span>BLS INTERNATIONAL | INITIATION OF COVERAGE | OCTOBER 2026</span>
+    <span>BLS INTERNATIONAL | INITIATION OF COVERAGE | OCTOBER 6, 2026</span>
     <span>INDEPENDENT EQUITY RESEARCH | AUTHOR: MAHIM PATEL (NISM SERIES XV CERTIFIED)</span>
     <span>Page 7</span>
   </div>
@@ -1315,7 +1431,7 @@
 <div class="page">
   <div class="running-header">
     <span>BLS INTERNATIONAL SERVICES LTD (NSE: BLS) | EQUITY RESEARCH</span>
-    <span>PAGE 8</span>
+    <span>INITIATED: OCT 6, 2026 | PAGE 8</span>
   </div>
 
   <div class="section-title">9. Investment Risks Matrix: 7 Institutional Risks Evaluated</div>
@@ -1412,9 +1528,299 @@
   </div>
 
   <div class="running-footer">
-    <span>BLS INTERNATIONAL | INITIATION OF COVERAGE | OCTOBER 2026</span>
+    <span>BLS INTERNATIONAL | INITIATION OF COVERAGE | OCTOBER 6, 2026</span>
     <span>INDEPENDENT EQUITY RESEARCH | AUTHOR: MAHIM PATEL (NISM SERIES XV CERTIFIED)</span>
     <span>Page 8</span>
+  </div>
+</div>
+
+<!-- ============================================================== -->
+<!-- COVERAGE UPDATE #1 — DATED JANUARY 2, 2027 (SEPARATE ADDENDUM) -->
+<!-- UPDATE PAGE U-1: NOV–DEC 2026 VALUATION EVENTS, Q2 FY27 & FUNDRAISE -->
+<!-- ============================================================== -->
+<div id="update-2027-01-02" class="page">
+  <div class="update-ribbon">
+    <span>POST-INITIATION COVERAGE UPDATE #1 &nbsp;|&nbsp; SEPARATE DATED ADDENDUM TO FROZEN OCTOBER 6, 2026 INITIATION REPORT</span>
+    <span class="badge-update">DATED: JANUARY 2, 2027</span>
+  </div>
+
+  <div class="analyst-header" style="margin-bottom: 6px;">
+    <div style="font-weight: 800; font-size: 8.1pt; letter-spacing: 0.45px;">BLS INTERNATIONAL (NSE: BLS) <span style="font-weight: 400; opacity: 0.88;">| NOV–DEC 2026 VALUATION REVIEW, Q2 FY27 AUDIT &amp; ₹975 CR FUNDRAISE</span></div>
+    <div style="font-size: 7.0pt; font-weight: 600; white-space: nowrap;">JAN 2, 2027 | PAGE U-1</div>
+  </div>
+
+  <div class="kpi-strip">
+    <div class="kpi-card">
+      <div class="kpi-label">Ref. CMP (Jan 1 NSE Close)</div>
+      <div class="kpi-val">₹270.90</div>
+      <div class="kpi-sub">+20.9% vs. ₹224 Initiation (Dec 31: ₹278.20)</div>
+    </div>
+    <div class="kpi-card" style="border-top-color: #10b981;">
+      <div class="kpi-label">Stance &amp; Target Price</div>
+      <div class="kpi-val" style="color: #065f46;">BUY · ₹375.00*</div>
+      <div class="kpi-sub">*Under review post-EGM; Diluted Floor: ₹363.20</div>
+    </div>
+    <div class="kpi-card" style="border-top-color: #d97706;">
+      <div class="kpi-label">Preferential Fundraise</div>
+      <div class="kpi-val">₹974.97 Cr</div>
+      <div class="kpi-sub">4.03 Cr sec. @ ₹242 (~8.9% post-dilution)</div>
+    </div>
+    <div class="kpi-card" style="border-top-color: #1e3a8a;">
+      <div class="kpi-label">H1 FY27 Run-Rate &amp; Cash</div>
+      <div class="kpi-val">₹1,863 Cr Rev</div>
+      <div class="kpi-sub">Q2: ₹973 Cr (+32% YoY) | Net Cash ~₹1,665 Cr</div>
+    </div>
+  </div>
+
+  <div class="callout-success" style="margin: 3px 0 6px 0; font-size: 7.2pt;">
+    <strong>UPDATE THESIS SUMMARY (JAN 2, 2027):</strong> Since our October 6, 2026 initiation at ₹224.00, BLS rallied to a December peak of ₹298.56 before closing Jan 1, 2027 at ₹270.90 (+20.9%). Two valuation-moving developments emerged across Nov–Dec 2026: (1) <strong>Q2 FY27 results</strong> validated our core Visa thesis (41.9% EBITDA margin, beating our 40.9% FY27E estimate) while exposing blended margin compression (25.5%) and higher D&amp;A from Atyati integration; and (2) the board's <strong>Dec 22 approval of a ₹974.97 Cr preferential issue at ₹242/security</strong> introduces ~8.9% equity dilution despite ₹1,556–₹1,665 Cr net cash. We maintain <strong>BUY</strong> pending clarity on overseas M&amp;A deployment at the <strong>Jan 15, 2027 EGM</strong>.
+  </div>
+
+  <div class="section-title">U1. Q2 &amp; H1 FY27 Performance vs. Initiation FY27E Model (Reported Nov 3–4, 2026)</div>
+  <table style="font-size: 6.6pt; margin-bottom: 5px;">
+    <thead>
+      <tr>
+        <th>Consolidated / Segment Metric</th>
+        <th class="num">Q2 FY26A</th>
+        <th class="num">Q2 FY27A</th>
+        <th class="num">YoY %</th>
+        <th class="num">H1 FY27A</th>
+        <th class="num">Initiation FY27E</th>
+        <th>Tracking Verdict vs. Oct 6 Model</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Revenue from Operations (₹ Cr)</strong></td>
+        <td class="num">736.6</td><td class="num"><strong>972.7</strong></td><td class="num">+32.0%</td>
+        <td class="num">1,863.2</td><td class="num">3,710.0</td>
+        <td><strong>Ahead:</strong> 50.2% of FY27E; Q2 run-rate tracks ~₹3,850–₹3,950 Cr</td>
+      </tr>
+      <tr class="highlight">
+        <td>&nbsp;&nbsp;↳ Visa &amp; Consular Revenue / EBITDA%</td>
+        <td class="num">458.6</td><td class="num"><strong>509.9 (41.9%)</strong></td><td class="num">+11.2%</td>
+        <td class="num">—</td><td class="num">40.9% mgn</td>
+        <td><strong>Beat:</strong> ₹213.7 Cr EBITDA; 10.9L apps; Net Rev/App ₹3,553 (+10% YoY)</td>
+      </tr>
+      <tr>
+        <td>&nbsp;&nbsp;↳ Digital Services Revenue / EBITDA%</td>
+        <td class="num">278.0</td><td class="num"><strong>462.7 (7.4%)</strong></td><td class="num">+66.4%</td>
+        <td class="num">—</td><td class="num">~7.0% mgn</td>
+        <td><strong>Mix Surge:</strong> 47.6% of rev (₹34 Cr EBITDA); Atyati + BC scaling</td>
+      </tr>
+      <tr>
+        <td><strong>Consolidated EBITDA (₹ Cr) / Margin</strong></td>
+        <td class="num">212.8 (28.9%)</td><td class="num"><strong>248.1 (25.5%)</strong></td><td class="num">+16.6%</td>
+        <td class="num">500.5</td><td class="num">1,010.0 (27.2%)</td>
+        <td><strong>In-Line ₹ / Soft %:</strong> 49.6% achieved; -340 bps YoY pure mix drag</td>
+      </tr>
+      <tr>
+        <td>Depreciation &amp; Amortisation (₹ Cr)</td>
+        <td class="num">—</td><td class="num"><strong>40.5</strong></td><td class="num">Sharp ↑</td>
+        <td class="num">—</td><td class="num">72.0</td>
+        <td><strong>Watchpoint:</strong> Atyati intangible amortization lifting D&amp;A run-rate</td>
+      </tr>
+      <tr class="highlight">
+        <td><strong>Profit After Tax (PAT, ₹ Cr)</strong></td>
+        <td class="num">185.7</td><td class="num"><strong>201.7</strong></td><td class="num">+8.6%</td>
+        <td class="num">403.4</td><td class="num">865.0</td>
+        <td><strong>Slightly Lagging:</strong> 46.6% of FY27E due to D&amp;A + Digital mix shift</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="section-title">U2. ₹974.97 Crore Preferential Issue &amp; Cash-vs-Dilution Audit (Dec 17–24, 2026)</div>
+  <div class="grid-2" style="margin-top: 2px;">
+    <div>
+      <div class="sub-title">Deal Structure &amp; Share Capital Impact (Approved Dec 22)</div>
+      <table style="font-size: 6.5pt;">
+        <tr><td><strong>Warrants (Fully Convertible)</strong></td><td class="num">2.664 Cr @ ₹242 = <strong>₹644.66 Cr</strong></td></tr>
+        <tr><td>&nbsp;&nbsp;↳ Promoter (Diwakar Aggarwal)</td><td class="num">0.661 Cr warrants = <strong>₹160.01 Cr</strong></td></tr>
+        <tr><td><strong>Unsecured OCDs (5% / 18M)</strong></td><td class="num">1.365 Cr @ ₹242 = <strong>₹330.30 Cr</strong></td></tr>
+        <tr class="highlight"><td><strong>Total Issue / New Shares</strong></td><td class="num"><strong>₹974.97 Cr</strong> (+4.029 Cr sh)</td></tr>
+        <tr><td>Pre-Issue → Expanded Shares</td><td class="num">41.174 Cr → <strong>45.203 Cr</strong></td></tr>
+        <tr class="highlight"><td>Post-Conversion Dilution</td><td class="num"><strong>8.91%</strong> (+9.78% share base)</td></tr>
+        <tr><td>Promoter Stake (Pre → Post)</td><td class="num">~70.4% → <strong>~65.6%</strong></td></tr>
+        <tr><td>Key Public Allottees (28)</td><td class="num">TIMF, Singularity, Capri, Clarus</td></tr>
+      </table>
+      <div style="font-size: 6.4pt; color: #475569; margin-top: 2px;">
+        <em>Note: 25% paid upfront on warrants (~₹161 Cr), 75% over 18M. On Dec 24, one allottee (Alphagrow Avenues LLP) was substituted with partner Smita Somani per SEBI ICDR rules. EGM vote scheduled for <strong>January 15, 2027</strong>.</em>
+      </div>
+    </div>
+
+    <div>
+      <div class="sub-title">Stated Use of Proceeds (Deployment Through Mar 31, 2030)</div>
+      <table style="font-size: 6.5pt;">
+        <thead>
+          <tr><th>Allocated Purpose</th><th class="num">Amount (₹ Cr)</th><th class="num">% Share</th></tr>
+        </thead>
+        <tbody>
+          <tr class="highlight"><td><strong>Investment in BLS (FZE)</strong> (UAE M&amp;A arm)</td><td class="num"><strong>530.00</strong></td><td class="num">54.4%</td></tr>
+          <tr><td>General Corporate Purposes (GCP)</td><td class="num">242.97</td><td class="num">24.9%</td></tr>
+          <tr><td>CapEx (UIDAI Aadhaar Seva Kendras / Tech)</td><td class="num">102.00</td><td class="num">10.5%</td></tr>
+          <tr><td>Working Capital Requirements</td><td class="num">100.00</td><td class="num">10.3%</td></tr>
+          <tr class="highlight"><td><strong>Total Gross Proceeds</strong></td><td class="num"><strong>974.97</strong></td><td class="num"><strong>100.0%</strong></td></tr>
+        </tbody>
+      </table>
+      <div class="callout-gold" style="margin-top: 4px; padding: 4.5px 6px; font-size: 6.6pt;">
+        <strong>MINORITY SHAREHOLDER RED FLAG:</strong> Pricing at ₹242 (discount to ₹271–₹278 CMP) with a deployment horizon stretching to <strong>March 2030</strong> creates ROE &amp; EPS drag if proceeds sit in bank FDs while BLS already generates ~₹903 Cr annual OCF (FY26).
+      </div>
+    </div>
+  </div>
+
+  <div class="sub-title" style="margin-top: 4px;">Why Dilute While Sitting on ₹1,600+ Crore Cash? — Institutional Assessment</div>
+  <div class="callout" style="margin: 2px 0; font-size: 6.8pt; line-height: 1.35;">
+    <strong>1. ₹2,500 Cr 4–5 Year War Chest:</strong> Past cross-border visa acquisitions via BLS (FZE) consumed ~₹980 Cr (iDATA ~₹720 Cr + Citizenship Invest ~₹260 Cr); one large European/global buyout can easily exceed ₹1,000–₹1,500 Cr upfront.<br>
+    <strong>2. Consolidated Cash Is Not 100% Fungible at Parent:</strong> ~₹400+ Cr sits ring-fenced inside separately listed subsidiary <strong>BLS E-Services</strong> (cannot be freely pulled upstream for parent overseas M&amp;A), while sovereign visa tenders and the ₹2,055 Cr UIDAI contract tie up liquidity in Bank Guarantees (BGs), net-worth thresholds, and multi-country working balances.<br>
+    <strong>3. Staggered Inflow &amp; Institutional Backing:</strong> Warrants avoid immediate balance-sheet bloat, preserve ICRA AA- zero-debt credentials, bring ₹160 Cr of promoter skin-in-the-game, and broaden institutional ownership. <strong>Verdict:</strong> Strategically defensible <em>only if</em> an accretive overseas visa acquisition materializes within 12–18 months.
+  </div>
+
+  <div class="running-footer">
+    <span>BLS INTERNATIONAL | COVERAGE UPDATE #1 | JANUARY 2, 2027</span>
+    <span>INDEPENDENT EQUITY RESEARCH | AUTHOR: MAHIM PATEL (NISM SERIES XV CERTIFIED)</span>
+    <span>Page U-1</span>
+  </div>
+</div>
+
+<!-- ============================================================== -->
+<!-- UPDATE PAGE U-2: DILUTED SOTP, 5-YEAR REVENUE MODEL & CATALYSTS -->
+<!-- ============================================================== -->
+<div class="page">
+  <div class="running-header">
+    <span>BLS INTERNATIONAL SERVICES LTD (NSE: BLS) | COVERAGE UPDATE #1</span>
+    <span>DATED: JAN 2, 2027 | PAGE U-2</span>
+  </div>
+
+  <div class="section-title">U3. Pro-Forma SOTP Dilution Bridge &amp; Capital Deployment Test</div>
+  <p style="font-size: 7.1pt; margin: 2px 0 4px 0;">
+    Testing the ₹974.97 Cr preferential issue directly against our frozen October 6, 2026 SOTP Equity Value (₹15,442.6 Cr across 41.174 Cr shares = ₹375.00/share) demonstrates that valuation impact depends entirely on whether the ₹530 Cr BLS (FZE) allocation buys high-margin visa assets or sits idle as cash:
+  </p>
+  <table style="font-size: 6.7pt; margin-bottom: 5px;">
+    <thead>
+      <tr>
+        <th>Pro-Forma SOTP Case (100% Warrant + OCD Conversion)</th>
+        <th class="num">Equity Value (₹ Cr)</th>
+        <th class="num">Shares (Cr)</th>
+        <th class="num">SOTP / Share</th>
+        <th class="num">vs. ₹375 Init.</th>
+        <th>Implied Return vs. ₹270.90 CMP</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1. Frozen Oct 6, 2026 Initiation SOTP (Pre-Issue)</strong></td>
+        <td class="num">15,442.6</td><td class="num">41.174</td><td class="num"><strong>₹375.00</strong></td><td class="num">Baseline</td>
+        <td>+38.4% upside (pre-dilution)</td>
+      </tr>
+      <tr class="highlight">
+        <td><strong>2. Idle-Cash Floor (₹975 Cr valued at 1.0x Cash)</strong></td>
+        <td class="num">16,417.6</td><td class="num">45.203</td><td class="num"><strong>₹363.20</strong></td><td class="num">-3.1% (-₹11.8)</td>
+        <td><strong>+34.1% upside</strong> (pure dilution floor)</td>
+      </tr>
+      <tr>
+        <td><strong>3. Accretive M&amp;A Case (₹530 Cr @ 6x EBITDA → 15–18x)</strong></td>
+        <td class="num">17,208–17,472</td><td class="num">45.203</td><td class="num"><strong>₹381–₹387</strong></td><td class="num">+1.6% to +3.1%</td>
+        <td><strong>+40.6% to +42.8%</strong> (replicates iDATA ~5x / CI ~7x)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="section-title">U4. Five-Year Revenue Trajectory &amp; EBITDA Mix Outlook (FY27E – FY32E)</div>
+  <div class="grid-2" style="margin: 2px 0 4px 0;">
+    <div style="font-size: 6.9pt; line-height: 1.33;">
+      <div class="sub-title" style="margin-top: 1px;">Growth Building Blocks</div>
+      • <strong>Core Visa (~₹2,050 Cr FY27E run-rate):</strong> ~17% global value share (ex-US) behind VFS Global. Organic 12–15% growth via global travel volumes, +5–6% annual Net Rev/App expansion, and tender renewals.<br>
+      • <strong>Digital Services (~₹1,850 Cr FY27E run-rate):</strong> Anchored by the <strong>6-year, ₹2,055.35 Cr UIDAI Aadhaar Seva Kendra contract</strong> (~₹340 Cr/yr ramped), Atyati BC scaling, and state e-governance mandates.<br>
+      • <strong>M&amp;A Firepower:</strong> At historical <strong>~3.0x EV/Sales</strong> (iDATA: ₹720 Cr for ₹246 Cr rev; CI: ₹260 Cr for ₹81 Cr rev), deploying ₹1,000–₹1,500 Cr buys <strong>₹350–₹500+ Cr</strong> of immediate high-margin annual revenue.
+    </div>
+    <div>
+      <div class="callout-gold" style="margin: 2px 0; padding: 5px 7px; font-size: 6.8pt; line-height: 1.35;">
+        <strong>REVENUE QUALITY WARNING (EBITDA MIX):</strong><br>
+        Not all top-line rupees carry equal valuation weight:<br>
+        • ₹1,000 Cr <strong>Visa Revenue</strong> = <strong>~₹419 Cr EBITDA</strong> (41.9% Q2 margin)<br>
+        • ₹1,000 Cr <strong>Digital Revenue</strong> = <strong>~₹74 Cr EBITDA</strong> (7.4% Q2 margin)<br>
+        Management guides to <strong>₹6,300–₹6,500 Cr revenue at 28–30% EBITDA margin by FY30</strong> (~₹1,800–₹1,920 Cr EBITDA vs. ~₹1,000 Cr H1 FY27 annualized). Reaching 28–30% margins requires BLS (FZE) acquisitions to focus strictly on high-margin visa/consular assets.
+      </div>
+    </div>
+  </div>
+
+  <table style="font-size: 6.6pt; margin-bottom: 5px;">
+    <thead>
+      <tr>
+        <th>5-Year Revenue Scenario (Base: FY26A ₹2,998 Cr)</th>
+        <th class="num nowrap">Post-FY27E CAGR</th>
+        <th class="num nowrap">FY27E</th>
+        <th class="num nowrap">FY30E (Mgmt Goal)</th>
+        <th class="num nowrap">FY31E (5Y vs FY26)</th>
+        <th class="num nowrap">FY32E (5Y vs FY27E)</th>
+        <th>Primary Execution Driver</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="nowrap"><strong>Conservative Case</strong></td>
+        <td class="num nowrap">~14%</td><td class="num nowrap">₹3,800 Cr</td><td class="num nowrap">~₹5,600 Cr</td><td class="num nowrap">~₹6,400 Cr</td><td class="num nowrap"><strong>~₹7,300 Cr</strong></td>
+        <td>Organic-only growth; slow M&amp;A or renewal slip</td>
+      </tr>
+      <tr class="highlight">
+        <td class="nowrap"><strong>Base Case (Mgmt)</strong></td>
+        <td class="num nowrap"><strong>~18–19%</strong></td><td class="num nowrap"><strong>₹3,850 Cr</strong></td><td class="num nowrap"><strong>₹6,300–6,500 Cr</strong></td><td class="num nowrap"><strong>~₹7,500 Cr</strong></td><td class="num nowrap"><strong>₹8,500–9,000 Cr</strong></td>
+        <td>Visa 13–15% + UIDAI ramp + ~₹1,000 Cr M&amp;A @ ~3x Sales</td>
+      </tr>
+      <tr>
+        <td class="nowrap"><strong>Bull Case</strong></td>
+        <td class="num nowrap">~22–24%</td><td class="num nowrap">₹3,950 Cr</td><td class="num nowrap">~₹7,500 Cr</td><td class="num nowrap">~₹9,200 Cr</td><td class="num nowrap"><strong>₹10,500–11,500 Cr</strong></td>
+        <td>₹1,500+ Cr overseas M&amp;A + Schengen wins from VFS</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="section-title">U5. Portfolio, Operational &amp; Governance Log (Nov–Dec 2026)</div>
+  <table style="font-size: 6.55pt; margin-bottom: 5px;">
+    <thead>
+      <tr>
+        <th style="width: 15%;">Date</th>
+        <th style="width: 24%;">Corporate Event</th>
+        <th>Details &amp; Valuation Relevance</th>
+        <th style="width: 13%;">Impact</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Dec 29, 2026</strong></td>
+        <td>Year-End Operational Review</td>
+        <td>Crossed <strong>500M+ cumulative applications</strong> across <strong>100+ countries</strong>; highlighted Belarus visa &amp; Jordan consular mandates, West Bengal Ayushman Bharat contract, 289 new rural Aadhaar centres, and UK AI VoiceBot rollout (plus mid-2026 ICRA AA-/A1+ &amp; CMMI Level 5 credentials).</td>
+        <td><strong style="color: #065f46;">Positive</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Dec 24, 2026</strong></td>
+        <td>Atyati JLG Slump Sale Deferred</td>
+        <td>Step-down subsidiary Atyati Technologies (under BLSE) extended completion of the slump sale of its direct JLG lending business to TVAM Technologies (~₹0.59 Cr) from late Dec 2026 to <strong>on or before Mar 31, 2027</strong> awaiting lender/regulatory NOCs. Keeps Digital asset-light once closed.</td>
+        <td><strong>Qual. Positive</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Nov 22, 2026</strong></td>
+        <td>BLShield™ Anti-Fraud Launch</td>
+        <td>Launched global <code>#CitizenAwareness</code> fraud-prevention mascot &amp; guide targeting fake booking/phishing scams—protects sovereign SLA reputation.</td>
+        <td>Neutral / Brand</td>
+      </tr>
+      <tr>
+        <td><strong>Nov 10 – Dec 22</strong></td>
+        <td>Board &amp; KMP Transitions</td>
+        <td>Independent Director <strong>Sarthak Behuria</strong> completed his 2nd 5-year term (Nov 10); CS &amp; Compliance Officer <strong>Dharak Mehta</strong> resigned for personal reasons (Nov 13) and was replaced by <strong>Jatin Mahajan</strong> (Dec 22). Routine rotation; no governance disruption.</td>
+        <td>Neutral</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout-success" style="margin: 3px 0; font-size: 6.9pt; line-height: 1.35;">
+    <strong>IMMEDIATE WATCHPOINTS (Q4 FY27 &amp; STREET CONTEXT):</strong> Covering brokerages (e.g., IDBI Capital) maintained <strong>Buy</strong> ratings post-Q2 FY27 with consensus targets around <strong>₹330</strong>. Our formal Target Price review will follow two near-term checkpoints: <strong>(1) January 15, 2027 EGM</strong> — shareholder approval of the ₹975 Cr raise and clarity on the ₹530 Cr BLS (FZE) acquisition pipeline; and <strong>(2) Q3 FY27 Results</strong> (trading window closed Jan 1, 2027) — tracking Digital margin expansion past 7.4%, post-Atyati D&amp;A normalization, Visa organic volume growth, and Supreme Court-ordered MEA UAE/Kuwait re-tender updates.
+  </div>
+
+  <div class="running-footer">
+    <span>BLS INTERNATIONAL | COVERAGE UPDATE #1 | JANUARY 2, 2027</span>
+    <span>INDEPENDENT EQUITY RESEARCH | AUTHOR: MAHIM PATEL (NISM SERIES XV CERTIFIED)</span>
+    <span>Page U-2</span>
   </div>
 </div>
 
